@@ -1,0 +1,31 @@
+# Real-variable inputs to the two revised manuscripts
+
+The exact Lean names, consumers, hypotheses and cited propositions appear in the accompanying external-inputs.tsv. The literature is used on real positive ferromagnetic couplings off criticality. The natural-boundary and differential-transcendence arguments belong to the manuscripts.
+
+## The real spin expansion
+
+Let \(S=\sinh(2K_x)\), \(T=\sinh(2K_y)\), \(p=ST\), and \(B=T/S\). On periodic rectangles the transfer length tends to infinity at fixed transverse circumference, followed by the even-circumference limit. At fixed site \((a,b)\) the scalar terms carry \(e^{-|a|\sum_i\gamma_i}\cos(b\sum_iq_i)\). The normalization gives \(B^{N/2}\) from the one-body weights and \(B^{N(N-1)/2}\) from the pairs. Their product is \(B^{N^2/2}\). The HT sum uses the positive odd particle numbers. The LT sum uses positive even particle numbers after subtracting the vacuum.
+
+Orrick et al. give the plane scalar expansion at unit particle fugacity in (4.1)–(4.2), with the angular normalization in (3.14)–(3.20). Bugrij and Lisovyy give the cylinder weights and vacuum corrections in (18), (20), (22), (24)–(25) and (35)–(39). The finite spin matrix elements are in Iorgov and Lisovyy, Theorem 6.1 and Remark 6.2. Section 4.3 of the long manuscript gives the gapped passage from normalized finite grids to the plane integrals. In Lean, the genuine ordered scalar limits summarize this cited real form-factor result. Both papers upgrade ordered convergence to unconditional summability using their respective estimates. The short manuscript only uses the isotropic specialization. [Orrick et al.](https://arxiv.org/pdf/cond-mat/0103074#page=19) · [Bugrij–Lisovyy](https://arxiv.org/pdf/0708.3643) · [Iorgov–Lisovyy](https://arxiv.org/pdf/1012.2856)
+
+## The isotropic boundary condition
+
+For \(K_x=K_y>0\), Benettin, Gallavotti, Jona-Lasinio and Stella give equality of periodic, open and plus expectation values for the two-spin observable in (1.6), with the plus-box limit in (3.1)–(3.2). This applies to each fixed displacement. The row-specific calculation (3.3) alone covers a smaller class of pairs. Equations (1.1), (1.4)–(1.6) and (3.5) identify the nonnegative plus mean and its high-temperature zero. The spin expansion and these boundary values supply the short paper's site input. The independently derived field response also uses the plus mean at zero field. [Benettin et al., published article](https://doi.org/10.1007/BF01646687) · [Authors’ copy](https://ipparco.roma1.infn.it/pagine/deposito/1967-1979/onsageryang.pdf)
+
+## The anisotropic boundary condition
+
+In a periodic rectangle containing a fixed square and the adjoining layer, decreasing the crossing bonds to zero gives the square free correlation as a lower bound. Increasing positive fields on the complement to infinity gives the square plus correlation as an upper bound. Both comparisons concern even two-spin observables at zero field in the inner square. The finite GKS comparison used in Lean is this specialization to the displayed rectangles. The two rectangle limits and then the box limit preserve the bounds. [Kelly–Sherman](https://doi.org/10.1063/1.1664600)
+
+The free and plus boxes select translation-invariant Gibbs states before any site is selected. The plus mean is nonnegative. Its clustering along the transfer axis can be read from extremality, and §4.3 gives the direct conditional-expectation estimate. The same finite monotonicity argument applies to positive edge strengths depending on direction. These thermodynamic facts enter as the named box-state input. [Friedli–Velenik, Theorem 3.17 and Chapter 6](https://www.unige.ch/~velenik/smbook/) · [Publisher](https://doi.org/10.1017/9781316882603)
+
+Raoufi's theorem applies to the subgroup of translations on the amenable square lattice. The directional bonds are symmetric, translation-invariant, summable and irreducible. One mixing coefficient exists for the state and works for every site. A two-spin observable has the same expectation in opposite extremal states by spin reversal. The new Lean proof uses this observable specialization to identify the two bounds, then uses the plane axial limit to identify the plus mean's square and its nonnegative square root. [Raoufi, Theorem 1 in the arXiv version](https://arxiv.org/abs/1710.07608)
+
+## Field derivatives
+
+Camia, Garban and Newman, Theorem 1.5, supplies the finite-graph GHS third-derivative inequality for nonnegative ferromagnetic strengths and site-dependent nonnegative fields. Finite labelled graphs and finite plus boxes are derived specializations. Pinning fields used to obtain the upper bound lie in this nonnegative domain. Both manuscripts differentiate a finite local tilt to get the lower right bound and use the convergent sum of zero-field covariances to exhaust the lattice. The factor \(\beta\) corresponds to a field in energy units. In HT, spin reversal exchanges the boundary condition, and stochastic order at signed fields supplies the left-hand estimate. LT uses the right derivative. [Camia–Garban–Newman, Theorem 1.5](https://arxiv.org/pdf/1205.6612v4#page=3)
+
+## Formal endpoints
+
+The short entry is LinIsing.UISDC.IsotropicResponse.manuscript_from_sources. Its typed premises are PeriodicExpansion, IsotropicBoundaryValues and Graph.publishedSimpleGraphGHS. Its value produces both LinIsing.ISO.PublishedSiteExpansion and LinIsing.ISO.PublishedEnergyResponse and invokes the isotropic result.
+
+The long entry is LinIsing.UISDC.RealPlane.manuscript_from_sources. It takes four outer inputs. The ordered plane expansion is quantified over each open real phase. The finite comparison, box-state and mixture statements are quantified over all positive directional couplings. Their cited results allow that entire range. The proof uses them at the parameters of the expansion. The intermediate real_spin_identification constructs the original External.publishedONGP and the main entry supplies all eight conjuncts. The physical field derivative is a further statement, EnergyField.energy_field_derivative. It consumes that same real-spin input and finite labelled-graph GHS, which follows from finite simple-graph GHS. The compiled readback includes these premise types independently of the project axiom inventory.

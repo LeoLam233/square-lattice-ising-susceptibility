@@ -963,6 +963,8 @@ and put
 Here $P_{ij}$ is the square of the pair factor in
 \cite[(3.19)--(3.20)]{ONGP}. The plus-state magnetization $M$ vanishes
 in HT and satisfies $M^2=(1-p^{-2})^{1/4}$ in LT \cite[(2.2)]{ONGP}.
+The plus-box interpretation and the homogeneous state used below
+are justified in Section~\ref{sec:lattice-sum}.
 Write $e_H=(1-p^2)^{1/4}p^{-1/2}$,
 $e_L=(1-p^{-2})^{1/4}$, and let $\mathcal N_H,\mathcal N_L$ be the
 positive odd and positive even indices respectively. For the
@@ -1065,9 +1067,72 @@ convergence after every fixed mixed derivative.
 
 \subsection{Identifying the state and summing over the lattice}\label{sec:lattice-sum}
 
-The real-temperature expansion gives the two-spin function in a
-homogeneous Gibbs state. We identify its connected part with the
-one in \eqref{eq:defH}--\eqref{eq:defL} before summing over sites.
+Fix $K_x,K_y>0$ with $p\ne1$. To specify the real state in
+\eqref{eq:real-site}, first send the length of a periodic rectangle
+to infinity at fixed circumference $W$. Its positive transfer matrix
+has a simple dominant Perron eigenvalue, so each local expectation
+has a cylinder limit. Equations (18), (20), (22), (24)--(25) and
+(35)--(39) of \cite{BL}, with the spin matrix elements of
+\cite[Theorem~6.1 and Remark~6.2]{IL}, give the cylinder two-spin
+function at every displacement $(a,b)$. The HT periodic zero mode
+changes occupation, giving odd particle numbers. In LT the even
+sector includes the vacuum. Transverse translation supplies the phase
+$\exp(\ii b\sum q_i)$, whose sine part cancels by reflection.
+
+Here $\gamma(q)\ge\delta=\gamma(0)>0$ since
+$A^2-(S+T)^2=(1-p)^2$. The width corrections in \cite[(18), (20),
+(25)]{BL} tend uniformly to their plane values. Indeed the difference
+of the sums of a periodic strip-analytic function on the $W$-point
+grid and its half-mesh translate is $O(We^{-cW})$ by Fourier expansion.
+Apply this to $\gamma$, to $\log(1-e^{-\gamma(q)-\gamma(r)})$ in $r$,
+and twice to $\log\sinh((\gamma(q)+\gamma(r))/2)$.
+The gap permits bounded analytic branches on a common smaller strip.
+Also $\sinh^2(\gamma(q)/2)=\sinh^2(\delta/2)+B\sin^2(q/2)$,
+so the addition formula gives $0\le P_{ij}\le1$. At fixed $a$ each
+normalized $N$-particle grid sum is bounded by $C_a C^N/N!$
+uniformly in $W$. At fixed $N$ it tends to its integral by Riemann
+summation. The factorial bound then permits the particle sum to pass
+to the limit and yields \eqref{eq:real-site} with the LT vacuum removed.
+
+To identify the boundary condition, fix a square $\Lambda_R$ containing
+the two spins. In a periodic rectangle large enough to embed the square
+and its neighbors, delete the bonds from the square to its complement.
+The second Griffiths inequality gives the free-square correlation as a
+lower bound for the periodic one. Pinning all exterior spins by positive
+fields and taking the fields to infinity gives the plus-square
+correlation as an upper bound. Both comparisons use only nonnegative
+bonds and fields \cite{KS}. First take the length limit, then
+the circumference limit. The same two bounds hold for the plane value.
+
+The free and plus squares converge on local observables to homogeneous
+Gibbs states \cite[Theorem~3.17 and Sec.~6.3]{FV}. For free squares
+the spin products increase under the
+addition of bonds, and for plus squares increasing local observables
+decrease under enlargement. Their finite linear spans contain all local
+functions. Translated squares give the same limits by inclusion;
+the Gibbs identities pass to the limit on exterior cylinder events
+and extend by the monotone class theorem.
+Apply \cite[Theorem~1, arXiv version]{Raoufi} to the translation
+group of $\Z^2$. The two positive nearest-neighbor couplings are
+symmetric, summable and irreducible, and the lattice is amenable.
+The free state is a mixture of the plus and minus states. Spin reversal
+preserves a two-spin product, so both limiting bounds coincide with
+the plus-state correlation at every displacement.
+
+If $m_R\downarrow m_+$
+is the zero-field plus-box mean at the origin, ferromagnetic order gives
+$g_R=\mathbb E_+[\sigma_0\mid\sigma_{\Lambda_R^c}]\le m_R$.
+Since $\mathbb E_+g_R=m_+$, we have
+$\|g_R-m_+\|_1\le2(m_R-m_+)$. This bounds
+$|C(x)-m_+^2|$ for $x\notin\Lambda_R$.
+Along the transfer axis the positive-particle plane terms are bounded
+by $C^N e^{-N|a|\delta}/N!$ since $P_{ij}\le1$ and $\gamma\ge\delta$. The remaining
+constant is zero in HT and $(1-p^{-2})^{1/4}$ in LT.
+Hence the plus boxes select the nonnegative square root $M$.
+
+We now give the state identification for any homogeneous Gibbs state
+with \eqref{eq:real-site} and this plus-box value, before summing
+the correlations over sites.
 For real positive noncritical couplings the sum in \eqref{eq:real-site}
 thus gives $|C(a,b)-M^2|\le C'e^{-c(|a|+|b|)}$. With
 $m_L=|\Lambda_L|^{-1}\sum_{x\in\Lambda_L}\sigma_x$ on centered
@@ -1202,15 +1267,33 @@ Concavity in a uniform positive field gives
 \[
  m_V(h)-m_V(0)\le h m'_V(0)\le\beta h\mathcal X.
 \]
-Taking the plus-state limit proves $m'(0+)\le\beta\mathcal X$.
+Taking the plus-box limit gives the same upper bound for the upper
+right difference quotient at zero.
 For the reverse inequality turn on the field only on a finite set
 $E$. This is a bounded local change of measure, with derivative
 $\beta\sum_{v\in E}\operatorname{Cov}_{+,0}(\sigma_0,\sigma_v)$.
 Ferromagnetic monotonicity bounds this magnetization by the
 uniform-field one, with equality at $h=0$. Increase $E$ to the
-lattice. Thus $m'(0+)=\beta\mathcal X$. Spin-flip symmetry makes
-the HT derivative two-sided; the LT derivative is the plus-phase
-right derivative. On a physical temperature slice, $\beta=t/(2J_x)$.
+lattice. Thus $m_+'(0+)=L=\beta\mathcal X$, where $m_+(h)$ is the
+limiting plus-box magnetization. For each fixed signed field the plus-box
+means decrease under box exhaustion. Condition the larger box outside
+the smaller one and compare its boundary spins with all plus. The means
+are bounded, so the limits exist for either sign of $h$. In HT,
+$m_+(0)=0$. Let $m_E(h)$
+denote the plus-state magnetization with energy field $h$ only on $E$.
+For $h<0$, spin reversal takes plus to minus boundary, and boundary
+and field monotonicity give
+\[
+ -m_+(-h)=m_-(h)\le m_+(h)\le m_E(h).
+\]
+Here $m_E(0)=0$. Dividing by $h<0$ places $m_+(h)/h$ between
+$m_E(h)/h$ and $m_+(-h)/(-h)$. At fixed $E$, as $h\uparrow0$ the
+two bounds tend respectively to
+$L_E=\beta\sum_{v\in E}\operatorname{Cov}_{+,0}(\sigma_0,\sigma_v)$
+and $L$. The covariances are summable, so $L_E\to L$ as the
+finite sets exhaust the lattice. This gives $m_+'(0-)=L$ in HT.
+In LT the response is the plus-phase right derivative.
+On a physical temperature slice, $\beta=t/(2J_x)$.
 
 
 \section{Collision estimates at noncollinear edges}
@@ -3003,11 +3086,16 @@ lie on the planes $H_{\vartheta-Nq_0+2\pi k}$.
 Suppose a holomorphic transfer product $Z=\prod e^{-\gamma_i}$
 in a rectangular collar $z=b+\ii y$, $b\in I$, $0<y<y_0$, satisfies
 $\Re\gamma_i\ge c(y+x_i^2)$ throughout the collar.
-Suppose the logarithms have uniformly
-bounded first parameter derivatives on a common complex neighborhood of the closed collar.
+For each fixed angle assume the logarithms are holomorphic in the parameter,
+with uniformly bounded first derivatives on a common complex neighborhood
+of the closed collar.
 For $N\ge n\ge2$, let the divided numerator $A_N(z,q)$ be
 holomorphic in $z$ there, with $|A_N|\le C_n^N e^{-\kappa N^2}$.
-Set $q_N=\vartheta-\sum_{i<N}q_i$ modulo $2\pi$. For $L\ge1$ put
+Set $q_N=\vartheta-\sum_{i<N}q_i$ modulo $2\pi$.
+For every $z$ in the common neighborhood assume that, after this
+substitution, $A_N(z,q)$ and each $\gamma_i(z,q_i)$ are measurable
+functions of the $N-1$ independent angles for completed Haar measure.
+For $L\ge1$ put
 \[
  U_{L,N}(z)=\frac{1}{N!}\int_{\mathbb T^{N-1}}
  A_N(z,q)\,Z(z,q)^L
@@ -3027,7 +3115,13 @@ $O(h\log(e/h))$ for odd $n$ on a shorter closed collar.
 \end{proposition}
 \begin{proof}
 On a parameter disk of radius $\epsilon/(1+L)$ the change of
-$L\sum\gamma_i$ is $O(N)$. Replace the squared sines by a
+$L\sum\gamma_i$ is $O(N)$. For fixed $L,N$ the angular density is
+measurable at each parameter, holomorphic in the parameter at each angle,
+and bounded on the disk by $C_n^N e^{-\kappa N^2}e^{O(N)}$.
+Since the torus has finite measure, dominated convergence gives continuity
+of the integral. On each triangle the density is jointly measurable
+by continuity along its sides and angular measurability. Fubini and
+Morera's theorem now give holomorphy in the disk. Replace the squared sines by a
 constant times $\Delta_n^2$ and enlarge each lifted piece to its
 whole plane. By \eqref{eq:affine-G} the shape integral contributes
 $G_{N,n}(cL)^{-\alpha_{N,n}}$.
@@ -3060,8 +3154,8 @@ $(0,0)$, with $A(0,0)=A_0$ and
 \[
  D(z,v)=dz+hQ+O(|z|^2+|z|\,|v|+|v|^3),\qquad dh\ne0 .
 \]
-Let $\chi$ be a bounded cutoff equal to one near zero with sufficiently
-small support. In a sector about a ray $z=\tau\epsilon$ on which
+Let $\chi$ be a bounded Borel-measurable cutoff in the independent
+real coordinates, equal to one near zero and with sufficiently small support. In a sector about a ray $z=\tau\epsilon$ on which
 $d\tau$ and $h$ lie in a common open half-plane bounded by a line
 through zero, write $c=h/d$ and $w=z/c$. Then
 \[
@@ -3086,9 +3180,13 @@ where the bound is $O(\log(e/\epsilon))$.
 \begin{proof}
 The implicit function theorem gives
 $D=U(z,v)(z-\omega(v))$, where $U(0,0)=d$ and
-$\omega(v)=-cQ+O(|v|^3)$. Changing the cutoff to the indicator of
-a small ball about zero adds a holomorphic function, since the
-denominator at $z=0$ is separated from zero on the intervening annulus.
+$\omega(v)=-cQ+O(|v|^3)$. The same integrals are obtained for completed
+Lebesgue measure by choosing a bounded Borel representative of a measurable
+cutoff, set to one on a smaller ball and to zero outside its support ball.
+Changing the cutoff to the
+indicator of the smaller ball adds a holomorphic function. On the
+intervening compact annulus the denominator is uniformly separated
+from zero for small $z$, giving an integrable bound.
 In polar coordinates $v=r\eta$, $Q(\eta)=1$, the measure
 $\Delta_n^2\dd v$ is $r^{2a-1}\dd r\,\dd m(\eta)$ with
 $\int\dd m=2G_n/\Gamma(a)$, by integrating $e^{-r^2}$.
@@ -3176,6 +3274,24 @@ lattice: II}, Theoretical and Mathematical Physics 140(1)
 \href{https://arxiv.org/abs/0708.3643}{arXiv:0708.3643}.
 
 
+
+\bibitem{KS}
+D. G. Kelly and S. Sherman, \emph{General Griffiths' inequalities on
+correlations in Ising ferromagnets}, J. Math. Phys. \textbf{9}(3)
+(1968), 466--484.
+\href{https://doi.org/10.1063/1.1664600}{doi:10.1063/1.1664600}.
+
+\bibitem{FV}
+S. Friedli and Y. Velenik, \emph{Statistical Mechanics of Lattice
+Systems: A Concrete Mathematical Introduction}, Cambridge University
+Press, Cambridge, 2017.
+\href{https://www.unige.ch/~velenik/smbook/}{Authors' edition}.
+
+\bibitem{Raoufi}
+A. Raoufi, \emph{Translation-invariant Gibbs states of the Ising model:
+General setting}, Annals of Probability 48(2) (2020), 760--777,
+\href{https://doi.org/10.1214/19-AOP1374}{doi:10.1214/19-AOP1374},
+\href{https://arxiv.org/abs/1710.07608}{arXiv:1710.07608}.
 
 \bibitem{CGN}
 F. Camia, C. Garban and C. M. Newman,

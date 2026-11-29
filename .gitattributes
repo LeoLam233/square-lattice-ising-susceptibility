@@ -1,1 +1,6 @@
 lean/** -text
+/isotropic-susceptibility.tex -text
+/anisotropic-susceptibility-boundary-jets.tex -text
+/docs/verification/joint/** -text
+/docs/verification/readback/** -text
+/docs/verification/TOOLCHAIN.sha256 -text

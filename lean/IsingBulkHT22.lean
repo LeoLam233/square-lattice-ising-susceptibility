@@ -1,1 +1,0 @@
-import IsingBulk.HT22

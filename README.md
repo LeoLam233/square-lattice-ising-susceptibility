@@ -1,44 +1,34 @@
 # Square-lattice Ising susceptibility
 
-Two self-contained papers on the full zero-field susceptibility of the square-lattice Ising model.
+Two papers and independent Lean 4 formalizations of the full zero-field susceptibility of the square-lattice Ising model in the high- and low-temperature phases. [Release v1.0.0](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/tag/v1.0.0)
 
-## Natural boundary and differential transcendence of the isotropic square-lattice Ising susceptibility
+| Paper | Manuscript | Lean project |
+| --- | --- | --- |
+| Natural boundary and differential transcendence of the isotropic square-lattice Ising susceptibility | [PDF, 8 pages](isotropic-susceptibility.pdf) · [TeX](isotropic-susceptibility.tex) | [Project](lean/isotropic/) · [Root](lean/isotropic/IsoManuscript.lean) · [Physical theorem](lean/isotropic/IsingCommon/ManuscriptIsotropicResponse.lean#L176) |
+| Boundary jets of the anisotropic square-lattice Ising susceptibility | [PDF, 42 pages](anisotropic-susceptibility-boundary-jets.pdf) · [TeX](anisotropic-susceptibility-boundary-jets.tex) | [Project](lean/anisotropic/) · [Root](lean/anisotropic/BoundaryJetsManuscript.lean) · [Physical theorem](lean/anisotropic/IsingCommon/ManuscriptPlaneIdentification.lean#L133) |
 
-For equal couplings, the unit circle in the complex temperature variable `s = sinh(2βJ)` is a natural boundary for the full susceptibility in both the high- and low-temperature phases. The paper also proves differential transcendence in each phase.
+## Results
 
-[PDF](isotropic-susceptibility.pdf) · [TeX source](isotropic-susceptibility.tex) · [Lean theorems](lean/IsoProof/Final.lean)
+The isotropic paper proves that the unit circle in `s = sinh(2βJ)` is a natural boundary for the complete reduced susceptibility in both phases and for its physical counterparts with the appropriate branch of the temperature factor. The physical and reduced germs are differentially transcendental over the rational functions in `s`. The proof controls the infinite tail and shows that the first resonant singularity persists in the full sum.
 
-## Boundary jets of the anisotropic square-lattice Ising susceptibility
+The anisotropic paper identifies the two physical holomorphy domains in the independent complex couplings. On each domain the complete susceptibility is single-valued and jointly holomorphic, with no continuation through a finite boundary point. Every fixed finite positive coupling ratio, including irrational ratios, gives a natural boundary and differential transcendence for both physical and reduced susceptibilities in both phases. The paper gives sharp radial asymptotics at selected isotropic resonances, with a Hölder-`1/2` last continuous derivative in the low-temperature phase and a log-Lipschitz one in the high-temperature phase. It gives an exact Taylor-coefficient growth indicator at selected negative noncollinear high-temperature edges.
 
-The paper identifies the boundaries of holomorphy in two complex coupling variables and proves natural boundaries and differential transcendence along every fixed positive coupling ratio. It also gives sharp estimates for boundary derivatives.
+## Formalization and reproduction
 
-[PDF](anisotropic-susceptibility-boundary-jets.pdf) · [TeX source](anisotropic-susceptibility-boundary-jets.tex)
+Each Lean project contains its own local import closure, Lake build targets and dependency lock. The formal entry points take applicable classical real-variable theorems as explicit premises and prove the bridges to the physical susceptibilities. The anisotropic theorem supplies all eight assertions of its main theorem, with the physical field derivative proved separately. [Formal coverage](docs/formalization/README.md) · [External theorem register](docs/formalization/EXTERNAL_INPUTS.md)
 
-The [manuscript archive](archive/before-2026-11-24/) contains the 5-page isotropic paper and the 39-page anisotropic paper that preceded the 24 November 2026 revision, in PDF and TeX.
+Both projects use Lean 4.34.1. The recorded WSL2 verification includes the 11-step joint cold run, three official `leanchecker --fresh --verbose` replays, and separate cold builds and official replays of the two manuscript roots. [Reproduction commands](REPRODUCE.md) · [Technical verification](TECHNICAL_VERIFICATION.md)
 
-## Lean formalization of the isotropic paper
+## Authorship and citation
 
-The formalization proves the main theorems for the reduced and physical susceptibilities in both phases, as well as differential transcendence of the normalized series at the origin. At first resonance it uses full-series asymptotics at prime particle orders in the high-temperature phase and twice-prime orders in the low-temperature phase. These points form a dense family on the relevant boundary arcs. The identification with the physical susceptibility uses the real-temperature site expansions and the magnetic-field response identity. [Main theorems](lean/IsoProof/Final.lean) · [Physical inputs](lean/IsoProof/PhysicalIdentification.lean)
+**Dehao Lin**, School of Physics, Sun Yat-sen University. [ORCID 0009-0001-4551-8490](https://orcid.org/0009-0001-4551-8490)
 
-The project pins Lean 4.34.1 and its mathlib revision. From the repository root, run the following commands with Elan installed.
+Dehao Lin directed the research and set the scope of the papers. OpenAI Codex contributed to developing and simplifying the arguments, drafting and revising the manuscripts, checking formulas and references, and preparing the sources and PDFs.
 
-```sh
-cd lean
-lake exe cache get
-lake build
-lake env lean IsoProofAudit.lean
-lake env leanchecker --fresh --verbose IsoProof
-lake env leanchecker --fresh --verbose IsoProofAudit
-```
+Cite the individual manuscripts for their mathematical results and the tagged version for the Lean artifacts. [Citation metadata](CITATION.cff) · [Paper citations and archive metadata](docs/CITATION.md) · [Source attribution](docs/formalization/README.md#source-attribution)
 
-The project includes the [reused Lean sources](https://github.com/LeoLam233/ising-bulk-natural-boundary/tree/fd0fd6ebe8b82a00184735ad06c0db483923c244/lean) from the earlier collection and their [license notices](third-party/ising-bulk-natural-boundary/).
+## Earlier and related work
 
-## Authorship and AI contributions
-
-**Dehao Lin** · School of Physics, Sun Yat-sen University · [ORCID 0009-0001-4551-8490](https://orcid.org/0009-0001-4551-8490)
-
-The repository maintainer directed the project, set the scope of the two papers, and proposed using insights from each proof to simplify the others. OpenAI Codex contributed to developing and simplifying the mathematical arguments, drafting and revising the manuscripts, checking formulas and references, and preparing the TeX and PDF files.
-
-## Related papers
-
-An [earlier collection of eight papers](https://github.com/LeoLam233/ising-bulk-natural-boundary) treats natural boundaries in four settings: low temperature, high temperature, fixed anisotropy, and two independent complex couplings. It gives two proofs for each setting.
+- Earlier PDFs and TeX from before the November 24, 2026 revision are in the [manuscript archive](archive/before-2026-11-24/). The immediately preceding versions are available at the [previous manuscript commit](https://github.com/LeoLam233/square-lattice-ising-susceptibility/tree/b55ee69bbf418b63eab12017ebc7240ca3b2797d).
+- The separate reconstructed proof is available in [PDF](alternative-proof/ising-susceptibility-reconstructed.pdf) and [TeX](alternative-proof/ising-susceptibility-reconstructed.tex).
+- An earlier eight-paper collection gives two proofs in each of four settings covering the two isotropic phases, fixed anisotropy and independent complex couplings. [Earlier collection](https://github.com/LeoLam233/ising-bulk-natural-boundary)

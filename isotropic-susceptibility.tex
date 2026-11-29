@@ -70,9 +70,11 @@ reduced zero-field susceptibilities are
 The first sum is taken at $0<s<1$, the second at $s>1$ in the plus
 pure state. Spin reversal gives the same connected sum in the minus
 state. Both sums include the origin. For a magnetic field in energy
-units the physical susceptibilities are $\chi_\nu=\beta X_\nu$,
-with the ordered-state response taken from positive field in the
-plus phase \cite[(1.7)--(1.10)]{ONGP}.
+units the physical susceptibilities are $\chi_\nu=\beta X_\nu$
+\cite[(1.7)--(1.10)]{ONGP}. Appendix~\ref{app:response} identifies
+this quantity with the derivative of the magnetization at zero field,
+from both sides in the high-temperature phase and from positive field
+in the ordered plus state.
 
 \begin{theorem}
 $X_H$ is holomorphic on $|s|<1$, with $X_H(0)=1$, and $X_L$ is
@@ -131,6 +133,15 @@ The connected correlation at $(a,b)$ is the sum of
 $I_N(|a|,b;E)$ over positive odd $N$ in the high-temperature phase
 and positive even $N$ in the low-temperature phase, multiplied by
 $a_H=(1-s^4)^{1/4}/s$ and $a_L=(1-s^{-4})^{1/4}$, respectively.
+To identify the boundary condition in this formula, write
+$C_{\rm per}(a,b)$ for the thermodynamic limit of the periodic
+two-spin function. For the isotropic ferromagnet, Benettin et al.\
+\cite[(1.3), (1.6), (3.1)--(3.2)]{BGJS} show that, at every fixed
+displacement, $C_{\rm per}(a,b)$ is also the limit in centered squares
+with plus boundary. Their spontaneous magnetization is zero for $s<1$
+and $(1-s^{-4})^{1/8}$ for $s>1$ \cite[(1.1), (1.5)]{BGJS}.
+Thus subtracting the square of the plus-state mean removes exactly
+the vacuum term in the even expansion.
 The fourth roots tend to one at $s=0$ and $s=\infty$, respectively.
 
 There are $N(N-1)/2$ pairs in \eqref{site}. Bounding them separately
@@ -520,6 +531,56 @@ $\widetilde\chi_\nu(w)=F_\nu(1/(2w))$ in the normalization above.
 A differential relation for either germ at $w=0$ would yield one
 for $F_\nu(E)$ by the chain rule, since $w=1/(2E)$ is birational.
 
+\appendix
+\section{The zero-field response}\label{app:response}
+
+Fix a real temperature in either open phase. Let $m_V(h)$ be the
+mean spin at the origin in a square $V$ with plus boundary and uniform
+field $h$ in energy units. Conditioning a larger square on the spins
+outside $V$ and applying ferromagnetic stochastic order bounds its mean
+by $m_V(h)$. Thus the decreasing box limits $m(h)$ exist for either
+sign of $h$. Write $C(v)=\langle\sigma_0\sigma_v\rangle_+-m(0)^2$.
+The site estimate in Section~2 gives $\sum_v|C(v)|<\infty$.
+
+Finite-volume differentiation gives
+$m_V'(0)=\beta\sum_{v\in V}\operatorname{Cov}_{V,+,0}
+(\sigma_0,\sigma_v)$. The GHS inequality
+\cite[Theorem~1.5]{CGN} makes $m_V$ concave on $h\ge0$.
+It also bounds each covariance in this sum by $C(v)$. Indeed,
+in a larger square put a positive field on all spins outside $V$.
+Each derivative of the covariance with respect to one of these fields
+is a nonpositive third cumulant. Sending the pinning field to infinity
+gives the plus boundary on $V$, and releasing it gives the larger
+zero-field covariance. The latter tends to $C(v)$.
+The covariances are nonnegative by ferromagnetic association.
+Passing the concavity bound to the box limit yields
+\[
+ m(h)-m(0)\le h L,\qquad L=\beta\sum_v C(v),\qquad h>0 .
+\]
+
+For a finite set $D$ of sites let $S_D=\sum_{v\in D}\sigma_v$.
+Applying the field on $D$ alone gives the mean
+\[
+ m_D(h)=\frac{\langle\sigma_0 e^{\beta h S_D}\rangle_+}
+                   {\langle e^{\beta h S_D}\rangle_+},
+ \qquad m_D'(0)=L_D=\beta\sum_{v\in D}C(v).
+\]
+This identity follows by tilting each finite-box measure and passing
+its finitely many spin probabilities to the limit.
+By field monotonicity, $m_D(h)\le m(h)$ for $h>0$, with equality
+at zero. The lower right difference quotient is therefore at least
+$L_D$. Exhausting the lattice gives $m'(0+)=L$ in both phases.
+
+At high temperature $m(0)=0$. For $h<0$, spin reversal changes the
+plus boundary at $-h$ into the minus boundary at $h$. Boundary
+monotonicity and then field monotonicity give
+$-m(-h)\le m(h)\le m_D(h)$. Dividing by $h<0$ gives
+\[
+ L_D\le\liminf_{h\uparrow0}\frac{m(h)}h
+ \le\limsup_{h\uparrow0}\frac{m(h)}h\le L .
+\]
+Since $L_D\to L$, this identifies the two-sided derivative.
+
 \begingroup\small
 \begin{thebibliography}{9}
 \setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}
@@ -550,6 +611,14 @@ correlations: Convergence of the scaling limit}, Adv. Appl. Math.
 susceptibility expansion for the two-dimensional Ising model},
 J. Stat. Phys. \textbf{156}(6) (2014), 1125--1135.
 \href{https://doi.org/10.1007/s10955-014-1061-4}{doi:10.1007/s10955-014-1061-4}.
+\bibitem{BGJS} G. Benettin, G. Gallavotti, G. Jona-Lasinio and A. L. Stella,
+\emph{On the Onsager--Yang-value of the spontaneous magnetization},
+Commun. Math. Phys. \textbf{30} (1973), 45--54.
+\href{https://doi.org/10.1007/BF01646687}{doi:10.1007/BF01646687}.
+\bibitem{CGN} F. Camia, C. Garban and C. M. Newman,
+\emph{The Ising magnetization exponent on $\mathbb Z^2$ is $1/15$},
+Probab. Theory Relat. Fields \textbf{160} (2014), 175--187.
+\href{https://doi.org/10.1007/s00440-013-0526-8}{doi:10.1007/s00440-013-0526-8}.
 \end{thebibliography}
 \endgroup
 \end{document}
