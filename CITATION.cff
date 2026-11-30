@@ -19,19 +19,29 @@ keywords:
   - differential transcendence
   - Lean 4
 references:
-  - type: unpublished
+  - type: generic
     title: "Natural boundary and differential transcendence of the isotropic square-lattice Ising susceptibility"
     authors:
       - family-names: Lin
         given-names: Dehao
         orcid: "https://orcid.org/0009-0001-4551-8490"
     year: 2026
-    url: "https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/download/v1.0.0/isotropic-susceptibility.pdf"
-  - type: unpublished
+    publisher:
+      name: Zenodo
+    version: "1.0.0"
+    notes: "Preprint"
+    doi: "10.5281/zenodo.24684773"
+    url: "https://zenodo.org/records/24684773"
+  - type: generic
     title: "Boundary jets of the anisotropic square-lattice Ising susceptibility"
     authors:
       - family-names: Lin
         given-names: Dehao
         orcid: "https://orcid.org/0009-0001-4551-8490"
     year: 2026
-    url: "https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/download/v1.0.0/anisotropic-susceptibility-boundary-jets.pdf"
+    publisher:
+      name: Zenodo
+    version: "1.0.0"
+    notes: "Preprint"
+    doi: "10.5281/zenodo.24684820"
+    url: "https://zenodo.org/records/24684820"

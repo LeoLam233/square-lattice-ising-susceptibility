@@ -2,10 +2,10 @@
 
 Two papers and independent Lean 4 formalizations of the full zero-field susceptibility of the square-lattice Ising model in the high- and low-temperature phases. [Release v1.0.0](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/tag/v1.0.0)
 
-| Paper | Manuscript | Lean project |
-| --- | --- | --- |
-| Natural boundary and differential transcendence of the isotropic square-lattice Ising susceptibility | [PDF, 8 pages](isotropic-susceptibility.pdf) · [TeX](isotropic-susceptibility.tex) | [Project](lean/isotropic/) · [Root](lean/isotropic/IsoManuscript.lean) · [Physical theorem](lean/isotropic/IsingCommon/ManuscriptIsotropicResponse.lean#L176) |
-| Boundary jets of the anisotropic square-lattice Ising susceptibility | [PDF, 42 pages](anisotropic-susceptibility-boundary-jets.pdf) · [TeX](anisotropic-susceptibility-boundary-jets.tex) | [Project](lean/anisotropic/) · [Root](lean/anisotropic/BoundaryJetsManuscript.lean) · [Physical theorem](lean/anisotropic/IsingCommon/ManuscriptPlaneIdentification.lean#L133) |
+| Paper | Manuscript | Lean project | Zenodo preprint |
+| --- | --- | --- | --- |
+| Natural boundary and differential transcendence of the isotropic square-lattice Ising susceptibility | [PDF, 8 pages](isotropic-susceptibility.pdf) · [TeX](isotropic-susceptibility.tex) | [Project](lean/isotropic/) · [Root](lean/isotropic/IsoManuscript.lean) · [Physical theorem](lean/isotropic/IsingCommon/ManuscriptIsotropicResponse.lean#L176) | [10.5281/zenodo.24684773](https://doi.org/10.5281/zenodo.24684773) |
+| Boundary jets of the anisotropic square-lattice Ising susceptibility | [PDF, 42 pages](anisotropic-susceptibility-boundary-jets.pdf) · [TeX](anisotropic-susceptibility-boundary-jets.tex) | [Project](lean/anisotropic/) · [Root](lean/anisotropic/BoundaryJetsManuscript.lean) · [Physical theorem](lean/anisotropic/IsingCommon/ManuscriptPlaneIdentification.lean#L133) | [10.5281/zenodo.24684820](https://doi.org/10.5281/zenodo.24684820) |
 
 ## Results
 
