@@ -3,7 +3,7 @@
 ## Papers
 
 - Lin, Dehao (2026). *Natural boundary and differential transcendence of the isotropic square-lattice Ising susceptibility*. Zenodo preprint v1.0.0, 8 pp. [Versioned PDF](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/download/v1.0.0/isotropic-susceptibility.pdf) · [DOI 10.5281/zenodo.24684773](https://doi.org/10.5281/zenodo.24684773)
-- Lin, Dehao (2026). *Boundary jets of the anisotropic square-lattice Ising susceptibility*. Zenodo preprint v1.0.0, 42 pp. [Versioned PDF](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/download/v1.0.0/anisotropic-susceptibility-boundary-jets.pdf) · [DOI 10.5281/zenodo.24684820](https://doi.org/10.5281/zenodo.24684820)
+- Lin, Dehao (2026). *Boundary jets of the anisotropic square-lattice Ising susceptibility*. Revised December 1, 2026, 43 pp. [Versioned PDF](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/download/v1.1.0/anisotropic-susceptibility-boundary-jets.pdf) · [Earlier 42-page Zenodo preprint, v1.0.0](https://doi.org/10.5281/zenodo.24684820)
 
 ## Research software and publication bundle
 
@@ -13,11 +13,11 @@
 | Creator | Dehao Lin |
 | Affiliation | School of Physics, Sun Yat-sen University |
 | ORCID | [0009-0001-4551-8490](https://orcid.org/0009-0001-4551-8490) |
-| Version | 1.0.0 |
-| GitHub publication date | November 29, 2026 |
+| Version | 1.1.0 |
+| GitHub publication date | December 1, 2026 |
 | Resource type | Research software, with two accompanying manuscripts |
 | Language | English |
-| Release and citation URL | [GitHub release v1.0.0](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/tag/v1.0.0) |
+| Release and citation URL | [GitHub release v1.1.0](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/tag/v1.1.0) |
 | License scope | MIT for the identified code from the earlier eight-paper collection, which has a CC BY 4.0 notice for its own documentation and manuscripts. The pinned dependencies carry their upstream notices. The supplied material specifies no bundle-wide license. |
 
-Cite the software as Lin, Dehao (2026). *Square-lattice Ising susceptibility* (v1.0.0) [research software]. GitHub. [Machine-readable citation](../CITATION.cff) · [Existing license notices](../third-party/ising-bulk-natural-boundary/) · [Source attribution](formalization/upstream-source-attribution.tsv)
+Cite the software as Lin, Dehao (2026). *Square-lattice Ising susceptibility* (v1.1.0) [research software]. GitHub. [Machine-readable citation](../CITATION.cff) · [Existing license notices](../third-party/ising-bulk-natural-boundary/) · [Source attribution](formalization/upstream-source-attribution.tsv)

@@ -34,15 +34,16 @@ theorem conjugate_modulus {d : ℕ} {S : ParameterPoint d→ℂ} {K : Set (Fin d
     (fun e=>hn ((starRingEnd ℂ).injective e)) (by simpa only [dist_conj_conj] using hd)
   simpa only [←map_sub,norm_conj,dist_conj_conj] using q
 
-theorem lower_budget : lowerBudgetTarget := by
-  intro d F hF K hK hKP m J hm hj
+theorem lower_budget_all_cutoffs :
+    allCutoffBudget lowerCollarAdmissible lowerStrip lowerInside lowerLocalHolomorphic := by
+  intro d F hF K hK hKP m J hj
   let G:=reflectedCollar F
   let K':=star '' K
   have hKG : K'⊆parameterSet G := by
     rintro _ ⟨η,hη,rfl⟩
     exact star_collar_parameter F (hKP hη)
   obtain ⟨v,hv,κ,hκ,B,hB,D,S,terms,tail,head,full,moduli,odd⟩:=
-    manuscript_noncollinear_budget d G (mirror_collar_admissible hF) K' (hK.image continuous_star) hKG m J hm hj
+    noncollinear_budget_all_cutoffs d G (mirror_collar_admissible hF) K' (hK.image continuous_star) hKG m J hj
   obtain ⟨r,hr,U,hU,hsub,hmargin⟩:=collar_comparison_region hF
   let y:=min v r
   have yv : y≤v:=min_le_left _ _
@@ -100,6 +101,10 @@ theorem lower_budget : lowerBudgetTarget := by
     intro z hz
     exact (congrArg conj (he (x:=conj z) (imap hz))).trans
       (lower_tail_mixed F hU hmargin 1 [] j (opened hz hη)).symm
+
+theorem lower_budget : lowerBudgetTarget := by
+  intro d F hF K hK hKP m J _ hj
+  exact lower_budget_all_cutoffs d F hF K hK hKP m J hj
 
 end
 end LinIsing.UISDC.Orientation

@@ -1,17 +1,17 @@
 # Square-lattice Ising susceptibility
 
-Two papers and independent Lean 4 formalizations of the full zero-field susceptibility of the square-lattice Ising model in the high- and low-temperature phases. [Release v1.0.0](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/tag/v1.0.0)
+Two papers and independent Lean 4 formalizations of the full zero-field susceptibility of the square-lattice Ising model in the high- and low-temperature phases. [Release v1.1.0](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/tag/v1.1.0)
 
-| Paper | Manuscript | Lean project | Zenodo preprint |
+| Paper | Manuscript | Lean project | Archived preprint (v1.0.0) |
 | --- | --- | --- | --- |
 | Natural boundary and differential transcendence of the isotropic square-lattice Ising susceptibility | [PDF, 8 pages](isotropic-susceptibility.pdf) · [TeX](isotropic-susceptibility.tex) | [Project](lean/isotropic/) · [Root](lean/isotropic/IsoManuscript.lean) · [Physical theorem](lean/isotropic/IsingCommon/ManuscriptIsotropicResponse.lean#L176) | [10.5281/zenodo.24684773](https://doi.org/10.5281/zenodo.24684773) |
-| Boundary jets of the anisotropic square-lattice Ising susceptibility | [PDF, 42 pages](anisotropic-susceptibility-boundary-jets.pdf) · [TeX](anisotropic-susceptibility-boundary-jets.tex) | [Project](lean/anisotropic/) · [Root](lean/anisotropic/BoundaryJetsManuscript.lean) · [Physical theorem](lean/anisotropic/IsingCommon/ManuscriptPlaneIdentification.lean#L133) | [10.5281/zenodo.24684820](https://doi.org/10.5281/zenodo.24684820) |
+| Boundary jets of the anisotropic square-lattice Ising susceptibility | [PDF, 43 pages](anisotropic-susceptibility-boundary-jets.pdf) · [TeX](anisotropic-susceptibility-boundary-jets.tex) | [Project](lean/anisotropic/) · [Root](lean/anisotropic/BoundaryJetsManuscript.lean) · [Physical theorem](lean/anisotropic/IsingCommon/ManuscriptPlaneIdentification.lean#L148) | [10.5281/zenodo.24684820](https://doi.org/10.5281/zenodo.24684820) |
 
 ## Results
 
 The isotropic paper proves that the unit circle in `s = sinh(2βJ)` is a natural boundary for the complete reduced susceptibility in both phases and for its physical counterparts with the appropriate branch of the temperature factor. The physical and reduced germs are differentially transcendental over the rational functions in `s`. The proof controls the infinite tail and shows that the first resonant singularity persists in the full sum.
 
-The anisotropic paper identifies the two physical holomorphy domains in the independent complex couplings. On each domain the complete susceptibility is single-valued and jointly holomorphic, with no continuation through a finite boundary point. Every fixed finite positive coupling ratio, including irrational ratios, gives a natural boundary and differential transcendence for both physical and reduced susceptibilities in both phases. The paper gives sharp radial asymptotics at selected isotropic resonances, with a Hölder-`1/2` last continuous derivative in the low-temperature phase and a log-Lipschitz one in the high-temperature phase. It gives an exact Taylor-coefficient growth indicator at selected negative noncollinear high-temperature edges.
+The anisotropic paper identifies the two physical holomorphy domains in the independent complex couplings. On each domain the complete susceptibility is single-valued and jointly holomorphic, with no continuation through a finite boundary point. Every fixed finite positive coupling ratio, including irrational ratios, gives a natural boundary and differential transcendence for both physical and reduced susceptibilities in both phases. The paper gives sharp radial asymptotics at selected isotropic resonances, with a Hölder-`1/2` last continuous derivative in the low-temperature phase and a log-Lipschitz one in the high-temperature phase. The regular boundary estimates start at two particles in the low-temperature phase and at three after the one-particle term in the high-temperature phase. It gives an exact Taylor-coefficient growth indicator at selected negative noncollinear high-temperature edges.
 
 ## Formalization and reproduction
 
@@ -29,6 +29,6 @@ Cite the individual manuscripts for their mathematical results and the tagged ve
 
 ## Earlier and related work
 
-- Earlier PDFs and TeX from before the November 24, 2026 revision are in the [manuscript archive](archive/before-2026-11-24/). The immediately preceding versions are available at the [previous manuscript commit](https://github.com/LeoLam233/square-lattice-ising-susceptibility/tree/b55ee69bbf418b63eab12017ebc7240ca3b2797d).
+- Earlier PDFs and TeX from before the November 24, 2026 revision are in the [manuscript archive](archive/before-2026-11-24/). The preceding 42-page boundary-jets paper and its formalization are in [release v1.0.0](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/tag/v1.0.0).
 - The separate reconstructed proof is available in [PDF](alternative-proof/ising-susceptibility-reconstructed.pdf) and [TeX](alternative-proof/ising-susceptibility-reconstructed.tex).
 - An earlier eight-paper collection gives two proofs in each of four settings covering the two isotropic phases, fixed anisotropy and independent complex couplings. [Earlier collection](https://github.com/LeoLam233/ising-bulk-natural-boundary)

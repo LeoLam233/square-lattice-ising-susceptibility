@@ -2,15 +2,15 @@ cff-version: "1.2.0"
 message: "Cite the papers for mathematical results and this version for the Lean formalizations."
 title: "Square-lattice Ising susceptibility"
 type: software
-version: "1.0.0"
-date-released: "2026-11-29"
+version: "1.1.0"
+date-released: "2026-12-01"
 authors:
   - family-names: Lin
     given-names: Dehao
     affiliation: "School of Physics, Sun Yat-sen University"
     orcid: "https://orcid.org/0009-0001-4551-8490"
 repository-code: "https://github.com/LeoLam233/square-lattice-ising-susceptibility"
-url: "https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/tag/v1.0.0"
+url: "https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/tag/v1.1.0"
 abstract: "Two manuscripts and independent Lean 4 projects on natural boundaries, differential transcendence, and sharp boundary asymptotics of the full zero-field square-lattice Ising susceptibility."
 keywords:
   - Ising model
@@ -45,3 +45,13 @@ references:
     notes: "Preprint"
     doi: "10.5281/zenodo.24684820"
     url: "https://zenodo.org/records/24684820"
+  - type: generic
+    title: "Boundary jets of the anisotropic square-lattice Ising susceptibility"
+    authors:
+      - family-names: Lin
+        given-names: Dehao
+        orcid: "https://orcid.org/0009-0001-4551-8490"
+    year: 2026
+    version: "1.1.0"
+    notes: "Revised preprint, 43 pages"
+    url: "https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/download/v1.1.0/anisotropic-susceptibility-boundary-jets.pdf"

@@ -21,14 +21,14 @@ theorem kept_head_order {m N : ℕ} (h : Collar.keep (Collar.physicalParity m) (
 
 theorem physical_full_head_trace {d : ℕ} (F : Collar.Family d) (hF : Collar.Admissible F)
     {K : Set (Fin d→ℂ)} (hK : IsCompact K) (hKP : K⊆Collar.parameterSet F)
-    {m J : ℕ} (hm : 2≤m) (hj : 2*J<(m+2)^2-3) :
+    {m J : ℕ} (hj : 2*J<(m+2)^2-3) :
     ∃ y>0,∀ η∈K,∀ j≤J,∃ T : ℂ→ℂ,
       ContinuousOn T (Collar.strip F.a F.b y∩{z | Collar.headAllowed m z.re}) ∧
       EqOn T (iteratedDeriv j (fun z=>Collar.mixedTail F (firstParity m) z η))
         (Collar.inside F.a F.b y∩{z | Collar.headAllowed m z.re}) := by
   classical
   obtain ⟨a,ha,regular⟩:=physical_head_regular_region F hF
-  obtain ⟨v,hv,_,_,_,tail⟩:=physical_tail_series F hF hK hKP hm hj
+  obtain ⟨v,hv,_,_,_,tail⟩:=physical_tail_series F hF hK hKP hj
   obtain ⟨U,hU,hbase,inside⟩:=physical_interior_jets F hF
   obtain ⟨r,hr,hr1,R⟩:=common_thermal_rectangle hF hU hbase
   let y:=min a (min v (r/2))

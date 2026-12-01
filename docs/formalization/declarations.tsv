@@ -22,7 +22,7 @@ ISO.radial	LinIsing.ISO.complete_critical_particle_divergence LinIsing.ISO.compl
 ISO.remainder	LinIsing.ISO.physical_first_resonance LinIsing.ISO.other_particle_bound LinIsing.ISO.order_without_collision_extension LinIsing.ISO.complete_subcritical_particle_bound LinIsing.ISO.physical_tail_same_ray LinIsing.ISO.full_jet_at_one_head_index
 ISO.transport	LinIsing.ISO.signed_resonance_growth LinIsing.ISO.grid_temperature_growth LinIsing.ISO.exterior_beta_unit_germ LinIsing.ISO.true_grid_in_unit_neighborhood LinIsing.ISO.exterior_beta_sheet_of_continuation LinIsing.ISO.exponential_real_initial
 ISO.separant	LinIsing.ISO.physical_separant
-UISDC.thm:unified	LinIsing.UISDC.complete_physical_main
+UISDC.thm:unified	LinIsing.UISDC.complete_physical_main LinIsing.UISDC.RealPlane.manuscript_from_sources
 UISDC.thm:unified/i	LinIsing.UISDC.Exhaustion.coupling_domains
 UISDC.thm:unified/ii	LinIsing.UISDC.physical_functions
 UISDC.thm:unified/iii	LinIsing.UISDC.PhysicalBoundary.manuscript_joint_boundary
@@ -56,7 +56,7 @@ UISDC.neg:new:indicator	LinIsing.UISDC.Negative.physical_negative_indicator
 UISDC.neg:new:transport	LinIsing.UISDC.Negative.Transport.manuscript_real_analytic_transport LinIsing.UISDC.Orientation.lower_coordinate_transport LinIsing.UISDC.Orientation.negative_physical_indicator LinIsing.UISDC.Orientation.negative_line_indicators
 UISDC.da:new:separant	LinIsing.UISDC.SeparantProof.manuscript_separant
 UISDC.da:radial	LinIsing.UISDC.Euler.manuscript_radial_derivation
-UISDC.lem:analytic-det	LinIsing.UISDC.Cluster.physical_pair_estimate LinIsing.UISDC.Cluster.pair_limit_allowed LinIsing.UISDC.Cluster.ordinary_is_pair_limit LinIsing.UISDC.Cluster.manuscript_pair_estimate LinIsing.UISDC.Cluster.divided_block_identity LinIsing.UISDC.Cluster.divided_block_quotient LinIsing.UISDC.Cluster.subarray_allowed LinIsing.UISDC.Cluster.ordinary_pair_square
+UISDC.lem:analytic-det	LinIsing.UISDC.Cluster.physical_pair_estimate LinIsing.UISDC.Cluster.pair_limit_allowed LinIsing.UISDC.Cluster.ordinary_is_pair_limit LinIsing.UISDC.Cluster.manuscript_pair_estimate LinIsing.UISDC.Cluster.divided_block_identity LinIsing.UISDC.Cluster.divided_block_quotient LinIsing.UISDC.Cluster.subarray_allowed LinIsing.UISDC.Cluster.ordinary_pair_square LinIsing.UISDC.Noncollinear.physical_pair_limit
 UISDC.lem:gaussian-period	LinIsing.UISDC.Periods.manuscript_gaussian_period LinIsing.UISDC.Periods.manuscript_beta_period LinIsing.UISDC.Periods.affine_beta_integrable LinIsing.UISDC.Periods.betaBranchPower_compatible_logs
 UISDC.p:transfer	LinIsing.UISDC.Transfer.SourceData.manuscript_transfer LinIsing.UISDC.Transfer.total_momentum_lift LinIsing.UISDC.Transfer.sine_weight_physical LinIsing.UISDC.Winding.windingDistance_isLeast
 UISDC.lem:local-period	LinIsing.UISDC.LocalPeriod.manuscript_local_period LinIsing.UISDC.LocalPeriod.literal_period_value LinIsing.UISDC.LocalPeriod.literal_gaussian_value
@@ -626,7 +626,10 @@ ISO.revised:main	LinIsing.UISDC.IsotropicResponse.physical_identifications LinIs
 UISDC.revised:periodic	LinIsing.UISDC.RealPlane.unordered_plane_series LinIsing.UISDC.RealPlane.plane_axis_limit
 UISDC.revised:states	LinIsing.UISDC.RealPlane.equal_even_moments LinIsing.UISDC.RealPlane.periodic_is_plus
 UISDC.revised:magnetization	LinIsing.UISDC.RealPlane.state_and_order_parameter LinIsing.UISDC.RealPlane.real_spin_identification
-UISDC.revised:main	LinIsing.UISDC.RealPlane.manuscript_from_sources
+UISDC.revised:main	LinIsing.UISDC.RealPlane.manuscript_from_sources LinIsing.UISDC.FixedJets.manuscript_boundary_derivatives LinIsing.UISDC.PhysicalDifferential.manuscript_differential_over_rational_fields
 UISDC.revised:field-left	LinIsing.UISDC.EnergyField.energy_field_derivative LinIsing.UISDC.EnergyField.negative_local_upper LinIsing.UISDC.EnergyField.reflected_plus_order LinIsing.UISDC.EnergyField.two_sided_from_flip
 UISDC.revised:factor-measurability	LinIsing.UISDC.Transfer.SourceData.manuscript_transfer LinIsing.UISDC.Noncollinear.actual_transfer_source BoundaryJets.Tails.analyticAt_integral_of_common_bounded_disk
 UISDC.revised:cutoff	LinIsing.UISDC.LocalPeriod.cutoff_representative LinIsing.UISDC.LocalPeriod.representative_periods LinIsing.UISDC.LocalPeriod.manuscript_local_period
+UISDC.thm:unified/vi.all-first-indices	LinIsing.UISDC.FixedJets.manuscript_boundary_derivatives
+UISDC.edge:new:budget.all-first-indices	LinIsing.UISDC.Noncollinear.noncollinear_budget_all_cutoffs LinIsing.UISDC.Orientation.lower_budget_all_cutoffs
+UISDC.thm:unified/viii.physical-s	LinIsing.UISDC.PhysicalDifferential.manuscript_differential_over_rational_fields

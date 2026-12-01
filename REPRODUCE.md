@@ -32,11 +32,11 @@ Run these commands from the repository root. `lake exe cache get` retrieves the 
 )
 ```
 
-The recorded run on WSL2 used three Lean threads and replayed one root at a time. Its host had 15 GiB RAM, with 4 GiB of ordinary swap and another 12 GiB of temporary swap on ext4. See the [verification record](TECHNICAL_VERIFICATION.md) for the toolchain, build results and replay hashes.
+The recorded run on WSL2 used three Lean threads and replayed one root at a time. The run used an ext4 working directory. See the [verification record](TECHNICAL_VERIFICATION.md) for the toolchain, build results and replay hashes.
 
 ## Use either standalone ZIP
 
-Download either Lean ZIP and the release's `SHA256SUMS` into the same directory. Check the selected archive with `grep '  isotropic-lean.zip$' SHA256SUMS | sha256sum -c -` for the isotropic ZIP, or use `anisotropic-boundary-jets-lean.zip` in the pattern for the anisotropic ZIP. Extract into its own directory and run `sha256sum -c SHA256SUMS` inside that directory. The same build and replay commands apply from its `project/` directory. [Release downloads](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/tag/v1.0.0)
+Download either Lean ZIP and the release's `SHA256SUMS` into the same directory. Check the selected archive with `grep '  isotropic-lean.zip$' SHA256SUMS | sha256sum -c -` for the isotropic ZIP, or use `anisotropic-boundary-jets-lean.zip` in the pattern for the anisotropic ZIP. Extract into its own directory and run `sha256sum -c SHA256SUMS` inside that directory. The same build and replay commands apply from its `project/` directory. [Release downloads](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/tag/v1.1.0)
 
 Each ZIP includes source packs for all nine locked dependencies. With the pinned compiler already installed, use the following to restore the source checkouts and build from those copies. Use `BoundaryJetsManuscript` as the root for the anisotropic ZIP.
 
@@ -89,6 +89,7 @@ export SOURCE_DATE_EPOCH=1795910400 FORCE_SOURCE_DATE=1 TZ=UTC
 for pass in 1 2; do
   pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -recorder isotropic-susceptibility.tex
 done
+export SOURCE_DATE_EPOCH=1796083200
 for pass in 1 2 3; do
   pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -recorder anisotropic-susceptibility-boundary-jets.tex
 done

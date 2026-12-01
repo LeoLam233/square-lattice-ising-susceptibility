@@ -42,7 +42,7 @@
 \author{Dehao Lin\\
   \small School of Physics, Sun Yat-sen University\\
   \small\href{https://orcid.org/0009-0001-4551-8490}{ORCID 0009-0001-4551-8490}}
-\date{21 November 2026}
+\date{1 December 2026}
 \makeatletter
 \renewcommand{\@maketitle}{\begin{center}
   \vspace*{.5\baselineskip}{\LARGE\@title\par}\vspace{.6\baselineskip}
@@ -170,9 +170,17 @@ For real positive noncritical couplings the physical functions are
  &&p>1,\qquad M^2=(1-p^{-2})^{1/4}.
  \label{eq:defL}
 \end{align}
-The fourth root is positive on the real physical region. The origin and
-both axes belong to these sums; the low-temperature origin contributes
-$1-M^2$. The subtraction is sitewise in the plus state.
+The fourth root is positive on the real physical region. The sums include the origin and both lattice axes. The origin contributes
+$1-M^2$ in LT. The subtraction is sitewise in the plus state.
+
+On a finite periodic rectangle $\Lambda$ the spin weight is proportional to
+\[
+ \exp\!\left\{\sum_{v\in\Lambda}
+ (K_x\sigma_v\sigma_{v+e_1}+K_y\sigma_v\sigma_{v+e_2}
+             +\beta H\sigma_v)\right\},
+\]
+where $H$ is the external magnetic field in energy units. The sums above
+are the reduced zero-field susceptibilities.
 
 A fixed finite positive anisotropy ratio $\lambda$ determines the
 temperature line and its physical susceptibility by
@@ -196,11 +204,20 @@ After exchanging axes if necessary, the spectral representation there
 is $A=Sb+T\sigma$, where $-1<b<1$ and $\sigma=\pm1$ is the unique
 endpoint coordinate. The edge coordinate $h=A/S-\sigma B$ equals $b$
 on the face. A transverse curve with $h'\ne0$ is locally a graph $B=B(h)$.
-The selected spectral angles in (iii) have $b=\cos(2\pi r/q)$ with
-$q$ an odd prime and $0<r<q/2$. For uniform estimates the graphs are
-bounded and holomorphic on a common larger parameter polydisk, with
-$|\Im B|\ge\beta>0$ along the edge. The negative HT assertion in (vii)
-also holds for any odd denominator $q\ge3$ with $(r,q)=1$.
+An admissible family on a fixed face consists of graphs $B(h,\eta)$ on the
+physical branch, bounded and holomorphic on a common neighborhood of
+$I\times\overline{\mathcal P^+}$, where $I\Subset(-1,1)$ is an edge
+interval and $\mathcal P^+$ is a parameter polydisk. The interior of the
+one-sided collar lies in the chosen physical component, and $|\Im B|\ge\beta_0>0$ on the
+edge, with fixed sign. Uniform estimates are taken on
+$\mathcal P\Subset\mathcal P^+$. In Theorem~\ref{neg:new:indicator} the graphs
+are written in the normalized coordinate $\tau=(h-b)/B$.
+On a closed collar $[a,b]+\ii[0,y_0]$, a smaller closed collar means
+$[a',b']+\ii[0,y_1]$ with $a<a'\le b'<b$ and $0<y_1<y_0$,
+and likewise on the opposite side.
+The selected angles in (iii) have $b=\cos(2\pi r/q)$, where $q$ is an
+odd prime and $0<r<q/2$. The negative HT assertion in (vii) also holds
+for any odd denominator $q\ge3$ with $(r,q)=1$.
 
 \begingroup\clubpenalties 6 10000 10000 10000 10000 10000 0\relax
 \begin{theorem}\label{thm:unified}
@@ -220,16 +237,16 @@ subsets after every fixed mixed complex derivative.
 This also excludes a bypass in an unramified Riemann domain reached
 by analytic continuation from the physical germ. On a dense subset of
 every regular face, nonextension holds on every holomorphic transverse
-curve with nonramified edge coordinate. For each fixed selected phase,
-the estimates are locally uniform on compact admissible families of
-bounded holomorphic curves on common parameter polydisks with $|\Im B|$
-uniformly bounded away from zero.
+curve with nonramified edge coordinate. For each fixed selected phase, the tail estimates in
+Theorem~\ref{edge:new:budget}, the first-resonance limit in
+Proposition~\ref{prop:positive-edge}, and the upper bound in
+Theorem~\ref{neg:new:indicator} are locally uniform on admissible families.
 \item \textup{\textbf{Fixed anisotropy.}} For every finite $\lambda>0$,
 $\iota_\lambda^{-1}(\mathcal D_\nu)=\Omega_{\nu,\lambda}$.
 For each $\nu$, both $f_{\nu,\lambda}$ and $\chi_{\nu,\lambda}$ are
 holomorphic on $\Omega_{\nu,\lambda}$ and nonextendable through every
 boundary point.
-\item \textup{\textbf{Equal couplings.}} At $\lambda=1$, $s=\sinh t$ gives distinct normalized physical germs
+\item \textup{\textbf{Equal couplings.}} At $\lambda=1$, $s=\sinh t$ gives the two reduced susceptibility germs
 \[
  X_H(s)=\frac{(1-s^4)^{1/4}}{s}\sum_{N\ge1,\ N\ {\rm odd}}C_N(1/s),
  \qquad
@@ -237,29 +254,31 @@ boundary point.
 \]
 Here $C_N$ is the complete coefficient defined in
 \eqref{eq:iso-coefficient} below. The first function is single-valued
-on $|s|<1$, with $X_H(0)=1$; the second is single-valued on $|s|>1$,
-with onsite term $1-(1-s^{-4})^{1/4}$. Both have the whole unit circle
+on $|s|<1$ and satisfies $X_H(0)=1$. The second is single-valued on
+$|s|>1$. Its $(0,0)$ lattice summand contributes $1-(1-s^{-4})^{1/4}$.
+Both have the whole unit circle
 as a natural boundary. The map $\sinh$ is a biholomorphism from
 $\Omega_{H,1}$ to the disk and the universal covering from
 $\Omega_{L,1}$ to the exterior, with deck translations
 $t\mapsto t+2\pi\ii k$. The physical factor $\beta=t/(2J_x)$ is
 interpreted on this cover.
-\item \textup{\textbf{Boundary derivatives.}} Let $m\ge2$ be an integer cutoff. The complete tail over
-$N\ge m+2$, $N\equiv m\pmod2$, satisfies the collar estimates
-through derivative order $J$ whenever
+\item \textup{\textbf{Boundary derivatives.}} For each first particle number
+$n\ge2$, the complete tail over $N\ge n$, $N\equiv n\pmod2$, has
+continuous and uniformly bounded derivatives through every order $J$ with
 \begin{equation}
-                 2J<(m+2)^2-3.
+                 2J<n^2-3 .
                  \label{eq:common-budget}
 \end{equation}
-The derivatives are continuous and uniformly bounded on the closed
-regular noncollinear collars of Theorem~\ref{edge:new:budget}.
-At isotropy, with $E=s+s^{-1}$, they extend continuously to each compact
-subinterval of $(-2,0)\cup(0,2)$ from the physical side, with bounds
-summable in $N$. Write $n=m+2$ for the first tail index and let $j_*$
-be the greatest integer with $2j_*<n^2-3$. On shorter closed isotropic
-collars, the $j_*$th derivative of this tail has modulus $O(h^{1/2})$
-for even $n$ and $O(h\log(e/h))$ for odd $n$, where $h$ is distance
-in $E$. Its lower derivatives are Lipschitz.
+The estimates hold on the closed regular noncollinear collars of
+Theorem~\ref{edge:new:budget} and, at isotropy, up to each compact
+subinterval of $(-2,0)\cup(0,2)$ in $E=s+s^{-1}$ from the physical side.
+The bounds are summable in $N$. On smaller closed collars the highest
+such derivative has modulus $O(r^{1/2})$ for even $n$ and
+$O(r\log(e/r))$ for odd $n$, with $r$ measured in the edge coordinate
+($E$ at isotropy). The lower derivatives are Lipschitz. Thus $n=2$
+gives a H\"older-$1/2$ trace for the full reduced LT susceptibility,
+and at $n=3$ the HT tail following the one-particle term has a
+log-Lipschitz second derivative.
 For each physical slice and each finite order $r$, the complete
 physical function has continuous finite jets through order $r$ from a
 one-sided collar of a nonempty relatively open real-analytic boundary
@@ -284,9 +303,10 @@ order and a matching lower subsequence for each family member.
 Lemma~\ref{neg:new:transport} gives the exact transport under physical
 factors and nonramified coordinates.
 \item \textup{\textbf{Differential transcendence.}} Separately for each phase, $X_H(s)$ and $X_L(s)$ are
-differentially transcendental over $\C(s)$ and their corresponding
-physical germs under $s=\sinh t$ are differentially transcendental
-over $\C(t)$. For every fixed finite $\lambda>0$, including irrational
+differentially transcendental over $\C(s)$. At each positive physical
+basepoint, the germs $\arsinh(s)X_\nu(s)/(2J_x)$ are also differentially
+transcendental over $\C(s)$, with the inverse branch real on the positive
+axis and $J_x>0$. For every fixed finite $\lambda>0$, including irrational
 $\lambda$, both $f_{\nu,\lambda}$ and $\chi_{\nu,\lambda}$ are
 differentially transcendental over $\C(t)$, for each
 $\nu\in\{H,L\}$. Thus no nonzero polynomial differential identity
@@ -1071,24 +1091,35 @@ Fix $K_x,K_y>0$ with $p\ne1$. To specify the real state in
 \eqref{eq:real-site}, first send the length of a periodic rectangle
 to infinity at fixed circumference $W$. Its positive transfer matrix
 has a simple dominant Perron eigenvalue, so each local expectation
-has a cylinder limit. Equations (18), (20), (22), (24)--(25) and
-(35)--(39) of \cite{BL}, with the spin matrix elements of
-\cite[Theorem~6.1 and Remark~6.2]{IL}, give the cylinder two-spin
-function at every displacement $(a,b)$. The HT periodic zero mode
-changes occupation, giving odd particle numbers. In LT the even
-sector includes the vacuum. Transverse translation supplies the phase
-$\exp(\ii b\sum q_i)$, whose sine part cancels by reflection.
+has a cylinder limit. Write $R_W=\{2\pi k/W:0\le k<W\}$ for the periodic
+momenta and use $w_N$ from Section~\ref{sec:physical}, with $w_0=1$.
+Equations (35)--(39) of \cite{BL} and the spin matrix elements of
+\cite[Theorem~6.1 and Remark~6.2]{IL} give
+\[
+ C_W(a,b)=e_\nu\xi_{T,W}\,e^{-|a|/\Lambda_W}
+ \sum_{N}^{(\nu,W)}
+ \frac{e^{-N/\Lambda_W}}{W^N}
+ \sum_{q\in R_W^N} w_N(q)\,
+ e^{-\sum_i\eta_W(q_i)} Z^{|a|}\cos\!\left(b\sum_i q_i\right).
+\]
+Here $0\le N\le W$. The periodic zero mode changes occupation in HT,
+giving the odd sector. LT uses the even sector including the vacuum.
+At $a=0$ the same spectral sum follows by completeness of the row
+eigenstates. The factor $e_\nu=|1-p^{-2}|^{1/4}$ is the bulk factor
+in both phases.
 
-Here $\gamma(q)\ge\delta=\gamma(0)>0$ since
-$A^2-(S+T)^2=(1-p)^2$. The width corrections in \cite[(18), (20),
-(25)]{BL} tend uniformly to their plane values. Indeed the difference
-of the sums of a periodic strip-analytic function on the $W$-point
-grid and its half-mesh translate is $O(We^{-cW})$ by Fourier expansion.
-Apply this to $\gamma$, to $\log(1-e^{-\gamma(q)-\gamma(r)})$ in $r$,
-and twice to $\log\sinh((\gamma(q)+\gamma(r))/2)$.
-The gap permits bounded analytic branches on a common smaller strip.
+Since $A^2-(S+T)^2=(1-p)^2$, we have $\gamma(q)\ge\delta=\gamma(0)>0$.
+Let $\Delta_W$ be the sum over $R_W$ minus the sum over its half-mesh
+translate. For a periodic function analytic on a common strip, Fourier
+expansion gives $\Delta_W f=O(We^{-cW})$. Equations (18), (20) and (25)
+of \cite{BL} apply such differences to $\gamma$, to
+$\log(1-e^{-\gamma(q)-\gamma(r)})$ in $r$, and to
+$\log\sinh((\gamma(q)+\gamma(r))/2)$ in both variables through
+$\Delta_W^{(q)}\Delta_W^{(r)}$. The gap gives bounded analytic branches
+on a smaller strip, so $\Lambda_W^{-1}\to0$, $\eta_W\to0$ uniformly
+in momentum, and $\xi_{T,W}\to1$.
 Also $\sinh^2(\gamma(q)/2)=\sinh^2(\delta/2)+B\sin^2(q/2)$,
-so the addition formula gives $0\le P_{ij}\le1$. At fixed $a$ each
+so the addition formula gives $0\le P_{ij}\le1$. For each fixed $a$, including zero, the
 normalized $N$-particle grid sum is bounded by $C_a C^N/N!$
 uniformly in $W$. At fixed $N$ it tends to its integral by Riemann
 summation. The factorial bound then permits the particle sum to pass
@@ -1144,8 +1175,10 @@ to zero on differences $g-g\circ T$ for either coordinate shift
 $T$, by telescoping. The closed span of these differences is its
 orthogonal complement, and the averages are contractions. Write
 $m$ for the projection of $\sigma_0$. Then
-$\mu(m^2)=\mu(\sigma_0m)=M^2$, and
-$\mu(\sigma_x\mid m)=m$ for every $x$ by invariance and projection.
+$\mu(m^2)=\mu(\sigma_0m)=M^2$. By translation invariance $\sigma_x$ has
+the same projection $m$ at every site. Each bounded Borel function of $m$
+is invariant, hence orthogonal to $\sigma_x-m$. This gives
+$\mu(\sigma_x\mid m)=m$.
 Ignoring any fixed finite set of spins changes $m_L$ by $o(1)$.
 An almost surely convergent subsequence therefore gives a
 tail-measurable representative of $m$.
@@ -1252,8 +1285,8 @@ $\mathcal X_H(K_x,0)=\sum_{m\in\Z}\tanh(K_x)^{|m|}
 =e^{2K_x}$ on the real axis and then by analytic continuation.
 This decoupled restriction extends to an entire function.
 
-\subsection{The energy-field response}
-Finite-volume differentiation with respect to an energy field $h$
+\subsection{Response to the magnetic field}
+Finite-volume differentiation with respect to the external field $H$
 gives $\chi=\beta\mathcal X$. To pass this identity to the
 specified infinite-volume state, we compare finite plus boxes using
 field monotonicity. The GHS inequality for arbitrary
@@ -1265,7 +1298,7 @@ of a larger plus box. Covariances increase, so their nonnegative
 sums increase to the finite connected sum just constructed.
 Concavity in a uniform positive field gives
 \[
- m_V(h)-m_V(0)\le h m'_V(0)\le\beta h\mathcal X.
+ m_V(H)-m_V(0)\le H m'_V(0)\le\beta H\mathcal X.
 \]
 Taking the plus-box limit gives the same upper bound for the upper
 right difference quotient at zero.
@@ -1273,21 +1306,21 @@ For the reverse inequality turn on the field only on a finite set
 $E$. This is a bounded local change of measure, with derivative
 $\beta\sum_{v\in E}\operatorname{Cov}_{+,0}(\sigma_0,\sigma_v)$.
 Ferromagnetic monotonicity bounds this magnetization by the
-uniform-field one, with equality at $h=0$. Increase $E$ to the
-lattice. Thus $m_+'(0+)=L=\beta\mathcal X$, where $m_+(h)$ is the
+uniform-field one, with equality at $H=0$. Increase $E$ to the
+lattice. Thus $m_+'(0+)=L=\beta\mathcal X$, where $m_+(H)$ is the
 limiting plus-box magnetization. For each fixed signed field the plus-box
 means decrease under box exhaustion. Condition the larger box outside
 the smaller one and compare its boundary spins with all plus. The means
-are bounded, so the limits exist for either sign of $h$. In HT,
-$m_+(0)=0$. Let $m_E(h)$
-denote the plus-state magnetization with energy field $h$ only on $E$.
-For $h<0$, spin reversal takes plus to minus boundary, and boundary
+are bounded, so the limits exist for either sign of $H$. In HT,
+$m_+(0)=0$. Let $m_E(H)$
+denote the plus-state magnetization with field $H$ only on $E$.
+For $H<0$, spin reversal takes plus to minus boundary, and boundary
 and field monotonicity give
 \[
- -m_+(-h)=m_-(h)\le m_+(h)\le m_E(h).
+ -m_+(-H)=m_-(H)\le m_+(H)\le m_E(H).
 \]
-Here $m_E(0)=0$. Dividing by $h<0$ places $m_+(h)/h$ between
-$m_E(h)/h$ and $m_+(-h)/(-h)$. At fixed $E$, as $h\uparrow0$ the
+Here $m_E(0)=0$. Dividing by $H<0$ places $m_+(H)/H$ between
+$m_E(H)/H$ and $m_+(-H)/(-H)$. At fixed $E$, as $H\uparrow0$ the
 two bounds tend respectively to
 $L_E=\beta\sum_{v\in E}\operatorname{Cov}_{+,0}(\sigma_0,\sigma_v)$
 and $L$. The covariances are summable, so $L_E\to L$ as the
@@ -1352,7 +1385,9 @@ from zero on a common complex neighborhood of the angular torus
 and parameter set. The divided pair in \eqref{eq:split-pair} is uniformly bounded
 there, including its anisotropy factor $B$. Apply
 Lemma~\ref{lem:analytic-det} to the complete pair product, retaining
-the $\ell$ labels. The remaining one-body factors, including
+the $\ell$ labels. With $z_i=e^{\ii q_i}$, each retained sine square equals
+$-(z_i-z_j)^2/(4z_i z_j)$, and $z_i z_j$ stays in a compact annulus.
+The remaining one-body factors, including
 $B^{N/2}$, cost at most $C^N$.
 
 Cauchy's formula on the larger parameter set gives the same estimate
@@ -1366,17 +1401,13 @@ theorem is the condition for summing those powers at the boundary.
 
 \begin{theorem}[Tail derivatives at a noncollinear edge]
 \label{edge:new:budget}
-Fix a parity, an integer cutoff $m\ge2$ of that parity, and $J\ge0$
-such that
-\[
-                         2J<(m+2)^2-3.
-\]
-For $N\ge m+2$ of that parity and $0\le j\le J$,
+Fix a first particle number $n\ge2$ and an integer $J\ge0$ with
+$2J<n^2-3$. For $N\ge n$ of the same parity and $0\le j\le J$,
 \[
  \sup_{b\in I,\,0\le y\le y_0,\,\eta\in\mathcal P}
  |\partial_h^j\partial_\eta^\alpha C_N(b+\ii y,\eta)|
- \le\frac{C_{m,J,\alpha}N^J}{N!}
-       e^{-\kappa N^2+C_mN\log(N+1)}.
+ \le\frac{C_{n,J,\alpha}N^J}{N!}
+       e^{-\kappa N^2+C_nN\log(N+1)}.
 \]
 The boundary values are continuous for every $b\in I$, and the complete
 tail and its derivative series converge uniformly on the closed
@@ -1385,11 +1416,11 @@ holomorphic through every subarc on which its endpoint resonance is
 absent.  Consequently deleting the finite set
 \[
  \{b\in I:N\arccos b\in2\pi\mathbb Z
-             \text{ for some retained-parity }N\le m\}
+             \text{ for some }1\le N<n,\ N\equiv n\pmod2\}
 \]
 gives continuous jets through $J$ for the complete parity sum.
-On a shorter collar let $j$ be the greatest integer with
-$2j<n^2-3$, $n=m+2$. The order-$j$ derivative of the tail has modulus $O(\sqrt r)$ for even $n$
+On a smaller closed collar let $j$ be the greatest integer with
+$2j<n^2-3$. The order-$j$ derivative of the tail has modulus $O(\sqrt r)$ for even $n$
 and $O(r\log(e/r))$ for odd $n$, where $r$ is distance in $h$.
 Its lower derivatives are Lipschitz there. For $\sigma=-1$ in odd
 parity the complete sum has continuous jets of every finite order
@@ -1407,7 +1438,7 @@ $(1+Z)/(1-Z)=1+2\sum_{L\ge1} Z^L$ and let $U_{L,N}$
 denote the integral with factor $Z^L$, including $1/N!$.
 For $L=0$ the integral extends to a fixed parameter disk with
 the bound of Lemma~\ref{edge:new:gaussian}.
-For $L\ge1$ retain the pair zeros on $n=m+2$ labels.
+For $L\ge1$ retain the pair zeros on the first $n$ labels.
 Lemma~\ref{edge:new:gaussian} bounds the divided numerator on a common
 complex neighborhood, uniformly in the auxiliary parameters. With $n$
 fixed, decreasing $\kappa$ absorbs the factor $\exp(C_n N\log(N+1))$
@@ -1504,7 +1535,7 @@ has modulus of continuity
   O(h^{1/2})\quad(n\ \text{even}),\qquad
   O\bigl(h\log(e/h)\bigr)\quad(n\ \text{odd})
 \]
-on shorter closed collars, with $h$ the distance between two points.
+on smaller closed collars, with $h$ the distance between two points.
 Every lower derivative is Lipschitz there. The same statements hold
 for compact intervals in $(-2,0)$ by the signed reflection
 \eqref{eq:iso-reflection}.
@@ -1602,6 +1633,11 @@ $C_n^N A^{-d}$: put $r_i=c+A^{-1/2}u_i$, and integrate the fixed
 polynomial $\Delta_n(u)^2$ against the product Gaussian.
 On an $E$-disk of radius $\epsilon/(1+A)$ the phases change by
 $O((1+A)^{-1})$ per angle, at a cost $C^N$ in the exponential.
+For each fixed $A,B$ and real basepoint $x$, keep its final contour
+fixed as $E$ varies on this disk. The denominator gaps give a holomorphic
+integral there. Deformation of the $N$ angular contours identifies it with
+$I_N(A,B;E)$ on the upper side. Thus every finite shell has a continuous
+boundary value. The decay estimate uses $e^{\ii Bq}\rho^A$ as a product.
 These bounds also hold for a group of directions on its central contour,
 with the Fourier factor below.
 
@@ -1716,7 +1752,7 @@ For each $r\ge0$ and either parity, choose $m\ge2$ in that parity
 with $2(r+1)<(m+2)^2-3$. On a compact interval in $(0,2)$ avoiding
 \eqref{iso:new:exceptions} for the chosen parity through $N=m$, the complete parity sum has continuous
 derivatives through order $r+1$ from its physical side. Its derivatives
-through order $r$ are Lipschitz on shorter closed collars. The reflected
+through order $r$ are Lipschitz on smaller closed collars. The reflected
 statement in $(-2,0)$ uses the exceptions for the sign in
 \eqref{eq:iso-reflection}. The corresponding physical factors
 $(1-\zeta^{-4})^{1/4}$ and
@@ -2001,7 +2037,7 @@ physical factors on the upper exterior ray:
 Let $g_L(\epsilon)=\mathcal X_L((1+\epsilon)\zeta_*)$
 and $g_H(\epsilon)=\mathcal X_H(((1+\epsilon)\zeta_*)^{-1})$.
 
-\begin{theorem}[Sharp complete physical radial remainders]
+\begin{theorem}[Sharp radial remainders for the reduced susceptibility]
 \label{iso:new:radial:full}
 On the respective selected prime-angle families,
 \begin{align*}
@@ -2098,17 +2134,20 @@ and set $n=d$. In LT take any $d\ge5$ other than six and set
 $n=\operatorname{lcm}(d,2)$. The first singular coefficient of the
 physical parity has order $n$, with exactly two constant resonances.
 With $k=\lfloor(n^2-1)/2\rfloor$, its $k$th exterior radial derivative,
-and that of the full normalized susceptibility, have
+and that of the full reduced susceptibility, have
 nonzero leading terms of order $\epsilon^{-1}$ in HT and
 $\epsilon^{-1/2}$ in LT. For HT the physical variable is $s=1/\zeta$
 and the exterior radius is in $\zeta$; for LT it is in $s$ itself.
 
-In particular, take $n=3^m$, $m\ge2$, in HT or $n=2^m$, $m\ge3$,
-in LT. Every open arc of length $\ell>4\pi/n$ contains a point
-where a real $C^k$ extension from the physical side is impossible.
-In LT one may take $k\le\max(32,32\pi^2/\ell^2)-1$, and in HT
-$k\le(\max(81,144\pi^2/\ell^2)-1)/2$. For either phase one can
-in fact take $k\le(8\pi^2+o(1))\ell^{-2}$ as $\ell\downarrow0$.
+For $n=3^m$, $m\ge2$, in HT and $n=2^m$, $m\ge3$, in LT, every open arc
+of length $\ell>4\pi/n$ contains a point obstructing a real $C^k$
+extension from the physical side. In particular, for each $\ell>0$ and
+each phase one can choose a single integer $k$ such that every open arc
+of that length contains an obstruction of order $k$. One may choose
+$k\le\max(32,32\pi^2/\ell^2)-1$ in LT and
+$k\le(\max(81,144\pi^2/\ell^2)-1)/2$ in HT. As $\ell\downarrow0$,
+every arc contains an obstruction of order at most
+$(8\pi^2+o(1))\ell^{-2}$ in either phase.
 \end{corollary}
 
 \begin{proof}
@@ -2299,21 +2338,22 @@ each fixed parameter derivative.  Normal convergence and all the stated
 boundary limits follow.
 
 To isolate the terms responsible for large derivative order, choose a
-small fixed $\sigma>0$.  On $S\ge\sigma$ the kernel is
+fixed $\sigma\in(0,\pi^2)$ sufficiently small. On $S\ge\sigma$ the kernel is
 analytic and bounded for $|t|<c/n$.  On $S<\sigma$, write
 $D_n=\Gamma_n-n\ii\phi$; then $|D_n|\le C(S+n|t|)$.
 If $p\nmid n$, the phase distance to $2\pi\mathbb Z$ is at least
 $2\pi/p$, so this part is also analytic on the same kind of disk.
 For odd multiples of $p$,
-$\coth(\Gamma_n/2)=2/D_n+\mathcal R(D_n)$, with $\mathcal R$
-holomorphic on a fixed disk.  The derivative
+$\coth(\Gamma_n/2)=2/D_n+\mathcal R(D_n)$, where
+$\mathcal R(w)=\coth(w/2)-2/w$ is holomorphic near $w=0$.
+The bound on $D_n$ puts it in this fixed $w$-disk for $|t|<c/n$.  The derivative
 $n^{-1}\partial_tD_n$ lies in a fixed small disk about
 $B(0)/(\ii s_\phi)\ne0$.  Rouch\'e's theorem on
 $|t|=CS/n$ gives a unique zero $T_n(q)$, and
 \[
  D_n=n(t-T_n)A_n(t,q),\qquad |T_n|\le CS/n,
 \]
-where $A_n$ is holomorphic on a fixed smaller disk and bounded away
+where $A_n$ is holomorphic on a fixed smaller $t$-disk and bounded away
 from zero.  The latter facts also follow directly by integrating
 $n^{-1}\partial_tD_n$ along the segment from $T_n$ to $t$.
 For $J_n=H_n/A_n$ use the exact division
@@ -2748,8 +2788,8 @@ followed by subtraction proves the last assertion.
 For a nonramified physical transverse coordinate $z$ at a
 selected negative endpoint $z_0$,
 $t=(C+B-b)/B$ and $t'(z_0)=(C+B)'(z_0)/B(z_0)$.
-Consequently the full reduced HT function, and its physical energy-field
-normalization wherever that factor is nonzero, satisfy
+Consequently the full reduced HT function, and the physical susceptibility wherever its
+temperature factor is nonzero, satisfy
 \[
  \limsup_{j\to\infty}\frac{\log j}{j}
  \left|\frac{f^{(j)}(z_0)}{j!}\right|^{1/j}
@@ -2858,12 +2898,12 @@ boundary. The collar argument includes its tips. An extension on
 either physical side of any circle point would restrict to the
 nearby selected points. The factor $t/(2J_x)$ is a unit at every
 finite temperature boundary point. These observations give (iv)
-and (v), including the magnetic energy-field responses.
+and (v), including the physical magnetic susceptibilities.
 
 \paragraph{Boundary regularity and sharpness, (vi)--(vii).}
 Theorem~\ref{edge:new:budget} bounds the tail on the closed
 noncollinear collar under \eqref{eq:common-budget}. At isotropy,
-Theorem~\ref{iso:new:budget} with $n=m+2$ gives the continuous
+Theorem~\ref{iso:new:budget} gives the continuous
 derivatives and their highest-order modulus under the same condition.
 Given $r$, choose $m$ of the required parity with $2(r+1)<(m+2)^2-3$ and
 remove the finite lower-index exception set from a noncritical arc.
@@ -2886,15 +2926,14 @@ chosen arc and, being locally invertible as a factor there,
 also preserves every local obstruction. The same criterion applies
 to $\chi_{\nu,\lambda}$. A germ identity would first propagate
 through the connected physical domain after its rational denominators
-are cleared. This proves (viii) at every physical basepoint. On a
-local isotropic $s$ chart the energy factor is a branch of
-$\operatorname{arsinh}(s)/(2J_x)$. From a positive basepoint
-continue that branch along a corridor to a noncritical open circle
-arc avoiding $s=\pm i$ and $s=0$. It extends as a unit there.
-For each prescribed order the finite jets exist after removal of
-finitely many points on this arc. Theorem~\ref{da:new:separant}
-therefore gives differential transcendence over $\C(s)$ for the
-local susceptibility with its energy-field factor.\hfill\(\square\)
+are cleared. This proves (viii) at every physical basepoint. For the physical
+isotropic $s$-germ take the intersection of $\Re s>0$ with the disk in
+HT or the exterior in LT. On this connected domain $\arsinh(s)$ has
+the holomorphic branch which is positive on the positive real axis.
+It extends as a unit across any noncritical open arc of the unit circle
+in the right half-plane. For each order remove the finitely many
+exceptional points on a compact subarc. Theorem~\ref{da:new:separant}
+then applies to $\arsinh(s)X_\nu(s)/(2J_x)$ over $\C(s)$.\hfill\(\square\)
 
 \begin{corollary}[The radial derivation]\label{da:radial}
 Let $V=K_x\partial_{K_x}+K_y\partial_{K_y}$. Both $\mathcal X_H$ and
@@ -2938,10 +2977,12 @@ the corresponding elliptic determinant for even $N$
 \cite[(5.7)--(5.8), (6.4)]{IL}.
 
 \begin{lemma}[A pointwise bound for the complete pair product]\label{lem:analytic-det}
-Write $R_{ij}=H(u_i,u_j)$ and $P_{ij}=H(z_i,z_j)R_{ij}$
-as in \eqref{eq:split-pair}, allowing limits from ordinary values.
-Suppose $|u_i|\le M$, $|1-u_i u_j|\ge\delta>0$ for all $i,j$
-(including $i=j$), and $|P_{ij}|\le M$. Then
+For ordinary configurations $1-z_i z_j\ne0$ and $1-u_i u_j\ne0$
+for all $i,j$, and $P_{ij}=H(z_i,z_j)H(u_i,u_j)$ for $i<j$.
+Allow also joint limits of the arrays $(u,P)$ of such configurations.
+At the point in question suppose $|u_i|\le M$,
+$|1-u_i u_j|\ge\delta>0$ for all $i,j$ (including $i=j$), and
+$|P_{ij}|\le M$ for $i<j$. Then
 \[
              \left|\prod_{i<j}P_{ij}\right|
                     \le C^N e^{-\kappa N^2}
@@ -3001,7 +3042,13 @@ and the deletion estimate give
  \left|\prod_{i<j}P_{ij}\right|^2=|D(z)D(u)|
       \le C^N N^{N/2} B_N .
 \]
-The bound extends to removable values by continuity. With the stronger
+For a limiting array, ordinary approximants eventually satisfy the bounds
+$M+1$ and $\delta/2$, so the estimate passes to the limit. For the
+dispersion roots in \eqref{eq:split-pair}, translate every independent
+angle by $\ii\varepsilon$ before imposing total momentum. The angular
+denominators are nonzero for all sufficiently small $\varepsilon>0$,
+and the first expression in \eqref{eq:split-pair} gives convergence of
+the complete pairs on the same root branches. With the stronger
 bound for $B_N$, decreasing the Gaussian exponent absorbs $N^{N/2}$.
 For a fixed divided block apply this bound to the other $N-\ell$
 labels, bound each cross pair by $M$ and each internal quotient by
@@ -3111,7 +3158,7 @@ For $\partial=\partial_z$ and fixed $j$ one has
 The derivative of order $j$ in the sum over $L$ and $N\ge n$
 extends continuously from inside when $2j<n^2-3$. At the greatest
 such order the modulus is $O(\sqrt h)$ for even $n$ and
-$O(h\log(e/h))$ for odd $n$ on a shorter closed collar.
+$O(h\log(e/h))$ for odd $n$ on a smaller closed collar.
 \end{proposition}
 \begin{proof}
 On a parameter disk of radius $\epsilon/(1+L)$ the change of

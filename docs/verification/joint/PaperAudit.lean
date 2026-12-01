@@ -1237,6 +1237,8 @@ set_option pp.explicit true
 #print axioms LinIsing.UISDC.FixedJets.arc_from_physical_normalization
 #check @LinIsing.UISDC.FixedJets.full_angular_jet_disk
 #print axioms LinIsing.UISDC.FixedJets.full_angular_jet_disk
+#check @LinIsing.UISDC.FixedJets.manuscript_boundary_derivatives
+#print axioms LinIsing.UISDC.FixedJets.manuscript_boundary_derivatives
 #check @LinIsing.UISDC.FixedJets.manuscript_finite_physical_jets
 #print axioms LinIsing.UISDC.FixedJets.manuscript_finite_physical_jets
 #check @LinIsing.UISDC.FixedJets.manuscript_negative_curve_all_orders
@@ -2227,6 +2229,8 @@ set_option pp.explicit true
 #print axioms LinIsing.UISDC.Noncollinear.mixed_jet_holomorphic
 #check @LinIsing.UISDC.Noncollinear.negative_even_particle_limit
 #print axioms LinIsing.UISDC.Noncollinear.negative_even_particle_limit
+#check @LinIsing.UISDC.Noncollinear.noncollinear_budget_all_cutoffs
+#print axioms LinIsing.UISDC.Noncollinear.noncollinear_budget_all_cutoffs
 #check @LinIsing.UISDC.Noncollinear.norm_fderiv_cauchy
 #print axioms LinIsing.UISDC.Noncollinear.norm_fderiv_cauchy
 #check @LinIsing.UISDC.Noncollinear.numerator_factorization
@@ -2341,6 +2345,8 @@ set_option pp.explicit true
 #print axioms LinIsing.UISDC.Orientation.lower_actual_jets
 #check @LinIsing.UISDC.Orientation.lower_budget
 #print axioms LinIsing.UISDC.Orientation.lower_budget
+#check @LinIsing.UISDC.Orientation.lower_budget_all_cutoffs
+#print axioms LinIsing.UISDC.Orientation.lower_budget_all_cutoffs
 #check @LinIsing.UISDC.Orientation.lower_chart_at
 #print axioms LinIsing.UISDC.Orientation.lower_chart_at
 #check @LinIsing.UISDC.Orientation.lower_coeff_mixed

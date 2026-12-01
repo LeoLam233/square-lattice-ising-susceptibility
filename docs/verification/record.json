@@ -3,10 +3,10 @@
   "lean_commit": "5045d0056413266e57c625dcd7c365b10e377c52",
   "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
   "official_checker_sha256": "ccef1bfe9bfeecea65137d94a69033c1a89f360711f50fa3178e7ba3e696fcbe",
-  "joint_project_source_manifest_sha256": "819572ae79169733893e2d330d1a42619be499d4e2a8c82f94363319607d3f0d",
+  "joint_project_source_manifest_sha256": "0dbf52e23426d0352b363f00be4cce434c187cfe1f38f4cb12f7ced26df5907e",
   "manuscript_sha256": {
-    "anisotropic-susceptibility-boundary-jets.pdf": "9580b0310cb1f3e927edb30ecc7cd7fea4f25289487dfd1c61cf5a2e1c0e0339",
-    "anisotropic-susceptibility-boundary-jets.tex": "9f1b094f752dabe4092cb2a98d0c17ba73665c9dc25c31894e20cc18affef961",
+    "anisotropic-susceptibility-boundary-jets.pdf": "754334a7ec85d0fa9359e9284dd07300d6b52163567ede5a98c5509d6adecc1e",
+    "anisotropic-susceptibility-boundary-jets.tex": "52648bf99b8a1f37f460059e38e97be48111a673746af7ac880753ba67b8ac69",
     "isotropic-susceptibility.pdf": "098f93e867f167b61951018adf9277cb50a8018eecc8e2e2b326e141d5b00ef7",
     "isotropic-susceptibility.tex": "b792152835d77517b1c9417f8e4826ab13fccc3da8657b30c1abbca23188a7e5"
   },
@@ -17,8 +17,8 @@
         "lean",
         "--version"
       ],
-      "start": "2026-11-29T06:11:48.002848+00:00",
-      "end": "2026-11-29T06:11:48.436538+00:00",
+      "start": "2026-12-01T12:51:45.280774+00:00",
+      "end": "2026-12-01T12:51:45.304253+00:00",
       "exit": 0,
       "log_sha256": "355a9a028f81641782d75d6e6b58dec70f29d2f61238a9e271690259d9bf5680"
     },
@@ -28,8 +28,8 @@
         "lake",
         "--version"
       ],
-      "start": "2026-11-29T06:11:48.437160+00:00",
-      "end": "2026-11-29T06:11:48.545977+00:00",
+      "start": "2026-12-01T12:51:45.304479+00:00",
+      "end": "2026-12-01T12:51:45.326201+00:00",
       "exit": 0,
       "log_sha256": "36526a338068c343bedff5daa38fec328b4f722df1e8f0b5d026d4f0f908f3a3"
     },
@@ -39,10 +39,10 @@
         "lake",
         "build"
       ],
-      "start": "2026-11-29T06:11:48.546243+00:00",
-      "end": "2026-11-29T06:20:22.266953+00:00",
+      "start": "2026-12-01T12:51:45.326410+00:00",
+      "end": "2026-12-01T13:03:12.707662+00:00",
       "exit": 0,
-      "log_sha256": "c041b1893c1efd268b6fe1b11ed17f311b3f89c866ab7294e8af92e76211c2fb"
+      "log_sha256": "7a6aed79e45aa5bdae3e5d87be6441eba10f0d8f831460ddf01b93ffda7a7d98"
     },
     {
       "step": "named-build",
@@ -53,10 +53,10 @@
         "BoundaryJetsManuscript",
         "PaperAudit"
       ],
-      "start": "2026-11-29T06:20:22.272617+00:00",
-      "end": "2026-11-29T06:20:23.936769+00:00",
+      "start": "2026-12-01T13:03:12.717867+00:00",
+      "end": "2026-12-01T13:03:14.589392+00:00",
       "exit": 0,
-      "log_sha256": "41f015dc87ffbeee96e3cba1ad6adeda315a0b919f95ba3564125284bcb06a7e"
+      "log_sha256": "66c610505346207f21074279742e8a86bd743a762c4f364e9ae3250a0be9dd89"
     },
     {
       "step": "readback-ISO",
@@ -67,10 +67,10 @@
         "-DwarningAsError=true",
         "IsoManuscriptReadback.lean"
       ],
-      "start": "2026-11-29T06:20:23.969349+00:00",
-      "end": "2026-11-29T06:20:43.956486+00:00",
+      "start": "2026-12-01T13:03:14.650518+00:00",
+      "end": "2026-12-01T13:03:41.901857+00:00",
       "exit": 0,
-      "log_sha256": "f529caa7e6bbaa8c581d89280c84ca5b1b0ed3dd4121d1d7786d677f4add4703"
+      "log_sha256": "4347be4ee2fff9358235af655d6b80280d18c71942eba1b2d498983172d3a3b5"
     },
     {
       "step": "readback-UISDC",
@@ -81,10 +81,10 @@
         "-DwarningAsError=true",
         "BoundaryJetsManuscriptReadback.lean"
       ],
-      "start": "2026-11-29T06:20:45.861689+00:00",
-      "end": "2026-11-29T06:21:19.606851+00:00",
+      "start": "2026-12-01T13:03:44.217524+00:00",
+      "end": "2026-12-01T13:04:29.283674+00:00",
       "exit": 0,
-      "log_sha256": "8f8a8fab26e6ed2c2c410fe2b67d4c60d3551b338f20a55398d9073f55215365"
+      "log_sha256": "4ec3484a628f71a9c31f777879132fb9450fcdfedc2203d20b9aae645eb86864"
     },
     {
       "step": "kernel-IsoManuscript",
@@ -96,8 +96,8 @@
         "--verbose",
         "IsoManuscript"
       ],
-      "start": "2026-11-29T06:21:22.435283+00:00",
-      "end": "2026-11-29T06:27:10.803758+00:00",
+      "start": "2026-12-01T13:04:32.694393+00:00",
+      "end": "2026-12-01T13:11:44.468708+00:00",
       "exit": 0,
       "log_sha256": "85c6190404b675410691c547d9b8e890b5b3e69a557d0dbd94f1e1722cd07b76"
     },
@@ -111,8 +111,8 @@
         "--verbose",
         "BoundaryJetsManuscript"
       ],
-      "start": "2026-11-29T06:27:10.804199+00:00",
-      "end": "2026-11-29T06:33:24.527909+00:00",
+      "start": "2026-12-01T13:11:44.470113+00:00",
+      "end": "2026-12-01T13:18:27.973637+00:00",
       "exit": 0,
       "log_sha256": "f9d36a31b208ff5c62cb553a63ac6b388ad81ccc55a8649eb438cba58164ba4b"
     },
@@ -126,8 +126,8 @@
         "--verbose",
         "PaperAudit"
       ],
-      "start": "2026-11-29T06:33:24.528337+00:00",
-      "end": "2026-11-29T06:39:34.889061+00:00",
+      "start": "2026-12-01T13:18:27.974301+00:00",
+      "end": "2026-12-01T13:25:06.638247+00:00",
       "exit": 0,
       "log_sha256": "7f780661049c5c72f1f1b57a0db18ce05ac347017cd00c7fabcd3407505b86b1"
     },
@@ -138,8 +138,8 @@
         "tools/import-footprint.py",
         "<verification-directory>"
       ],
-      "start": "2026-11-29T06:39:34.889331+00:00",
-      "end": "2026-11-29T06:39:37.950566+00:00",
+      "start": "2026-12-01T13:25:06.638529+00:00",
+      "end": "2026-12-01T13:25:09.691870+00:00",
       "exit": 0,
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
@@ -150,10 +150,10 @@
         "tools/source-accounting.py",
         "<verification-directory>"
       ],
-      "start": "2026-11-29T06:39:37.950786+00:00",
-      "end": "2026-11-29T06:39:38.326073+00:00",
+      "start": "2026-12-01T13:25:09.692150+00:00",
+      "end": "2026-12-01T13:25:10.009217+00:00",
       "exit": 0,
-      "log_sha256": "c4c0c633b5c94663e1c78bd10c3683653f828558ca96edd0d7a63f6991023f2d"
+      "log_sha256": "9e2982c1419460566b529d96d543af520e6d1b0d1ebf64e9b8f150a14f020133"
     }
   ],
   "standalone": {
@@ -174,8 +174,8 @@
             "tools/setup.py",
             "--runtime"
           ],
-          "start": "2026-11-29T05:38:15.803180+00:00",
-          "end": "2026-11-29T05:38:15.912528+00:00",
+          "start": "2026-12-01T12:41:43.745938+00:00",
+          "end": "2026-12-01T12:41:43.842668+00:00",
           "exit": 0,
           "log_sha256": "31be6e4785b3eb5ff841fb6aa1d71a03855d7063617797e77d68166ac6460179"
         },
@@ -185,10 +185,10 @@
             "lake",
             "build"
           ],
-          "start": "2026-11-29T05:38:15.912979+00:00",
-          "end": "2026-11-29T05:43:12.979046+00:00",
+          "start": "2026-12-01T12:41:43.842904+00:00",
+          "end": "2026-12-01T12:47:38.690091+00:00",
           "exit": 0,
-          "log_sha256": "2b6dc82d37eb2bf8bc66ba308313c7203d70ac4311facf23878e441be0db29e8"
+          "log_sha256": "0df7d51501b354752107ed4ceb058d0e24a6482a62e700e5abdebee05d3f0052"
         },
         {
           "step": "named-build",
@@ -198,10 +198,10 @@
             "IsoManuscript",
             "PaperAuditSupport"
           ],
-          "start": "2026-11-29T05:43:12.980959+00:00",
-          "end": "2026-11-29T05:43:14.591543+00:00",
+          "start": "2026-12-01T12:47:38.690634+00:00",
+          "end": "2026-12-01T12:47:40.652075+00:00",
           "exit": 0,
-          "log_sha256": "85b7a5983c20874c642879612f337fa0fc918840e8c2f7953eb53f67799310f5"
+          "log_sha256": "6d6acf8dd967533a87e86cbd5a499f899efb3315572e12a20768878ec746bc53"
         },
         {
           "step": "readback",
@@ -212,10 +212,10 @@
             "-DwarningAsError=true",
             "IsoManuscriptReadback.lean"
           ],
-          "start": "2026-11-29T06:40:13.028241+00:00",
-          "end": "2026-11-29T06:40:35.015525+00:00",
+          "start": "2026-12-01T13:25:37.644783+00:00",
+          "end": "2026-12-01T13:25:59.943462+00:00",
           "exit": 0,
-          "log_sha256": "f130d41dfcc2b39b4da6402bb0e2fdddfbe0ba3a9b2b3041ef6f627fb8140e52"
+          "log_sha256": "5e98c56370fb03368ac9c9ac47898ca6be8123f585d4c2e885122e9ac95255ce"
         },
         {
           "step": "kernel",
@@ -227,8 +227,8 @@
             "--verbose",
             "IsoManuscript"
           ],
-          "start": "2026-11-29T06:40:35.044396+00:00",
-          "end": "2026-11-29T06:46:12.065440+00:00",
+          "start": "2026-12-01T13:26:00.984352+00:00",
+          "end": "2026-12-01T13:32:00.991929+00:00",
           "exit": 0,
           "log_sha256": "85c6190404b675410691c547d9b8e890b5b3e69a557d0dbd94f1e1722cd07b76"
         }
@@ -240,14 +240,36 @@
         "Classical.choice",
         "Quot.sound",
         "propext"
-      ]
+      ],
+      "literal_expressions": 593,
+      "previous_expression_comparison": {
+        "identical": 593
+      },
+      "physical_entry_binders": [
+        {
+          "binder": "ff",
+          "binder_info": "default",
+          "domain_expression_sha256": "c26301c05c29fac77dac5d4e64c37e32d6c4d8ab91ad5612a7e1329c708441b3"
+        },
+        {
+          "binder": "bc",
+          "binder_info": "default",
+          "domain_expression_sha256": "bca36be67d4dcb8b4384a997f04cec6d3879992cead241564b7ee54cd8f66425"
+        },
+        {
+          "binder": "source",
+          "binder_info": "default",
+          "domain_expression_sha256": "9f227e3d1b18cd004b1d4beca3ae966b21c57588e0075e400b5f985dd04060ed"
+        }
+      ],
+      "literal_literature_type_checks": {}
     },
     "anisotropic": {
       "root": "BoundaryJetsManuscript",
       "compiler_readback_imports_equal_source_closure_plus_support": true,
-      "isolated_and_joint_graph_sha256": "dabe326a0d21f14cde1f17dfc4745cfef8a800847339d46a266fc2303f4a955c",
-      "roots": 1490,
-      "checked_routes": 1183,
+      "isolated_and_joint_graph_sha256": "8312c34241e18a865b72a3ebb058df79d32b66fb200eb3a4e57dea2cb3de5a32",
+      "roots": 1493,
+      "checked_routes": 1194,
       "identical_declaration_and_route_readbacks": true,
       "official_checker_exit": 0,
       "complete": true,
@@ -259,8 +281,8 @@
             "tools/setup.py",
             "--runtime"
           ],
-          "start": "2026-11-29T05:43:14.592949+00:00",
-          "end": "2026-11-29T05:43:14.678099+00:00",
+          "start": "2026-12-01T12:47:40.653091+00:00",
+          "end": "2026-12-01T12:47:40.754698+00:00",
           "exit": 0,
           "log_sha256": "31be6e4785b3eb5ff841fb6aa1d71a03855d7063617797e77d68166ac6460179"
         },
@@ -270,10 +292,10 @@
             "lake",
             "build"
           ],
-          "start": "2026-11-29T05:43:14.678415+00:00",
-          "end": "2026-11-29T05:56:56.202791+00:00",
+          "start": "2026-12-01T12:47:40.754905+00:00",
+          "end": "2026-12-01T13:02:40.903524+00:00",
           "exit": 0,
-          "log_sha256": "41781c9489440930fb63d47513ee8f5aadb315430bb1b73ae6239ed8a3277d79"
+          "log_sha256": "4b7a8c8f3cfff928b6c0978964508b085bfa5fa343bc7e3d480a12c7b9fc0f1c"
         },
         {
           "step": "named-build",
@@ -283,10 +305,10 @@
             "BoundaryJetsManuscript",
             "PaperAuditSupport"
           ],
-          "start": "2026-11-29T05:56:56.203714+00:00",
-          "end": "2026-11-29T05:56:58.370913+00:00",
+          "start": "2026-12-01T13:02:40.914379+00:00",
+          "end": "2026-12-01T13:02:43.284941+00:00",
           "exit": 0,
-          "log_sha256": "e18446ad7eb688da5e82f7a26e121a7695fe33319ee793f7dcf5d10ee6077b1b"
+          "log_sha256": "d59a8aa57fc8817db30afe58cc5bba17fa22c5fdab3d88b2587149d1e85c6d31"
         },
         {
           "step": "readback",
@@ -297,10 +319,10 @@
             "-DwarningAsError=true",
             "BoundaryJetsManuscriptReadback.lean"
           ],
-          "start": "2026-11-29T06:46:12.297709+00:00",
-          "end": "2026-11-29T06:46:47.115883+00:00",
+          "start": "2026-12-01T13:32:01.112053+00:00",
+          "end": "2026-12-01T13:32:37.719766+00:00",
           "exit": 0,
-          "log_sha256": "3416cd7081117ab547c71bd1cd5f5b48e03cbb38e69489b3bde4189b5ec4115e"
+          "log_sha256": "037b4bc7bccac6424636ccc3089445974e4b8ff746932a67bea272b145dd51fe"
         },
         {
           "step": "kernel",
@@ -312,20 +334,60 @@
             "--verbose",
             "BoundaryJetsManuscript"
           ],
-          "start": "2026-11-29T06:46:48.777215+00:00",
-          "end": "2026-11-29T06:52:47.976056+00:00",
+          "start": "2026-12-01T13:32:39.228384+00:00",
+          "end": "2026-12-01T13:39:21.373168+00:00",
           "exit": 0,
           "log_sha256": "f9d36a31b208ff5c62cb553a63ac6b388ad81ccc55a8649eb438cba58164ba4b"
         }
       ],
       "published_project_files": 704,
       "published_lean_files": 699,
-      "graph_nodes": 82210,
+      "graph_nodes": 82215,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
-      ]
+      ],
+      "literal_expressions": 1542,
+      "previous_expression_comparison": {
+        "identical": 1533,
+        "added": 3,
+        "changed": 6
+      },
+      "physical_entry_binders": [
+        {
+          "binder": "ff",
+          "binder_info": "default",
+          "domain_expression_sha256": "f41c037c630d4932db386066c51010cd58459af66a140ea458397a242e677479"
+        },
+        {
+          "binder": "hc",
+          "binder_info": "default",
+          "domain_expression_sha256": "f0efdd643daf0e459fd9698757185574ad94af07bd185a9882b665153871cf0d"
+        },
+        {
+          "binder": "boxes",
+          "binder_info": "default",
+          "domain_expression_sha256": "2800caea452875b8b619ae79015b9455e068d0289bcbe157d712a3b50eef5016"
+        },
+        {
+          "binder": "mix",
+          "binder_info": "default",
+          "domain_expression_sha256": "f3efa0afa63db8e01dbc27ac8b5a7b0a331344af2a08a3eb437535646ed63cf2"
+        }
+      ],
+      "literal_literature_type_checks": {
+        "LinIsing.UISDC.RealPlane.OrderedPlaneSeries": "d7e656d95a09a2ad42821056a238e6d2a3e4ffd481e27bd8bfbf6855f74d7739",
+        "LinIsing.UISDC.RealPlane.FiniteBoundaryComparison": "a75cfc2d2b302477e577b4f395c2a2e5fbcf47ced1597d89710a8d1fcd277b6e",
+        "LinIsing.UISDC.RealPlane.BoxStates": "93da2428712cb766dc6c32dd975a5b1ebfc1c604aeb2b990a6909dfafb2673a5",
+        "LinIsing.UISDC.RealPlane.HomogeneousPairMixture": "166beeff7f03b7d44c22a9a4839af6d86af9750ec843b4b580ddf5c314cc6c14"
+      }
     }
+  },
+  "lowest_particle_sectors": {
+    "exit": 0,
+    "source_freeze": "0dbf52e23426d0352b363f00be4cce434c187cfe1f38f4cb12f7ced26df5907e",
+    "probe_sha256": "1c579ad42ddc25fa72034c9d45144f56cd81fa22b9841c6ef7830208e8c12707",
+    "log_sha256": "cc8115bb6cd03b23a2e9895021240533b0717c646e43adecac3af0d76c37ab9b"
   }
 }

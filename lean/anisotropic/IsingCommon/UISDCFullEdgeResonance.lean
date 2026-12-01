@@ -48,7 +48,7 @@ theorem physical_ray_head_tail {d : ℕ} (F : Collar.Family d) (hF : Collar.Admi
         (∑ N∈Finset.range (m+2),if Collar.keep (Collar.physicalParity m) (firstParity m) N then
           iteratedDeriv j (fun h=>Collar.coeff F N h η) z else 0)+iteratedDeriv j (fun h=>Collar.mixedTail F (m+2) h η) z := by
   classical
-  obtain ⟨y,hy,_,_,_,tail⟩:=physical_tail_series F hF isCompact_singleton (singleton_subset_iff.mpr hη) hm hj
+  obtain ⟨y,hy,_,_,_,tail⟩:=physical_tail_series F hF isCompact_singleton (singleton_subset_iff.mpr hη) hj
   obtain ⟨U,hU,hbase,inside⟩:=physical_interior_jets F hF
   have hu : ((b:ℂ),η)∈U:=hbase ⟨⟨b,hb,rfl⟩,subset_closure hη⟩
   have hnear:=((physical_ray_tendsto b).prodMk_nhds (tendsto_const_nhds (x:=η))).eventually (hU.mem_nhds hu)

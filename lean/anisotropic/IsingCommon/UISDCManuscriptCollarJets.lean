@@ -1317,7 +1317,7 @@ theorem selected_series {d : ℕ} {F : Collar.Family d} {y : ℝ} {K : Set (Fin 
 
 theorem physical_tail_series {d : ℕ} (F : Collar.Family d) (hF : Collar.Admissible F)
     {K : Set (Fin d→ℂ)} (hK : IsCompact K) (hKP : K⊆Collar.parameterSet F)
-    {m J : ℕ} (hm : 2≤m) (hj : 2*J<(m+2)^2-3) :
+    {m J : ℕ} (hj : 2*J<(m+2)^2-3) :
     ∃ y>0,∃ κ>0,
     (∀ I : List (Fin d),∃ C>0,∀ N≥m+2,∀ j≤J,
       ContinuousOn (particleTrace F N I j) (Collar.strip F.a F.b y×ˢ K) ∧

@@ -6,6 +6,21 @@ import IsingCommon.UISDCCompletePhysicalMain
 /-! The passage from the two-spin formula on periodic rectangles to a single
 infinite-volume state, all displacements, and the plus-box one-spin mean. -/
 noncomputable section
+namespace LinIsing.UISDC.FixedJets
+
+/-- Theorem 2.1(vi) on both sides of a regular face, at every first tail index n ≥ 2. -/
+def boundaryDerivatives : Prop :=
+  Collar.allCutoffBudget Collar.Admissible Collar.strip Collar.inside Collar.upperLocalHolomorphic ∧
+  Collar.allCutoffBudget Orientation.lowerCollarAdmissible Orientation.lowerStrip
+    Orientation.lowerInside Orientation.lowerLocalHolomorphic ∧
+  Collar.isotropicBudgetTarget ∧ Quantitative.finitePhysicalJetsTarget
+
+theorem manuscript_boundary_derivatives : boundaryDerivatives :=
+  ⟨Noncollinear.noncollinear_budget_all_cutoffs, Orientation.lower_budget_all_cutoffs,
+    EqualRatio.manuscript_isotropic_budget, manuscript_finite_physical_jets⟩
+
+end LinIsing.UISDC.FixedJets
+
 namespace LinIsing.UISDC.RealPlane
 open Filter Set MeasureTheory External BoundaryJets.Physical
 open scoped Topology BigOperators
@@ -137,7 +152,14 @@ theorem manuscript_from_sources
     (mix : ∀ x y : ℝ, 0<x → 0<y → HomogeneousPairMixture x y) :
     Targets.couplingDomainsTarget ∧ Targets.physicalFunctionsTarget ∧
     Orientation.jointBoundaryTarget ∧ Targets.fixedRatioTarget ∧ Targets.equalCouplingsTarget ∧
-    Quantitative.unifiedVITarget ∧ Orientation.sharpTarget ∧ Targets.differentialTranscendenceTarget :=
-  complete_physical_main (real_spin_identification ff hc boxes mix)
+    FixedJets.boundaryDerivatives ∧ Orientation.sharpTarget ∧
+    (Targets.differentialTranscendenceTarget ∧
+      ∀ (p : Phase) (J s : ℝ), 0 < J → s ∈ ISO.realInterval (EqualRatio.shortPhase p) →
+        ¬ISO.hasRationalGermRelation (SeparantProof.scalarEnergy p J) (s : ℂ)) := by
+  obtain ⟨domains, functions, boundary, ratios, equal, _, sharp, transcendence⟩ :=
+    complete_physical_main (real_spin_identification ff hc boxes mix)
+  exact ⟨domains, functions, boundary, ratios, equal, FixedJets.manuscript_boundary_derivatives,
+    sharp, transcendence, fun p J s hJ hs =>
+      ((PhysicalDifferential.manuscript_differential_over_rational_fields.2.2 p J s hJ hs).1)⟩
 
 end LinIsing.UISDC.RealPlane
