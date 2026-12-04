@@ -1,8 +1,8 @@
 # Square-lattice Ising susceptibility
 
-Two papers and independent Lean 4 formalizations of the full zero-field susceptibility of the square-lattice Ising model in the high- and low-temperature phases. [Release v1.1.0](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/tag/v1.1.0)
+Two papers and independent Lean 4 formalizations of the full zero-field susceptibility of the square-lattice Ising model in the high- and low-temperature phases.
 
-| Paper | Manuscript | Lean project | Archived preprint (v1.0.0) |
+| Paper | Current manuscript | Lean project | Archived preprint (v1.0.0) |
 | --- | --- | --- | --- |
 | Natural boundary and differential transcendence of the isotropic square-lattice Ising susceptibility | [PDF, 8 pages](isotropic-susceptibility.pdf) · [TeX](isotropic-susceptibility.tex) | [Project](lean/isotropic/) · [Root](lean/isotropic/IsoManuscript.lean) · [Physical theorem](lean/isotropic/IsingCommon/ManuscriptIsotropicResponse.lean#L176) | [10.5281/zenodo.24684773](https://doi.org/10.5281/zenodo.24684773) |
 | Boundary jets of the anisotropic square-lattice Ising susceptibility | [PDF, 43 pages](anisotropic-susceptibility-boundary-jets.pdf) · [TeX](anisotropic-susceptibility-boundary-jets.tex) | [Project](lean/anisotropic/) · [Root](lean/anisotropic/BoundaryJetsManuscript.lean) · [Physical theorem](lean/anisotropic/IsingCommon/ManuscriptPlaneIdentification.lean#L148) | [10.5281/zenodo.24684820](https://doi.org/10.5281/zenodo.24684820) |
@@ -29,6 +29,7 @@ Cite the individual manuscripts for their mathematical results and the tagged ve
 
 ## Earlier and related work
 
+- [Release v1.1.0](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/tag/v1.1.0) provides the tagged manuscript and Lean artifacts.
 - Earlier PDFs and TeX from before the November 24, 2026 revision are in the [manuscript archive](archive/before-2026-11-24/). The preceding 42-page boundary-jets paper and its formalization are in [release v1.0.0](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/tag/v1.0.0).
 - The separate reconstructed proof is available in [PDF](alternative-proof/ising-susceptibility-reconstructed.pdf) and [TeX](alternative-proof/ising-susceptibility-reconstructed.tex).
 - An earlier eight-paper collection gives two proofs in each of four settings covering the two isotropic phases, fixed anisotropy and independent complex couplings. [Earlier collection](https://github.com/LeoLam233/ising-bulk-natural-boundary)
