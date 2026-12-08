@@ -55,3 +55,12 @@ references:
     version: "1.1.0"
     notes: "Revised preprint, 43 pages"
     url: "https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/download/v1.1.0/anisotropic-susceptibility-boundary-jets.pdf"
+  - type: generic
+    title: "Mixed Differential-Algebraic Independence of the Full Square-Lattice Ising Susceptibility"
+    authors:
+      - family-names: Lin
+        given-names: Dehao
+        orcid: "https://orcid.org/0009-0001-4551-8490"
+    year: 2026
+    notes: "Standalone preprint, 6 pages"
+    url: "https://github.com/LeoLam233/square-lattice-ising-susceptibility/blob/main/mixed-ising-susceptibility/mixed_ising_susceptibility.pdf"
