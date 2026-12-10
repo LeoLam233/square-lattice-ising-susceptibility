@@ -42,7 +42,7 @@
 \author{Dehao Lin\\
   \small School of Physics, Sun Yat-sen University\\
   \small\href{https://orcid.org/0009-0001-4551-8490}{ORCID 0009-0001-4551-8490}}
-\date{1 December 2026}
+\date{10 December 2026}
 \makeatletter
 \renewcommand{\@maketitle}{\begin{center}
   \vspace*{.5\baselineskip}{\LARGE\@title\par}\vspace{.6\baselineskip}
@@ -847,6 +847,8 @@ $n$-grid value. The implicit function theorem gives the displaced root
 \]
 For large $n$ the two directions remain independent and the representing
 pair is strictly interior, so $t_n$ is an interior point of the spectrum.
+At the limiting boundary point $t_0$, Theorem~\ref{neg:new:indicator}
+will determine the growth of the Taylor coefficients of the full HT sum.
 
 When $\Re t\ne0$, both $S$ and $T$ are nonzero. If they are collinear
 at a spectral point, the representing segment cannot meet opposite
@@ -1122,8 +1124,9 @@ Also $\sinh^2(\gamma(q)/2)=\sinh^2(\delta/2)+B\sin^2(q/2)$,
 so the addition formula gives $0\le P_{ij}\le1$. For each fixed $a$, including zero, the
 normalized $N$-particle grid sum is bounded by $C_a C^N/N!$
 uniformly in $W$. At fixed $N$ it tends to its integral by Riemann
-summation. The factorial bound then permits the particle sum to pass
-to the limit and yields \eqref{eq:real-site} with the LT vacuum removed.
+summation. The factorial bound permits passage to the limit in the
+particle sum. The plane two-spin function is the right-hand side of
+\eqref{eq:real-site}, with the additional vacuum term $e_L$ in LT.
 
 To identify the boundary condition, fix a square $\Lambda_R$ containing
 the two spins. In a periodic rectangle large enough to embed the square
@@ -1143,65 +1146,47 @@ decrease under enlargement. Their finite linear spans contain all local
 functions. Translated squares give the same limits by inclusion;
 the Gibbs identities pass to the limit on exterior cylinder events
 and extend by the monotone class theorem.
-Apply \cite[Theorem~1, arXiv version]{Raoufi} to the translation
-group of $\Z^2$. The two positive nearest-neighbor couplings are
-symmetric, summable and irreducible, and the lattice is amenable.
-The free state is a mixture of the plus and minus states. Spin reversal
-preserves a two-spin product, so both limiting bounds coincide with
-the plus-state correlation at every displacement.
+Apply Raoufi's theorem \cite[Theorem~1, arXiv version]{Raoufi} with
+the translation group of $\Z^2$. The lattice is amenable, and the two
+positive nearest-neighbor couplings give a symmetric, translation-invariant,
+summable and irreducible interaction. Every translation-invariant
+zero-field Gibbs state is therefore a mixture
+$\theta\mu_++(1-\theta)\mu_-$ of the plus and minus states,
+$0\le\theta\le1$. Spin reversal leaves
+$\sigma_0\sigma_x$ invariant. In particular, the free and plus limits in
+the two bounds agree, and the plane value is
+$C(x)=\mathbb E_+(\sigma_0\sigma_x)$ at every displacement.
 
-If $m_R\downarrow m_+$
-is the zero-field plus-box mean at the origin, ferromagnetic order gives
+To identify the constant to subtract in LT, let $m_R\downarrow m_+$
+be the plus-box magnetizations at the origin. Conditional on the spins
+outside $\Lambda_R$, ferromagnetic order gives
 $g_R=\mathbb E_+[\sigma_0\mid\sigma_{\Lambda_R^c}]\le m_R$.
-Since $\mathbb E_+g_R=m_+$, we have
-$\|g_R-m_+\|_1\le2(m_R-m_+)$. This bounds
-$|C(x)-m_+^2|$ for $x\notin\Lambda_R$.
-Along the transfer axis the positive-particle plane terms are bounded
-by $C^N e^{-N|a|\delta}/N!$ since $P_{ij}\le1$ and $\gamma\ge\delta$. The remaining
-constant is zero in HT and $(1-p^{-2})^{1/4}$ in LT.
-Hence the plus boxes select the nonnegative square root $M$.
+Since $\mathbb E_+g_R=m_+$, for $x\notin\Lambda_R$ we have
+\[
+ |C(x)-m_+^2|
+ =|\mathbb E_+[\sigma_x(g_R-m_+)]|
+ \le \|g_R-m_+\|_1
+ =2\mathbb E_+[(g_R-m_+)_+]\le 2(m_R-m_+).
+\]
+Thus $C(x)\to m_+^2$ as $|x|\to\infty$. Along the transfer axis,
+the $N$-particle term for $N\ge1$ is bounded by
+$C^N e^{-N|a|\delta}/N!$, since $P_{ij}\le1$ and $\gamma\ge\delta$.
+Only the vacuum can survive this limit. It is absent in HT and has
+weight $(1-p^{-2})^{1/4}$ in LT. Hence $m_+=M$, the nonnegative
+square root of the limiting pair value. The mixture above has one-site
+mean $(2\theta-1)M$. The connected two-spin function of the plus
+state in \eqref{eq:defL} is $C(x)-M^2$, including at $x=0$.
+In HT the ordered states $\mu_-\le\mu_+$ have the same one-site means.
+For any local $f$ supported on $V$, apply the order to the two
+increasing functions $L\sum_{x\in V}\sigma_x\pm f$, with $L$ large,
+to obtain $\mu_-(f)=\mu_+(f)$. Boundary comparison places every
+zero-field Gibbs state between these two limits, giving uniqueness.
 
-We now give the state identification for any homogeneous Gibbs state
-with \eqref{eq:real-site} and this plus-box value, before summing
-the correlations over sites.
-For real positive noncritical couplings the sum in \eqref{eq:real-site}
-thus gives $|C(a,b)-M^2|\le C'e^{-c(|a|+|b|)}$. With
-$m_L=|\Lambda_L|^{-1}\sum_{x\in\Lambda_L}\sigma_x$ on centered
-square boxes, averaging gives $\mu(\sigma_0m_L)\to M^2$.
-
-In $L^2(\mu)$, box averages converge to projection onto the
-translation-invariant functions. They fix that subspace and tend
-to zero on differences $g-g\circ T$ for either coordinate shift
-$T$, by telescoping. The closed span of these differences is its
-orthogonal complement, and the averages are contractions. Write
-$m$ for the projection of $\sigma_0$. Then
-$\mu(m^2)=\mu(\sigma_0m)=M^2$. By translation invariance $\sigma_x$ has
-the same projection $m$ at every site. Each bounded Borel function of $m$
-is invariant, hence orthogonal to $\sigma_x-m$. This gives
-$\mu(\sigma_x\mid m)=m$.
-Ignoring any fixed finite set of spins changes $m_L$ by $o(1)$.
-An almost surely convergent subsequence therefore gives a
-tail-measurable representative of $m$.
-
-Conditioning on any positive-probability event determined by $m$
-thus preserves the Gibbs conditional laws. Every such state lies
-between the minus and plus states in ferromagnetic order. Indeed,
-conditioning outside a finite box bounds increasing local observables
-between the two fixed boundary conditions, by monotonicity of the
-single-spin update in its neighbors. Exhaustion gives the infinite-volume order.
-Its one-site mean lies in $[-M,M]$. Since the conditional mean is
-$m$, we have $|m|\le M$ almost surely, hence $|m|=M$ by the second
-moment. On $\{m=M\}$ the state is dominated by the plus state and
-has the same mean at every site. For any real local observable $f$
-supported on $V$, both $L\sum_{x\in V}\sigma_x\pm f$ are increasing
-for large $L$. Applying the order to these observables gives equality
-of the two expectations of $f$. On $\{m=-M\}$ the reversed comparison
-gives the minus state. When $M=0$ the same comparison identifies the
-unique state. Spin flip identifies the two-spin expectations in
-either sign.
-
-By \eqref{eq:interior-site} the two site sums and the particle sum
-converge absolutely. At fixed $N$ sum first in $a$, obtaining
+In \eqref{eq:interior-site}, each $N\ge1$ contributes the factor
+$r^{N(|a|+|b|)}$, $0<r<1$, with a summable bound for the remaining
+factors. Thus $|C(a,b)-M^2|\le C'r^{|a|+|b|}$ and the two site sums
+and the particle sum converge absolutely.
+At fixed $N$ sum first in $a$, obtaining
 $(1+Z)/(1-Z)$. Summation in $b$ evaluates at zero the absolutely
 convergent Fourier series of the density of the total angle. This
 density at $\theta$ is the integral over $q_1,\ldots,q_{N-1}$ with
@@ -1480,9 +1465,9 @@ by $j!(CN^2)^j CN e^{-\kappa'N^2}$, summably in odd $N$.
 This proves the assertions on the entire negative arc.
 \end{proof}
 
-At a first finite resonance, take $m$ to be its index and $J$ to be
-the order of its singular derivative. Theorem~\ref{edge:new:budget}
-then bounds the derivatives of the entire higher tail. At a
+At a first finite resonance of particle number $m$, the higher tail
+of the same parity begins at $m+2$. Theorem~\ref{edge:new:budget}
+controls its derivative of order $J$ whenever $2J<(m+2)^2-3$. At a
 collinear edge the same range of derivative orders is available.
 
 \section{The collinear collar from lattice Fourier coefficients}
@@ -1855,8 +1840,10 @@ $B_0^{n^2/2}$. For even $n$, the beta period continued in the upper
 half-plane gives the stated root. Away from this chart the denominator
 has a fixed gap for the first coefficient.
 
-Apply Theorem~\ref{edge:new:budget} with $m=n$ and $J=k$.
-It bounds the sum of all terms of higher particle number in the same parity.
+The first higher particle number of the same parity is $n+2$. Since
+$2k\le n^2-1<(n+2)^2-3$, Theorem~\ref{edge:new:budget}, applied
+with first index $n+2$ and $J=k$, bounds the $k$th derivative of
+$\sum_{\ell\ge1} C_{n+2\ell}(b+u)$ on the closed physical collar.
 The same local integral at lower derivative orders is bounded
 in even parity and at most logarithmic in odd parity. Multiplication
 by the physical prefactor therefore multiplies the leading coefficient
@@ -2402,8 +2389,11 @@ value to $O(S)$, giving a bound of $CnS$ for the logarithmic error
 from the pair denominators. The sine divided differences are controlled
 by $\sum_{i<l}|\delta_i-\delta_l|^2\le nS$.
 
-Write a winding as
-$\delta_i=w\pi/n+v_i$, $\sum_i v_i=0$, $w$ odd.  Put
+On the winding $\sum_i\delta_i=w\pi$, write
+$\delta_i=w\pi/n+v_i$, $\sum_i v_i=0$, and denote its contribution to
+\eqref{neg:new:poles} by $A_{n,j,w}$. In sums over $(n,w)$, the particle
+number is an odd multiple of $p$ and the odd winding $w$ meets $S<\sigma$.
+Put
 \[
  Q=\sum_i v_i^2,\quad m_{n,w}=\pi^2w^2/n,\quad
  \alpha_n=(n^2-1)/2,\quad P_n=\prod_{r=1}^{n-1}\frac{r!}{2^r},
@@ -2437,7 +2427,8 @@ For some fixed $0<\eta_*<1/8$ it suffices to keep
 \begin{equation}
                    \eta_* J\le n^2\le J/\eta_*.       \label{neg:new:middle}
 \end{equation}
-Indeed \eqref{neg:new:allindex}, with $x=n^2$, gives
+Write $\mathcal I_j$ for the odd multiples of $p$ in this interval.
+To bound the other indices, \eqref{neg:new:allindex} with $x=n^2$ gives
 $j\log x-\tfrac14x\log x+Cx+Cj+C$. For $x\le\eta_*J$ this is
 at most $j\log J+j(\log\eta_*+C+o(1))$.
 For $x\ge J/\eta_*$ we have $\tfrac14\log x-C\ge(\log j)/5$.
@@ -2450,12 +2441,11 @@ this bounds the total discarded moduli and $|R_j|$ by $O(e^{T_j-j})$.
 
 \subsection{Residue concentration in the first two windings}
 
-Reflection $\delta\mapsto-\delta$ interchanges the windings $w=\pm1$.
-Their pole integrals agree, so it suffices to evaluate the one for $w=1$.
-We center the angular coordinates at the minimum of $S$ in this winding.
-The quadratic part of the pole position there gives an explicit beta
-integral. A relative error bound is needed because the residue is
-complex and will subsequently be summed over particle numbers.
+The minimum $S=\pi^2/n$ is attained in the windings $w=\pm1$. In the
+winding $w=1$ all $\delta_i$ equal $\pi/n$ at the minimum.
+Expanding the pole position about this configuration gives a beta integral.
+Lemma~\ref{neg:two-windings} estimates the error relative to this
+complex integral throughout $\mathcal I_j$.
 
 \paragraph{The pole and its residue.}
 Set $d_n=\pi/n$, $\tau_n=1-\cos d_n$, $B_n=B(\tau_n)$, and
@@ -2584,11 +2574,25 @@ condition, all real-variable integrations are absolutely convergent.  Since $\Im
                    J_{a_n^*}/|J_{h_n}|=e^{O(n^{-2})}.   \label{neg:new:majorantcost}
 \end{equation}
 
-The first winding equals $\varrho_{n,0}J_{h_n}(1+O(n/\sqrt j))$
-on \eqref{neg:new:middle}. More generally the relative error is
-$O(n/\sqrt j+e^{-c n^2})$ as $n\to\infty$ and $n^2/j\to0$.
-
-To prove this relative estimate, normalize the positive measure for
+\begin{lemma}[The two nearest windings]\label{neg:two-windings}
+For $j$ sufficiently large and $n\in\mathcal I_j$,
+\[
+ A_{n,j,1}=A_{n,j,-1}=\varrho_{n,0}J_{h_n}(1+e_{n,j}),
+ \qquad |e_{n,j}|\le C\,n/\sqrt j .
+\]
+For the fixed phase the estimate is uniform on compact admissible
+parameter families. More generally, along odd multiples $n$ of $p$
+with $n\to\infty$ and $n^2/j\to0$, the relative error is
+$O(n/\sqrt j+e^{-c n^2})$.
+\end{lemma}
+\begin{proof}
+Reflection of all $\delta_i$ interchanges the two windings. It preserves
+the pole equation, the squared pair factors, the residue denominator
+$\partial_t\Gamma_n$, and the real integration measure. Hence the
+two integrals agree as complex numbers. For $w=1$ the central
+coefficient $\varrho_{n,0}$ in \eqref{neg:new:residue} and the period
+$J_{h_n}$ in \eqref{neg:new:complexbeta} are both nonzero.
+Normalize the positive measure for
 $J_{a_n^*}$ and put
 $x=a_n^*Q/(2n\tau_n)$ and $\epsilon=n^2/j$.
 Its radial law is proportional to $x^{\alpha_n-1}(1+x)^{-j-1}$,
@@ -2630,10 +2634,10 @@ integer $\alpha_n\le j/4$. The last bound follows from
 $j\log(1+16\epsilon)\sim16n^2$. Equation~\eqref{neg:new:majorantcost}
 transfers the error to the complex period. The error is $O(n/\sqrt j)$
 also throughout $\log j<n<\sqrt j/(\log j)^{1/4}$.
+\end{proof}
 
-Reflection $\delta_i\mapsto-\delta_i$ preserves the dispersion,
-squared sines and independent real measure.  Thus the first two
-windings add with the same full complex phase:
+With $M(n,j)=2\varrho_{n,0}J_{h_n}$, substitution of
+\eqref{neg:new:residue} and \eqref{neg:new:complexbeta} gives
 \begin{gather}
  A_{n,j,1}+A_{n,j,-1}=M(n,j)(1+e_{n,j}),\qquad
  |e_{n,j}|\le Cn/\sqrt j,\label{neg:new:modelerror}\\
@@ -2644,10 +2648,15 @@ windings add with the same full complex phase:
                 \frac{\Gamma(j+1-\alpha_n)}{\Gamma(j+1)}.
                                                         \label{neg:new:model}
 \end{gather}
+The power $n^{\alpha_n-3/2}$ combines $(2n)^{\alpha_n}$ from the
+beta integral, $n^{-1}$ from the pole residue and $n^{-1/2}$ from
+the constrained Gaussian mass $G_n$.
+
 \subsection{The upper envelope and a matching subsequence}
 \label{sec:jet-subsequence}
 
-Put $L(n,j)=\log|M(n,j)|$.  Uniform Stirling estimates give
+Put $L(n,j)=\log|M(n,j)|$. For $n\in\mathcal I_j$, Stirling's formula
+applied to \eqref{neg:new:model} gives, uniformly in $n$,
 \begin{equation}
  L(n,j)=2j\log n-\tfrac12n^2\log j+c_*n^2
        -j\log(\pi^2/2)+O(n\log n+n^4/j+j/n^2).         \label{neg:new:logmodel}
@@ -2681,17 +2690,35 @@ Comparison with~\eqref{neg:new:winding} yields
                          |w|^{-2(j+1-\alpha_n)}.
 \]
 Choose $\sigma$ with $-\log(1-C\sigma)<\tfrac12\log3$.
-Since $\alpha_n=o(j)$, $n=o(j)$ and $j/n^2=o(j)$ uniformly in
-\eqref{neg:new:middle}, summing the at most $C\sqrt n$ windings with
-$|w|\ge3$ gives $|M(n,j)|e^{-cj}$.
+Since $\alpha_n=o(j)$, $n=o(j)$ and $j/n^2=o(j)$ uniformly on
+$\mathcal I_j$, the at most $C\sqrt n$ higher windings satisfy
+\[
+       \sum_{|w|\ge3}|A_{n,j,w}|\le e^{-cj}|M(n,j)|
+       \qquad(n\in\mathcal I_j).
+\]
 Together with~\eqref{neg:new:modelerror}, these estimates cover every
 odd particle index.  The triangle inequality gives
 \eqref{neg:new:allj}.
 
-\paragraph{A dominant subsequence.}
-The upper bound used only moduli. For a lower bound, fix a large
-resonant index $n$ and choose the derivative order so that the modulus
-at $n$ exceeds the \emph{sum} of the moduli at all neighboring indices.
+At $j\asymp n^2\log n$, the error allowance $O(n^4/j)$ in
+\eqref{neg:new:logmodel} is larger than the logarithmic gap between
+neighboring models near the maximum. To isolate one particle number
+we compare their exact moduli in \eqref{neg:new:model}.
+
+\begin{lemma}[A dominant particle number]\label{neg:dominant-index}
+Fix a member of the parameter family. For every sufficiently large
+odd multiple $n$ of $p$ there is an integer $j=j_n$ with
+\[
+ j_n=n^2\bigl(\log n+\tfrac12\log\log n-c_*+o(1)\bigr),
+ \qquad \log|M(n,j_n)|=T_{j_n}+o(j_n).
+\]
+Along these indices $n\in\mathcal I_{j_n}$ and
+\[
+ \frac{|R_j|+\displaystyle\sum_{(m,|w|)\ne(n,1)}|A_{m,j,w}|}
+      {|M(n,j)|}\ \longrightarrow\ 0 .
+\]
+\end{lemma}
+\begin{proof}
 Consecutive odd multiples of $p$ are spaced by $d=2p$.
 Extend $\alpha_x=(x^2-1)/2$ to real $x$. For $j\asymp n^2\log n$,
 $m\asymp n$ resonant and $x=m+d/2$, the adjacent terms of
@@ -2732,22 +2759,60 @@ this interval
  \partial_xG_j=-2j/x^2-\log(j-\alpha_x)+x^2/(j-\alpha_x)+2c_*
  \le-c\log j .
 \]
-Summing \eqref{neg:adjacent} from $n$ to $n+kd$ gives
-$L(n+kd,j_n)-L(n,j_n)\le-c'd^2 k^2\log j_n+O_d(|k|)$.
-Consequently all other models in the interval have total modulus
-$o(|M(n,j_n)|)$. The relative errors tend uniformly to zero, and the
-higher windings have the additional factor $e^{-cj_n}$. The discarded
-indices and analytic remainder have total modulus $O(e^{T_{j_n}-j_n})$.
-
-Finally~\eqref{neg:new:logmodel}
-at the selected index gives $L(n,j_n)=T_{j_n}+o(j_n)$.  Thus
+For $n+kd\in\mathcal I_j$, summing the midpoint differences
+\eqref{neg:adjacent} between $n$ and $n+kd$ gives
 \[
-                        a_{j_n}=M(n,j_n)(1+o(1)).
+ L(n+kd,j)-L(n,j)\le -c'd^2 k^2\log j+O_d(|k|).
 \]
-This gives the lower bound in \eqref{neg:new:type}. The common
-neighborhoods, bounds on $B$ and strict imaginary margin give
-compact-family uniformity in the upper bound. At fixed $j$, Cauchy's
-formula in the family parameter preserves this uniformity.
+Indeed the successive midpoints are at distances
+$d/2,3d/2,\ldots,(|k|-1/2)d$ from $n$, and $G_j$ decreases at rate
+at least $c\log j$ in either comparison. Exponentiating and summing
+over $k\ne0$ gives
+$\sum_{m\in\mathcal I_j,\,m\ne n}|M(m,j)|=o(|M(n,j)|)$.
+For the central model set $v=n^2\log j/(2j)$. Then $v\to1$, so
+\eqref{neg:new:logmodel} gives
+$L(n,j)-T_j=j(\log v-v+1)+o(j)=o(j)$.
+
+Write $M_*=|M(n,j)|$. For $m\in\mathcal I_j$, the equality of the two
+windings in Lemma~\ref{neg:two-windings} gives
+$\sum_{|w|=1}|A_{m,j,w}|=|M(m,j)|\,|1+e_{m,j}|$,
+with $\sup_{m\in\mathcal I_j}|e_{m,j}|=O(1/\sqrt{\log j})$.
+On the same interval the all-index upper bound gives the factor
+$e^{-cj}$ for the higher windings. Outside it the estimate following
+\eqref{neg:new:middle} bounds the discarded terms by $O(e^{T_j-j})$.
+Dividing each contribution by the central modulus gives
+\begin{align*}
+ \frac{1}{M_*}\sum_{\substack{m\in\mathcal I_j\\m\ne n}}
+                   \sum_{|w|=1}|A_{m,j,w}|
+   &\le (1+o(1))\frac{\sum_{m\in\mathcal I_j,\,m\ne n}|M(m,j)|}{M_*}
+      =o(1),\\
+ \frac{1}{M_*}\sum_{m\in\mathcal I_j}\sum_{|w|\ge3}|A_{m,j,w}|
+   &\le e^{-cj}(1+o(1)),\\
+ \frac{1}{M_*}\bigg(|R_j|+
+                 \sum_{m\notin\mathcal I_j}\sum_w|A_{m,j,w}|\bigg)
+   &\le \exp\{-j+o(j)\}.
+\end{align*}
+These three bounds account for every term in the numerator.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{neg:new:indicator}]
+Take $j=j_n$ as in Lemma~\ref{neg:dominant-index}. The decomposition
+\eqref{neg:new:poles} and Lemma~\ref{neg:two-windings} give
+\[
+ \left|\frac{a_j}{M(n,j)}-1\right|
+ \le |e_{n,j}|+
+ \frac{|R_j|+\sum_{(m,|w|)\ne(n,1)}|A_{m,j,w}|}{|M(n,j)|}
+ =O(n/\sqrt j)+o(1)=o(1).
+\]
+It follows that $\log|a_{j_n}|=T_{j_n}+o(j_n)$, which gives
+$|a_{j_n}|^{1/j_n}\sim4j_n/(e\pi^2\log j_n)$. Together with the
+all-index upper bound this proves \eqref{neg:new:type}. The common
+neighborhoods, bounds for $B$ and strict imaginary margin make
+\eqref{neg:new:allj} uniform on the compact family at the fixed phase.
+Cauchy's formula gives the same upper bound for each fixed parameter
+derivative of $a_j$ on a smaller polydisk, up to a factor independent
+of $j$. The choice of $j_n$ uses $c_*$ for the given family member.
+\end{proof}
 
 \subsection{Coordinate changes and physical normalization}
 
@@ -2882,11 +2947,14 @@ to every finite boundary point and to any first exit of an unramified
 continuation. This proves (iii).
 
 \paragraph{The temperature lines, (iv)--(v).}
-For $\lambda\ne1$, \eqref{geo:new:pullbacks} gives the domain on the
-temperature line. By Lemma~\ref{geo:new:slices}, its edge coordinate
-satisfies $dh/dt\ne0$ at a dense set of boundary points with selected
-phases. The transverse-curve conclusion of (iii) applies there, and
-Lemma~\ref{geo:new:collar} gives nonextension at the remaining points.
+Fix $\lambda>0$ with $\lambda\ne1$. In each phase
+\eqref{geo:new:pullbacks} gives the domain on this line.
+By Lemma~\ref{geo:new:slices}, $h'(t)\ne0$ on every regular boundary
+arc and the selected phases are dense on each arc. At each such phase
+the line is itself a transverse curve in (iii), so the full restriction
+has no extension there. The regular arcs are dense in the boundary.
+Lemma~\ref{geo:new:collar} extends the obstruction to every accumulating
+component at the remaining points, including the tips and face contacts.
 
 For $\lambda=1$, Lemma~\ref{geo:new:cover} and
 \eqref{eq:iso-physicalH}--\eqref{eq:iso-physical} give the disk,
@@ -2918,15 +2986,33 @@ indicator, its upper estimate and its matching subsequence were
 proved in Theorem~\ref{neg:new:indicator}.
 
 \paragraph{Differential transcendence, (viii).}
-Apply Theorem~\ref{da:new:separant} in each physical
-variable itself. Parts (iv)--(vi) supply its two hypotheses for
-$X_H,X_L$ in $s$, and for each $f_{\nu,\lambda}$ in $t$.
-Multiplication by $t/(2J_x)$ preserves the finite jets on each
-chosen arc and, being locally invertible as a factor there,
-also preserves every local obstruction. The same criterion applies
-to $\chi_{\nu,\lambda}$. A germ identity would first propagate
-through the connected physical domain after its rational denominators
-are cleared. This proves (viii) at every physical basepoint. For the physical
+For the HT restriction at any prescribed $\lambda>0$, $\lambda\ne1$,
+choose an open arc on its left boundary $\Re t=-H_\lambda(\Im t)$
+whose closure lies in a single regular face. By Lemma~\ref{geo:new:slices}
+this is a negative edge and $h'(t)\ne0$ there. Use the transfer axes and
+orientation of (iii), so $h=C+B$. The selected prime phases are dense
+on the arc.
+At such a point $t_0$, the coordinate
+$\tau=(h(t)-h(t_0))/B(t)$ has $\tau'(t_0)=h'(t_0)/B(t_0)\ne0$.
+Theorem~\ref{neg:new:indicator} and Lemma~\ref{neg:new:transport}
+give the jet indicator $4|\tau'(t_0)|/(e\pi^2)>0$ in the temperature
+variable, excluding a holomorphic extension there. The negative
+odd case of Theorem~\ref{edge:new:budget} gives continuous one-sided
+jets of every finite order on this arc. Thus this one arc satisfies
+Theorem~\ref{da:new:separant} for every order, proving differential
+transcendence of $f_{H,\lambda}$ over $\C(t)$.
+
+For the LT restrictions and for both equal-coupling phases, take the
+arc in (vi) for the prescribed order. Parts (iv)--(v) give
+nonextension at every point of that arc. Theorem~\ref{da:new:separant}
+applies in $t$ to the restrictions and in $s$ to $X_H,X_L$.
+On each chosen temperature arc, multiplication by $t/(2J_x)$ gives
+continuous finite jets by the product rule. Its analytic reciprocal
+would take any extension of $\chi_{\nu,\lambda}$ to one of
+$f_{\nu,\lambda}$. The same criterion therefore proves differential
+transcendence of $\chi_{\nu,\lambda}$. After rational denominators
+are cleared, a germ identity at any physical basepoint propagates
+through its connected domain. For the physical
 isotropic $s$-germ take the intersection of $\Re s>0$ with the disk in
 HT or the exterior in LT. On this connected domain $\arsinh(s)$ has
 the holomorphic branch which is positive on the positive real axis.

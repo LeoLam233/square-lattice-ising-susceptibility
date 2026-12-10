@@ -2,10 +2,10 @@
 
 Three papers on the full zero-field susceptibility of the square-lattice Ising model in the high- and low-temperature phases. The isotropic and anisotropic boundary papers have independent Lean 4 formalizations.
 
-| Paper | Current manuscript | Lean project | Archived preprint (v1.0.0) |
+| Paper | Current manuscript | Lean project (v1.1.0) | Archived preprint (v1.0.0) |
 | --- | --- | --- | --- |
-| Natural boundary and differential transcendence of the isotropic square-lattice Ising susceptibility | [PDF, 8 pages](isotropic-susceptibility.pdf) · [TeX](isotropic-susceptibility.tex) | [Project](lean/isotropic/) · [Root](lean/isotropic/IsoManuscript.lean) · [Physical theorem](lean/isotropic/IsingCommon/ManuscriptIsotropicResponse.lean#L176) | [10.5281/zenodo.24684773](https://doi.org/10.5281/zenodo.24684773) |
-| Boundary jets of the anisotropic square-lattice Ising susceptibility | [PDF, 43 pages](anisotropic-susceptibility-boundary-jets.pdf) · [TeX](anisotropic-susceptibility-boundary-jets.tex) | [Project](lean/anisotropic/) · [Root](lean/anisotropic/BoundaryJetsManuscript.lean) · [Physical theorem](lean/anisotropic/IsingCommon/ManuscriptPlaneIdentification.lean#L148) | [10.5281/zenodo.24684820](https://doi.org/10.5281/zenodo.24684820) |
+| Natural boundary and differential transcendence of the isotropic square-lattice Ising susceptibility | [PDF, 13 pages](isotropic-susceptibility.pdf) · [TeX](isotropic-susceptibility.tex) | [Project](lean/isotropic/) · [Root](lean/isotropic/IsoManuscript.lean) · [Physical theorem](lean/isotropic/IsingCommon/ManuscriptIsotropicResponse.lean#L176) | [10.5281/zenodo.24684773](https://doi.org/10.5281/zenodo.24684773) |
+| Boundary jets of the anisotropic square-lattice Ising susceptibility | [PDF, 44 pages](anisotropic-susceptibility-boundary-jets.pdf) · [TeX](anisotropic-susceptibility-boundary-jets.tex) | [Project](lean/anisotropic/) · [Root](lean/anisotropic/BoundaryJetsManuscript.lean) · [Physical theorem](lean/anisotropic/IsingCommon/ManuscriptPlaneIdentification.lean#L148) | [10.5281/zenodo.24684820](https://doi.org/10.5281/zenodo.24684820) |
 | Mixed Differential-Algebraic Independence of the Full Square-Lattice Ising Susceptibility | [PDF, 6 pages](mixed-ising-susceptibility/mixed_ising_susceptibility.pdf) · [TeX](mixed-ising-susceptibility/mixed_ising_susceptibility.tex) · [Paper and supporting documents](mixed-ising-susceptibility/) | | |
 
 ## Results
@@ -20,7 +20,7 @@ The mixed differential-algebraic independence paper proves algebraic independenc
 
 Each Lean project contains its own local import closure, Lake build targets and dependency lock. The formal entry points take applicable classical real-variable theorems as explicit premises and prove the bridges to the physical susceptibilities. The anisotropic theorem supplies all eight assertions of its main theorem, with the physical field derivative proved separately. [Formal coverage](docs/formalization/README.md) · [External theorem register](docs/formalization/EXTERNAL_INPUTS.md)
 
-Both projects use Lean 4.34.1. The recorded WSL2 verification includes the 11-step joint cold run, three official `leanchecker --fresh --verbose` replays, and separate cold builds and official replays of the two manuscript roots. [Reproduction commands](REPRODUCE.md) · [Technical verification](TECHNICAL_VERIFICATION.md)
+Both projects use Lean 4.34.1. The WSL2 verification recorded for the December 1, 2026 release includes the 11-step joint cold run, three official `leanchecker --fresh --verbose` replays, and separate cold builds and official replays of the two manuscript roots. [Reproduction commands](REPRODUCE.md) · [Technical verification](TECHNICAL_VERIFICATION.md)
 
 ## Authorship and citation
 

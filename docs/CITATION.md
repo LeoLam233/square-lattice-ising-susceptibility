@@ -2,8 +2,8 @@
 
 ## Papers
 
-- Lin, Dehao (2026). *Natural boundary and differential transcendence of the isotropic square-lattice Ising susceptibility*. Zenodo preprint v1.0.0, 8 pp. [Versioned PDF](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/download/v1.0.0/isotropic-susceptibility.pdf) · [DOI 10.5281/zenodo.24684773](https://doi.org/10.5281/zenodo.24684773)
-- Lin, Dehao (2026). *Boundary jets of the anisotropic square-lattice Ising susceptibility*. Revised December 1, 2026, 43 pp. [Versioned PDF](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/download/v1.1.0/anisotropic-susceptibility-boundary-jets.pdf) · [Earlier 42-page Zenodo preprint, v1.0.0](https://doi.org/10.5281/zenodo.24684820)
+- Lin, Dehao (2026). *Natural boundary and differential transcendence of the isotropic square-lattice Ising susceptibility*. December 10 revision, 13 pp. [PDF](../isotropic-susceptibility.pdf) · [TeX](../isotropic-susceptibility.tex) · [Archived 8-page PDF, v1.0.0](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/download/v1.0.0/isotropic-susceptibility.pdf) · [Zenodo preprint, v1.0.0](https://doi.org/10.5281/zenodo.24684773)
+- Lin, Dehao (2026). *Boundary jets of the anisotropic square-lattice Ising susceptibility*. December 10 revision, 44 pp. [PDF](../anisotropic-susceptibility-boundary-jets.pdf) · [TeX](../anisotropic-susceptibility-boundary-jets.tex) · [Archived 43-page PDF, v1.1.0](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/download/v1.1.0/anisotropic-susceptibility-boundary-jets.pdf) · [Earlier 42-page Zenodo preprint, v1.0.0](https://doi.org/10.5281/zenodo.24684820)
 - Lin, Dehao (2026). *Mixed Differential-Algebraic Independence of the Full Square-Lattice Ising Susceptibility*. Standalone preprint, 6 pp. GitHub. [PDF](../mixed-ising-susceptibility/mixed_ising_susceptibility.pdf) · [TeX and supporting documents](../mixed-ising-susceptibility/)
 
 ## Research software and publication bundle
