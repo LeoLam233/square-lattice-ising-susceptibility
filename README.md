@@ -4,7 +4,7 @@ Three papers on the full zero-field susceptibility of the square-lattice Ising m
 
 | Paper | Current manuscript | Lean project (v1.1.0) | Archived preprint (v1.0.0) |
 | --- | --- | --- | --- |
-| Natural boundary and differential transcendence of the isotropic square-lattice Ising susceptibility | [PDF, 13 pages](isotropic-susceptibility.pdf) · [TeX](isotropic-susceptibility.tex) | [Project](lean/isotropic/) · [Root](lean/isotropic/IsoManuscript.lean) · [Physical theorem](lean/isotropic/IsingCommon/ManuscriptIsotropicResponse.lean#L176) | [10.5281/zenodo.24684773](https://doi.org/10.5281/zenodo.24684773) |
+| Natural boundary and differential transcendence of the isotropic square-lattice Ising susceptibility | [PDF, 14 pages](isotropic-susceptibility.pdf) · [TeX](isotropic-susceptibility.tex) | [Project](lean/isotropic/) · [Root](lean/isotropic/IsoManuscript.lean) · [Physical theorem](lean/isotropic/IsingCommon/ManuscriptIsotropicResponse.lean#L176) | [10.5281/zenodo.24684773](https://doi.org/10.5281/zenodo.24684773) |
 | Boundary jets of the anisotropic square-lattice Ising susceptibility | [PDF, 44 pages](anisotropic-susceptibility-boundary-jets.pdf) · [TeX](anisotropic-susceptibility-boundary-jets.tex) | [Project](lean/anisotropic/) · [Root](lean/anisotropic/BoundaryJetsManuscript.lean) · [Physical theorem](lean/anisotropic/IsingCommon/ManuscriptPlaneIdentification.lean#L148) | [10.5281/zenodo.24684820](https://doi.org/10.5281/zenodo.24684820) |
 | Mixed Differential-Algebraic Independence of the Full Square-Lattice Ising Susceptibility | [PDF, 6 pages](mixed-ising-susceptibility/mixed_ising_susceptibility.pdf) · [TeX](mixed-ising-susceptibility/mixed_ising_susceptibility.tex) · [Paper and supporting documents](mixed-ising-susceptibility/) | | |
 

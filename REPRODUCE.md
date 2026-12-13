@@ -82,11 +82,11 @@ Use Bash for the joint block. The two recorded graph digests, the import closure
 
 ## Rebuild the PDFs
 
-From the repository root, use pdfLaTeX from TeX Live 2026. Run the isotropic command twice and the anisotropic command three times to stabilize cross-references and the table of contents.
+From the repository root, use pdfLaTeX from TeX Live 2026. Run each command three times to stabilize cross-references and the table of contents.
 
 ```sh
 export SOURCE_DATE_EPOCH=1795910400 FORCE_SOURCE_DATE=1 TZ=UTC
-for pass in 1 2; do
+for pass in 1 2 3; do
   pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -recorder isotropic-susceptibility.tex
 done
 export SOURCE_DATE_EPOCH=1796083200
