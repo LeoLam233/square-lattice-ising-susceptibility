@@ -42,7 +42,7 @@
 \author{Dehao Lin\\
   \small School of Physics, Sun Yat-sen University\\
   \small\href{https://orcid.org/0009-0001-4551-8490}{ORCID 0009-0001-4551-8490}}
-\date{10 December 2026}
+\date{14 December 2026}
 \makeatletter
 \renewcommand{\@maketitle}{\begin{center}
   \vspace*{.5\baselineskip}{\LARGE\@title\par}\vspace{.6\baselineskip}
@@ -122,8 +122,7 @@ the nonextension and the sharp moduli of continuity.
 
 At a negative noncollinear HT edge the singularity has a different
 source. Conservation of momentum keeps every fixed odd-particle integral
-regular. Here we
-study the one-sided Taylor coefficients $a_j$ of the full sum.
+regular. We study the one-sided Taylor coefficients $a_j$ of the full sum.
 The two smallest allowed windings give equal contributions. At a
 sequence of derivative orders one particle number dominates all the
 others, giving $|a_{j}|^{1/j}\sim4j/(e\pi^2\log j)$ along that
@@ -1579,107 +1578,193 @@ of the graph and the parameter values. The constants are locally
 uniform in $x$ for centers a positive distance from the endpoints.
 \end{lemma}
 \begin{proof}
-On a closed interval inside $(-b,b)$ containing the centers, put
-$h=f(r)-f(c)=r-c$. At $y=0$ the imaginary part is
-$v h(g'(c)-g'(r))+O(v^3|h|^3)$, whose leading term is at least
-$a_1v(r-c)^2$ by strict concavity. Increasing $y$ adds at least
-$a_2y$ since $\Re(1/\sin\phi)>0$ there.
+Put $h=f(r)-f(c)$ and $W=E-\cos q$. We first estimate the phase
+in the interior of the oscillatory interval. Choose $\rho>0$ smaller
+than the distance of every center to the endpoints. For
+$|r|\le b-\rho$ one has $h=r-c$, and the inverse cosine through
+$g(r)$ is analytic on a common neighborhood. At $y=0$ the Taylor
+coefficients are real, so
+\[
+ \Im(g'(c)q-\phi)
+   =v(r-c)\bigl(g'(c)-g'(r)\bigr)+O(v^3|r-c|^3).
+\]
+The lower bound for $-g''$ on this interval gives a lower bound
+$a_1v(r-c)^2$ for small $v$. The derivative of the left side with
+respect to $y$ is $\Re(1/\sin\phi)$, bounded below by a positive
+constant on a smaller neighborhood.
 
-Near either endpoint $\sin r\,h\ge\delta>0$, hence
-$\Im W\ge y+\delta v$ for $W=E-\cos q$. Here the lift has
-$G=-\Im\phi>0$ when $\Im W>0$, and
-$\Im W/G=\sin(\Re\phi)\sinh(G)/G\to0$ as $W\to1$.
-Taking the endpoint neighborhoods small, then taking $v_0,y_0$ small,
-makes $G/(y+\delta v)$ large enough to absorb $v|g'(c)h|$ and prove
-\eqref{eq:site-phase}. On the remaining compact part of $|r|>b$,
-$G$ is already positive at $v=y=0$. Use the interior estimate up
-to the endpoint neighborhoods.
+Near either endpoint $\sin r\,h\ge\delta>0$, since the two factors
+have the same sign there and the centers stay away from $\pm b$.
+Consequently
+\[
+ \Im W=y+\sin r\,\sinh(vh)\ge y+\delta v .
+\]
+For $y+v>0$ the lift from the upper $W$ half-plane has
+$G=-\Im\phi>0$. As $W\to1$,
+\[
+ \frac{\Im W}{G}=\sin(\Re\phi)\frac{\sinh G}{G}\longrightarrow0 .
+\]
+Thus $G\ge M(y+\delta v)$ for any prescribed $M$ on sufficiently
+small endpoint neighborhoods. Choose $M$ first, so that
+$G+v g'(c)h$ dominates the right side of \eqref{eq:site-phase}.
+This is possible since $|g'(c)h|$ and $(r-c)^2$ are bounded.
+Choose $\rho$ so that these neighborhoods cover
+$\bigl||r|-b\bigr|\le\rho$, and then reduce $v_0,y_0$ in both
+estimates. On the remaining exterior set $|r|\ge b+\rho$, $G$ has
+a positive lower bound already at $y=v=0$. The lifts agree on
+overlaps by continuation from $y>0$, $v=0$.
 
-Every unit root on the original cycle at $y=0$ has argument in
-$[-b,0]$, where $b<\pi$. A pair product can equal one only if both
-roots are the branch value $1$. In the endpoint neighborhoods $\Im W>0$
-puts the roots strictly inside the unit disk throughout the homotopy
-for $v+y>0$. Compactness gives the gaps elsewhere and the stated
-complex neighborhoods of the final graphs.
+It remains to control the roots in pairs. At $y=v=0$ the exterior
+roots have modulus less than one and the unit roots have arguments
+in $[-b,0]$. Since $b<\pi$, the product of two roots can be one
+only when both equal $1$. This requires both angles to be at
+endpoints. In the two endpoint neighborhoods the bound on $G$ puts
+both roots strictly inside the unit disk for $y+v>0$. On the compact
+set of pairs with at least one angle outside these neighborhoods,
+the gap at $y=v=0$ persists by continuity. This includes coincident
+angles and hence also excludes zeros of
+$\sinh\gamma_i=(\rho_i^{-1}-\rho_i)/2$.
+
+Now fix the final height $v_0>0$. The dispersion equation has a
+simple root at every point of the final graph, including $y=0$.
+A finite cover of the one-angle parameter set gives analytic roots
+on disks of a common radius in $E$ and $q$. A finite cover of the
+two-angle set keeps $|1-\rho_i\rho_j|$ bounded below when both
+angles and the energy vary on smaller disks. These choices involve
+at most two angles at a time and are independent of $N$. They hold
+uniformly for $x$ in a compact interval once the distance of the
+centers to $\pm b(x)$ is bounded below.
 \end{proof}
 
-For a direction $0\le B\le A$, choose $g'(c)=B/A$. Then
-$-\arccos(x/2)\le c\le0$. On the final contour of
-Lemma~\ref{lem:site-contour} the $N$ transfer and Fourier factors have
-modulus at most $\exp[-aA(Ny+\sum_i(r_i-c)^2)]$.
-Retain the pairs on $n$ labels in Lemma~\ref{lem:analytic-det}.
-The divided numerator is bounded by $C_n^N e^{-\kappa N^2}/N!$
-including the one-body factors, the contour Jacobian and the factorial.
-Since each angle follows the same Lipschitz graph, the retained
-differences cost at most $C_n\Delta_n(r)^2$, where
-$\Delta_n(r)=\prod_{1\le i<k\le n}(r_i-r_k)$.
-With $d=[N+n(n-1)]/2$, integration of the $N$ Gaussians gives
-$C_n^N A^{-d}$: put $r_i=c+A^{-1/2}u_i$, and integrate the fixed
-polynomial $\Delta_n(u)^2$ against the product Gaussian.
-On an $E$-disk of radius $\epsilon/(1+A)$ the phases change by
-$O((1+A)^{-1})$ per angle, at a cost $C^N$ in the exponential.
-For each fixed $A,B$ and real basepoint $x$, keep its final contour
-fixed as $E$ varies on this disk. The denominator gaps give a holomorphic
-integral there. Deformation of the $N$ angular contours identifies it with
-$I_N(A,B;E)$ on the upper side. Thus every finite shell has a continuous
-boundary value. The decay estimate uses $e^{\ii Bq}\rho^A$ as a product.
-These bounds also hold for a group of directions on its central contour,
-with the Fourier factor below.
+\paragraph{A single lattice direction.}
+Fix $x\in K$, $A\ge1$ and $0\le B\le A$. The equation
+$g'(c)=B/A$ has its solution in $[-\arccos(x/2),0]$, a positive
+distance from both endpoints uniformly on $K$. At $y>0$ move all
+angles simultaneously along the graphs of Lemma~\ref{lem:site-contour}
+with this $c$. The holomorphic volume form is closed throughout
+the deformation. On partitioning at the corners of $f$, the
+integrals on the common faces cancel in pairs, as do those on
+opposite faces of the periodic box. Thus the integral is unchanged.
 
-A shell has $A+1$ directions in the sector $0\le B\le A$. The single-site
-Gaussian just obtained has angular width $A^{-1/2}$. Centers separated
-by order $A^{-1/2}$ therefore give a natural partition of the shell.
-Put $L=\lceil\sqrt A\rceil$ and $w_L(b)=(1-|b|/L)_+$.
-The translates $w_L(B-kL)$ sum to one. The at most four groups meeting
-an endpoint of $[0,A]$ contribute at most $O(L)$ times the single-site
-bound. In every other nonempty group put $m=kL$, choose $g'(c_m)=m/A$
-and deform all its terms to that one contour. Apart from the central
-exponential and the sign $\sigma^m$, the sum inserts
+Put $V_c=\sum_i(r_i-c)^2$. On the final graph the product of the
+Fourier and transfer factors satisfies
 \[
- W_L(T)=\sum_b w_L(b)e^{\ii bT}
- =\frac1L\left(\frac{\sin(LT/2)}{\sin(T/2)}\right)^2,\qquad
- T=a_\sigma+\sum_i q_i .
+ \left|\prod_i e^{\ii(Bq_i-A\phi_i)}\right|
+ \le \exp\{-aA(Ny+v_0V_c)\}.
 \]
-The finite sum and the sine formula give
-$|W_L(T)|\le CL e^{L|\Im T|}/(1+L\dist(\Re T,2\pi\Z))^2$.
-Write $U=\sum_i|r_i-c_m|$. Then $|\Im T|\le C U$ and
-\[
- 1+L\dist(Nc_m+a_\sigma,2\pi\Z)
- \le(1+LU)(1+L\dist(\Re T,2\pi\Z)).
-\]
-Half the Gaussian in $\sum_i(r_i-c_m)^2$ absorbs
-$e^{CLU}(1+LU)^2$ at a cost $C^N$, since $L^2/A\le4$.
-The group therefore costs the integrated single-site bound times
-$CL/(1+L\dist(Nc_m+a_\sigma,2\pi\Z))^2$.
+For each $E_0=x+\ii y$ keep this graph fixed on the disk
+$|E'-E_0|<\epsilon/(1+A)$, with $\epsilon$ smaller than the common
+radius in the lemma. The lower bound on $|\sin\phi|$ controls
+$\partial_E\phi=-1/\sin\phi$, so the cost of moving the energy in
+the disk is at most $e^{C\epsilon}$ per angle. The fixed graph gives
+a holomorphic integral there. At $y=0$ it agrees with the physical
+integral on a short vertical segment above $x$ and hence on the
+upper part of the disk.
 
-Consecutive centers $c_m$ are separated by at least $cL/A$,
-since $|g''|$ is bounded on their interval. Group the numbers
-$Nc_m+a_\sigma$ by their nearest multiple of $2\pi$. Only $O(N+1)$
-multiples occur. Within each group, after subtracting that
-multiple and scaling by $L$, the numbers are separated by at least
-$cNL^2/A\ge c$. The sum of $(1+|v|)^{-2}$ over such a set is bounded.
-Thus summing all directions costs $O((N+1)L)$, including the endpoint
-groups. Combining the factor $L=O(\sqrt A)$ with $A^{-d}$ from the
-Gaussian makes the shell decay as $A^{-(N-1+n(n-1))/2}$. A fixed
-$E$-derivative of order $j$ costs $O_j(A^j)$ on the disk already
-chosen, and the factor $N+1$ is absorbed into $C_{n,j}^N$. We obtain
+Retain the pairs on the first $n$ labels in Lemma~\ref{lem:analytic-det}.
+The one-body factors and contour derivatives are bounded, and
+$|e^{\ii q_i}-e^{\ii q_l}|\le C|r_i-r_l|$ on the common Lipschitz
+graph. Write $\Delta_n(r)=\prod_{1\le i<l\le n}(r_i-r_l)$.
+The absolute density, including $1/N!$, is bounded on the disk by
+\[
+ \frac{C_n^N}{N!}e^{-\kappa N^2}
+     e^{-a' A(Ny+V_c)}\Delta_n(r)^2 .
+\]
+Substituting $r_i=c+A^{-1/2}u_i$ and extending to $\R^N$ gives
+\[
+ \int_{[-\pi,\pi]^N}e^{-a' A V_c}\Delta_n(r)^2\,\dd r
+   \le C_n^N A^{-d},\qquad d=\frac{N+n(n-1)}2 .
+\]
+Indeed the polynomial in the scaled integral involves only the
+first $n$ variables. The same power of $A$ holds with half the
+Gaussian exponent, a fact we use in summing the directions.
+
+\Needspace{8\baselineskip}
+\begin{lemma}[Summation on a lattice shell]\label{lem:shell-sum}
+Fix $K$ and $n$ as in Theorem~\ref{iso:new:budget}. For $x\in K$,
+$0\le y\le y_0$, $A\ge1$, $N\ge n$ and each fixed integer $j\ge0$,
 \begin{equation}\label{eq:iso-shell-est}
  |\partial_E^j S_{A,N}^\sigma(x+\ii y)|
  \le\frac{C_{n,j}^N}{N!}e^{-\kappa N^2}
      A^{j-[N-1+n(n-1)]/2}e^{-a'Ay}.
 \end{equation}
-The site at the origin has the same particle bound on a fixed disk
-by the graph with $c=0$.
+\end{lemma}
+\begin{proof}
+A separate estimate for each direction would cost a factor of order
+$A$. For $|B-m|\le\lceil\sqrt A\rceil$ the saddle points differ by
+$O(A^{-1/2})$ since $|g''|$ is bounded below on their interval.
+Grouping directions at this scale reduces the cost to $O((N+1)\sqrt A)$.
+
+Put $L=\lceil\sqrt A\rceil$, $w_L(b)=(1-|b|/L)_+$. Use
+$\sum_{k\in\Z}w_L(B-kL)=1$ in \eqref{eq:signed-shell}. At most four groups
+have supports meeting an endpoint of $[0,A]$. Together they cost at most $CL$ times the single-site
+bound, including the half weights at the endpoints.
+
+For each remaining nonempty group put $m=kL$ and choose
+$g'(c_m)=m/A$. Deform all its terms to the contour for $c_m$.
+This is possible for each $B$ in the group since the denominators
+are independent of $B$. Factoring out the central exponential and
+$\sigma^m$ leaves the trigonometric polynomial
+\[
+ W_L(T)=\sum_{b\in\Z} w_L(b)e^{\ii bT}
+       =\frac1L\left(\frac{\sin(LT/2)}{\sin(T/2)}\right)^2,
+ \qquad T=a_\sigma+\sum_i q_i .
+\]
+Put $d_T=\dist(\Re T,2\pi\Z)$. The finite sum gives
+$|W_L(T)|\le L e^{L|\Im T|}$. The quotient gives the complementary
+bound $C e^{L|\Im T|}/(L d_T^2)$ when $d_T>0$, since
+$|\sin(T/2)|^2=\sin^2(\Re T/2)+\sinh^2(\Im T/2)$. Hence
+\[
+ |W_L(T)|\le \frac{CL e^{L|\Im T|}}{(1+L d_T)^2}.
+\]
+
+Write $U=\sum_i|r_i-c_m|$, $V=V_{c_m}$ and
+$D_m=\dist(Nc_m+a_\sigma,2\pi\Z)$. The graph gives
+$|\Im T|\le C U$ and the triangle inequality gives
+$1+LD_m\le(1+LU)(1+L d_T)$. Since $U^2\le NV$ and $L^2\le4A$,
+\[
+ CLU+2\log(1+LU)\le \tfrac12 a' A V+C' N .
+\]
+The reserved half of the Gaussian therefore absorbs both factors.
+After integration the bound for the group is the single-site
+bound, with a larger $C_n$, times $L/(1+LD_m)^2$.
+
+It remains to count the centers near a multiple of $2\pi$.
+Consecutive $c_m$ are separated by at least $c_1 L/A$ by the
+upper bound on $|g''|$ on their interval. Assign $Nc_m+a_\sigma$
+to its nearest multiple $2\pi l$. Only $O(N+1)$ multiples occur.
+For each $l$ the numbers $L(Nc_m+a_\sigma-2\pi l)$ are separated
+by at least $c_1NL^2/A\ge c_1$. Each unit interval thus contains
+a bounded number of them. Summing $(1+|u|)^{-2}$ over these
+numbers gives a bound independent of $l$, and consequently
+\[
+ \sum_m\frac{L}{(1+LD_m)^2}\le C(N+1)L .
+\]
+Combining $L\le2\sqrt A$ with $A^{-d}$ gives
+$A^{-(N-1+n(n-1))/2}$. The estimates hold on the same energy disk
+for every group. Cauchy's estimate costs $O_j(A^j)$ on half this
+disk. Absorbing $N+1$ into $C_{n,j}^N$ proves the bound.
+\end{proof}
 
 \begin{proof}[Conclusion of Theorem~\ref{iso:new:budget}]
-The shell series has the same exponent $j-\alpha_{N,n}$ as the
-transfer-power series in \eqref{eq:edge-transfer}. At $N=n$ this
-exponent is below $-1$ exactly when $2j<n^2-3$, and it decreases
-with each additional particle. Summing first in $A$ gives
-\eqref{iso:new:majorant}, then summing in $N$ gives continuity up
-to the closed interval. For a difference over distance $h$, split the
-shells at $A=h^{-1}$ as in Proposition~\ref{p:transfer}. Reflection
-by \eqref{eq:iso-reflection} gives the negative intervals.
+At the origin take $c=0$ on a fixed energy disk. This gives the same
+particle bound without the shell factor. For $A\ge1$ the exponent
+of $A$ in \eqref{eq:iso-shell-est} is $j-\alpha_{N,n}$, exactly
+the exponent of the transfer power in \eqref{eq:edge-transfer}.
+It is largest at $N=n$, where
+\[
+ j-\alpha_{n,n}=j-\frac{n^2-1}{2}<-1
+ \quad\Longleftrightarrow\quad 2j<n^2-3 .
+\]
+Summing first in $A$ gives \eqref{iso:new:majorant}. Uniform
+convergence in $N$ then gives continuous derivatives up to the cut.
+For the highest admissible $j$ the worst exponent is $-3/2$ in even
+order and $-2$ in odd order. For a displacement of length $h$, apply
+Lemma~\ref{lem:shell-sum} at order $j+1$ along the segment for
+$A\le h^{-1}$ and at order $j$ at the endpoints for $A>h^{-1}$.
+The two sums are those in Proposition~\ref{p:transfer}, giving the
+stated moduli. Each lower derivative is Lipschitz by the bound at the next order.
+Reflection by \eqref{eq:iso-reflection} gives the negative intervals.
 \end{proof}
 
 \subsection{The complement of the finite collision charts}\label{sec:finite-shift}
@@ -1691,29 +1776,204 @@ resonances can occur only at the respective values
  \cos\frac{2\pi l+a_\sigma}{N}+
  \cos\frac{2\pi k+a_\sigma}{N},\qquad 0\le l,k<N .
 \end{equation}
-Suppose $x$ is not one of the branch values. On $H_N^\sigma$ take
-$c=N^{-1}\sum_i f(r_i)$. No tuple has all its angles at the same
-endpoint $\pm b$, so the unique extrema of $f$ and compactness
-keep these centers in a compact subinterval of $(-b,b)$. The
-displacements sum to zero and preserve the signed constraint.
-Equation \eqref{eq:site-phase} gives
-$-\sum\Im\phi_i\ge a(Ny+v\sum_i(r_i-c)^2)$. At $v>0$ a vanishing
-product denominator at the boundary therefore requires
-$r_i=c=q_0$ for all $i$ and both $Nq_0,Ng(q_0)\equiv a_\sigma$
-modulo $2\pi$.
+Suppose $x$ is not one of the branch values. Write $\mathcal R$ for
+the finite set of angles $q_0\in(-b,b)$ for which
+\[
+            Nq_0\equiv Ng(q_0)\equiv a_\sigma\pmod{2\pi}.
+\]
+For $q_0\in\mathcal R$ choose real lifts $r_i=q_0+u_i$ near the
+constant tuple. The constraint is $\sum_i u_i=0$ in this chart.
+The local periods in Section~\ref{iso:new:radial:section} will be
+evaluated in the real coordinates $u_1,\ldots,u_{N-1}$.
 
-Leave a small real chart at each such tuple by multiplying $v$ by
-a common smooth cutoff, zero near the center and one outside the
-charts. On a punctured real chart $\sum_i g(r_i)<Ng(q_0)$ by
-strict concavity and $\sum_i(r_i-q_0)=0$. Choose the charts small
-enough to exclude all other product phases. The transition annuli
-thus have a gap also where the displacement vanishes. Deform at
-$y>0$ and insert cutoffs supported in the retained real charts,
-equal to one near their centers. The complement has uniform gaps
-in all denominators on the final cycle and extends holomorphically
-to an $E$-disk about $x$. If there are no regular constant resonances,
-this continues the entire coefficient. For $N=1$ the two signed
-coefficients are $1/(E-2)$ and $1/(E+2)$.
+\begin{lemma}[Deformation with fixed real collision charts]\label{lem:fixed-charts}
+Fix $N\ge2$ and $\sigma$. If $x\in(0,2)$ avoids the first set
+in \eqref{iso:new:exceptions}, then near $x$, for $\Im E>0$,
+$\mathcal F_N^\sigma(E)$ is the sum of a function holomorphic
+across $x$ and one local integral for each $q_0\in\mathcal R$.
+Each local integral is the original density in \eqref{iso:new:F}
+on the real chart, with a smooth cutoff equal to one near its center.
+All charts have the orientation of the first $N-1$ angles.
+\end{lemma}
+\begin{proof}
+Use $r_1,\ldots,r_{N-1}$ as oriented coordinates on $H_N^\sigma$,
+so $r_N=a_\sigma-\sum_{i<N}r_i$ modulo $2\pi$. Set
+\[
+ c(r)=\frac1N\sum_i f(r_i),\qquad
+ q_i(r,v)=r_i+\ii v\bigl(f(r_i)-c(r)\bigr).
+\]
+The maximum $b$ of $f$ is attained only at $b$, and its minimum only
+at $-b$. If $c(r)=\pm b$, all the angles would equal that endpoint,
+contrary to the exclusion of the branch values. Compactness gives
+$|c(r)|\le b-\delta$ for some $\delta>0$ at this fixed $N$.
+
+First take $v$ constant on the torus and increase it from $0$ to
+$v_0$ in Lemma~\ref{lem:site-contour}. The displacements sum to
+zero, so $e^{\ii\sum q_i}=\sigma$, and the real parts recover the
+original tuple. Summing \eqref{eq:site-phase} with the common slope
+$g'(c(r))$ cancels the terms involving $\Im q_i$. Thus at $E=x+\ii y$,
+\[
+ -\log|Z|=-\sum_i\Im\phi_i
+ \ge a\left(Ny+v\sum_i(r_i-c(r))^2\right).
+\]
+For $y>0$ this excludes the zeros of $1-\sigma Z$ throughout
+the homotopy. Lemma~\ref{lem:site-contour} excludes the one-body
+and pair zeros. At $y=0$ and $v>0$ a zero of $1-\sigma Z$ requires
+$r_i=c(r)$ for every $i$. The signed constraint and the phase
+of $Z$ then give exactly the two congruences defining $\mathcal R$.
+
+On the lifted constraint the integrand, with differential
+$\dd q_1\wedge\cdots\wedge\dd q_{N-1}$, is a closed holomorphic
+form of top degree wherever these denominators are nonzero.
+Partition the real torus at the corners of $f$ and the seams
+of the angular coordinates, including those of $r_N$. Apply
+Stokes' theorem to the prism swept out by each cell at $y>0$.
+Across a common face the parametrizations agree modulo periods
+and have identical tangential derivatives. The continued roots
+agree there as well, since their continuations start on the
+same sheet. The two pullbacks thus coincide and their induced
+boundary orientations are opposite. Opposite faces of the
+parameter box cancel by periodicity. The remaining two faces
+give the integral at $v_0$ minus the original integral.
+
+We now return a neighborhood of each collision to the real torus.
+Choose disjoint charts as above, small enough that all the lifts
+lie in $(-b,b)$. There $c(r)=q_0$ and $q_i=q_0+(1+\ii v)u_i$.
+Write $R=(\sum_i u_i^2)^{1/2}$. Take a smooth function
+$0\le\chi\le1$ of $R$, equal to one for $R\le R_0$ and zero
+for $R\ge R_1$, with $0<R_0<R_1$ inside the chart. In this chart
+replace $v_0$ by
+\[
+             v_\tau(r)=v_0(1-\tau\chi(R)),\qquad 0\le\tau\le1 .
+\]
+For $y>0$ the same estimates apply pointwise since the height
+is common to all the angles of the tuple. The boundary of the
+chart stays fixed. The time derivative there is zero, so the
+pullback of the form to the lateral face vanishes. A second
+application of Stokes' theorem leaves the integral unchanged.
+Figure~\ref{fig:real-charts} shows the two real cores in a
+three-particle example.
+
+The change of height affects the Jacobian in the transition
+annulus. In the independent coordinates put $u'=(u_1,\ldots,u_{N-1})$
+and $v=v_1(R)$. Since $R$ is homogeneous of degree one in $u'$,
+the determinant of the rank-one perturbation is
+\[
+ \det\left[(1+\ii v)\delta_{ij}
+          +\ii u_i\,\partial_{u_j}v\right]_{i,j<N}
+   =(1+\ii v)^{N-2}\bigl(1+\ii v+\ii Rv_1'(R)\bigr).
+\]
+It is bounded for the fixed chart and equals one on the real core.
+
+At $y=0$ the one-body and pair gaps persist even where $v_1=0$,
+since these charts lie strictly inside the oscillatory interval.
+On the punctured real chart strict concavity gives
+\[
+        \sum_i g(q_0+u_i)<Ng(q_0),\qquad \sum_i u_i=0 .
+\]
+Shrink the chart so the difference is less than $2\pi$ in
+absolute value. Thus the product phase cannot return to
+$a_\sigma$ away from the center when $v_1=0$. Where $v_1>0$
+the bound for $-\log|Z|$ already excludes a pole off the center.
+Compactness now gives a common positive lower bound for all
+denominators on the closed transition annuli.
+
+On the resulting cycle choose a separate smooth weight for each
+center, supported in $R<R_0$ and equal to one near the center. On these supports $q_i=q_0+u_i$,
+so the volume form is $\dd u_1\wedge\cdots\wedge\dd u_{N-1}$
+at every center. On the support of the complementary weight the
+gaps persist by compactness on an energy disk about $x$. Keeping
+the parametrization and weights fixed gives a holomorphic integral
+on that disk. The decomposition agrees with the physical integral
+at $E=x+\ii y$ for small $y>0$ and hence throughout the upper
+half-disk by the identity theorem.
+\end{proof}
+
+For example, take $N=3$, $\sigma=-1$ and $x=1$. The possible
+branch values are $0$ and $3/2$. Here $b=\pi/2$ and the two
+centers have $q_0=\pm\pi/3$ and $g(q_0)=\pi/3$. The dependent
+angle $r_3=\pi-r_1-r_2$ changes lift by $2\pi$ across the
+diagonal $r_1+r_2=0$, where $f(-\pi)=f(\pi)=0$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=latex,
+  subdivision/.style={line width=.38pt,black!48},
+  boundary/.style={line width=.72pt},
+  flow/.style={->,line width=.85pt},
+  accent/.style={blue!50!black,line width=.95pt}]
+  % The independent angles in (a) are in units of b = pi/2.
+  \begin{scope}[x=1.29cm,y=1.29cm]
+    \fill[black!5] (-2,-2) rectangle (2,2);
+    \foreach \a in {-1,1} {
+      \draw[subdivision] (\a,-2)--(\a,2) (-2,\a)--(2,\a);
+      \draw[subdivision] (-\a,{2*\a})--({2*\a},-\a)
+                          (\a,{2*\a})--({2*\a},\a);
+    }
+    \draw[boundary,densely dashed] (-2,2)--(2,-2);
+    \draw[boundary] (-2,-2) rectangle (2,2);
+    \foreach \a in {-2,2} {
+      \draw[flow] (-.62,\a)--(-.11,\a);
+      \draw[flow] (\a,-.69)--(\a,-.36);
+      \draw[flow] (\a,-.49)--(\a,-.16);
+    }
+    \draw[flow,accent] (-.29,.17)--(.17,-.29);
+    \draw[flow,accent] (.29,-.17)--(-.17,.29);
+    % Q = u_1^2 + u_2^2 + (u_1+u_2)^2.
+    \foreach \a in {-1,1} {
+      \begin{scope}[shift={({2*\a/3},{2*\a/3})},rotate=-45]
+        \filldraw[accent,fill=blue!20!white]
+             (0,0) ellipse [x radius=.32,y radius=.184752];
+        \filldraw[fill=white,draw=black,line width=.48pt]
+             (0,0) ellipse [x radius=.16,y radius=.092376];
+        \fill (0,0) circle [radius=1.2pt];
+      \end{scope}
+    }
+    \node at (.28,.36) {$P_+$};
+    \node at (-.28,-.36) {$P_-$};
+    \foreach \a/\tick in {-2/{-\pi},-1/{-b},1/b,2/\pi} {
+      \node[below] at (\a,-2) {$\tick$};
+      \node[left] at (-2,\a) {$\tick$};
+    }
+    \node[right] at (2.1,-2) {$r_1$};
+    \node[above] at (-2,2.07) {$r_2$};
+    \node at (0,-2.68) {(a) The signed constraint torus};
+  \end{scope}
+  \begin{scope}[shift={(4.45cm,-1.75cm)},x=1cm,y=1cm]
+    \fill[blue!12!white] (2,0) rectangle (4,3);
+    \draw[subdivision] (2,0)--(2,3) (4,0)--(4,3);
+    \draw[->,boundary] (-.18,0)--(6.12,0) node[right] {$R$};
+    \draw[->,boundary] (0,-.13)--(0,3.85) node[above] {$v$};
+    \draw[densely dashed] (0,3)--(4,3);
+    \draw[accent,line width=1.25pt]
+        (0,0)--(2,0) .. controls (3.18,0) and (2.82,3) .. (4,3)--(5.76,3);
+    \draw[flow] (1,2.58)--(1,1.20);
+    \draw[flow] (2.76,2.58)--(2.76,1.03);
+    \node[left] at (0,3) {$v_0$};
+    \node[below left] at (0,0) {$0$};
+    \node[below] at (2,0) {$R_0$};
+    \node[below] at (4,0) {$R_1$};
+    \node at (1,.67) {real core};
+    \node at (3.12,3.40) {before flattening};
+    \node at (4.86,1.85) {$v_1(R)$};
+    \draw[thin] (4.33,1.93)--(3.23,2.24);
+    \node at (3,-1.707) {(b) Local deformation at either center};
+  \end{scope}
+\end{tikzpicture}
+\caption{Real collision charts for $N=3$, $\sigma=-1$, $x=1$.
+In (a), $P_\pm=(\pm\pi/3,\pm\pi/3)$ in the independent angles.
+Thin lines mark $r_i=\pm b$ for all three angles. Matching arrows
+identify opposite sides. The opposing arrows along the dashed seam
+indicate the two induced orientations. The shaded rings represent the
+transition regions $R_0<R<R_1$. In (b) the height multiplying
+$\ii u_i$ decreases from $v_0$ to zero in the core and remains
+unchanged outside the ring.}
+\label{fig:real-charts}
+\end{figure}
+
+If $\mathcal R$ is empty the lemma continues the entire coefficient
+across $x$. For $N=1$ the two signed coefficients are $1/(E-2)$
+and $1/(E+2)$.
 
 Define the lower-half-plane branch by complex conjugation of the
 real germ. On these two branches the coefficient identities
@@ -1976,42 +2236,68 @@ has bounded derivatives through $k-2$ and a logarithmic
 $(k-1)$st derivative.
 \end{proposition}
 \begin{proof}
-Use $z=\zeta/\zeta_*-1$ and one lower chart
-$q_i=-\alpha+u_i$, $\sum_i u_i=0$, $Q_2=\sum_i u_i^2$.
-At its center $\gamma_i=i\beta$. From $\cos q+\cos\phi=E$ one gets
+Put $z=\zeta/\zeta_*-1$, so
+$E=E_*+2\ii\sin\theta\,z+O(z^2)$. The exterior radial approach
+$z=\epsilon>0$ lies on the upper side in $E$. At $E_*>0$,
+Lemma~\ref{iso:new:radial:arithmetic} excludes all branch values,
+and Lemma~\ref{lem:fixed-charts} leaves precisely the four real
+charts at order $n$. The complement and every smaller coefficient
+of this parity extend holomorphically. When $E_*<0$ the particle
+number is odd. Equation~\eqref{eq:iso-reflection} gives the same
+decomposition at $-E_*$ with the negative sign in both the momentum
+constraint and the product kernel. Translating the angles back by
+$\pi$ and conjugating recovers the real charts for the original
+coefficient. We compute on the upper side at $E_*$ in either case.
+
+At the center $q_0=-\alpha$ put $q_i=q_0+u_i$ with $\sum_i u_i=0$,
+and let $Q_2=\sum_i u_i^2$. The physical lift satisfies
+$\gamma_i=\ii\beta$ at the center. From $\cos q+\cos\phi=E$ one gets
 $\phi_q=\sin\alpha/\sin\beta$ and
 $\phi_{qq}=-H/\sin^3\beta$. The constraint cancels the linear term.
-The denominator $D=1-Z$ has coefficients
+The denominator $D=1-Z$ has expansion
 \[
+ D=d z+hQ_2+O(|z|^2+|z|Q_2+|u|^3),\qquad
  d=\frac{2n\sin\theta}{\sin\beta},\qquad
- h=-\frac{iH}{2\sin^3\beta},\qquad D=d z+hQ_2+
-            O(|z|^2+|z|Q_2+|u|^3).
+ h=-\frac{\ii H}{2\sin^3\beta}.
 \]
-Here $d>0$ and $h$ is nonzero imaginary. The symmetric analytic
-amplitude after removing $\Delta_n^2$ has central value
+The mixed term of degree one in $u$ vanishes for the same reason
+as the linear term. Since $d>0$ and $h$ is nonzero imaginary,
+$|d\epsilon+hQ_2|\ge c(\epsilon+Q_2)$ on the radial approach.
+The remainder is $o(\epsilon+Q_2)$. Shrinking the charts gives the
+same bound for $D$ with a smaller constant, common to the four
+centers at this fixed resonance.
+
+In each chart translation by $q_0$ pulls the angular measure back
+to $(2\pi)^{1-n}\dd u_1\cdots\dd u_{n-1}$, with the same orientation.
+The product numerator is two, each one-body term is
+$(\ii\sin\beta)^{-1}$ and each pair divided by $(u_i-u_l)^2$
+contributes $1/[4(\ii\sin\beta)^2]$ at $-\alpha$. The analytic
+amplitude after removing $\Delta_n^2$ therefore has central value
 \[
- A_0=\frac{2i^{-n^2}}
+ A_0=\frac{2\ii^{-n^2}}
  {n!(2\pi)^{n-1}2^{n(n-1)}\sin^{n^2}\beta}.
 \]
-Indeed the product numerator is two, each one-body term is
-$(i\sin\beta)^{-1}$ and each divided pair contributes
-$1/[4(i\sin\beta)^2]$. Apply Lemma~\ref{lem:local-period} with
-$\tau=1$ and multiply by $\zeta_*^{-k}$ to return to the
-$\zeta$ derivative. Substituting $G_n$ gives \eqref{iso:new:radial:L},
-since $-n^2-(a_n-1)+3a_n=0$. This coefficient is symmetric in
-$\alpha,\beta$. Exchanging them and reflecting all angles thus
-gives the same complex number at each of the four points.
+At $+\alpha$ the sign of $\phi_q$ changes, but its contribution
+vanishes on the constraint. The quadratic term and $A_0$ are unchanged.
 
-At positive dispersion Lemma~\ref{iso:new:radial:arithmetic}
-excludes every full branch equality and identifies the four ordinary
-resonant equalities. Section~\ref{sec:finite-shift} continues the
-complement holomorphically, with the contour unchanged on those four
-charts. The same argument continues every lower fixed coefficient.
-At negative dispersion and odd particle number, the reflection
-\eqref{eq:iso-reflection} changes the sign in both the momentum
-constraint and the product kernel.
-The lower-derivative bounds in the selected charts follow
-from the same radial integral with a smaller pole power.
+Apply Lemma~\ref{lem:local-period} with $\tau=1$. Since $k-\nu=a_n-1$,
+the coefficient of $\epsilon^{-\nu}$ in the $k$th $\zeta$ derivative from
+either of these charts is
+\[
+  \zeta_*^{-k}(-1)^k A_0 G_n\, d^{a_n-1}h^{-a_n}\Gamma(\nu).
+\]
+Inserting \eqref{eq:shared-G} cancels the powers of $\sin\beta$ and
+of $2$, respectively, by
+\[
+ -n^2-(a_n-1)+3a_n=0,\qquad
+ 2a_n-(n-1)-n(n-1)=0 .
+\]
+This gives \eqref{iso:new:radial:L}. Its only dependence on the
+two angles is through $E_*$ and $H$, both symmetric. Exchanging
+$\alpha$ and $\beta$ gives the same complex coefficient at the
+other two centers, hence the factor four. The error and the
+lower-derivative bounds follow from the same lemma on each of
+these four charts.
 \end{proof}
 
 To pass from the coefficient to the full susceptibility, restore the
@@ -2324,37 +2610,58 @@ Cauchy's formula on the parameter collar gives the same estimates for
 each fixed parameter derivative.  Normal convergence and all the stated
 boundary limits follow.
 
-To isolate the terms responsible for large derivative order, choose a
-fixed $\sigma\in(0,\pi^2)$ sufficiently small. On $S\ge\sigma$ the kernel is
-analytic and bounded for $|t|<c/n$.  On $S<\sigma$, write
-$D_n=\Gamma_n-n\ii\phi$; then $|D_n|\le C(S+n|t|)$.
-If $p\nmid n$, the phase distance to $2\pi\mathbb Z$ is at least
-$2\pi/p$, so this part is also analytic on the same kind of disk.
-For odd multiples of $p$,
-$\coth(\Gamma_n/2)=2/D_n+\mathcal R(D_n)$, where
-$\mathcal R(w)=\coth(w/2)-2/w$ is holomorphic near $w=0$.
-The bound on $D_n$ puts it in this fixed $w$-disk for $|t|<c/n$.  The derivative
-$n^{-1}\partial_tD_n$ lies in a fixed small disk about
-$B(0)/(\ii s_\phi)\ne0$.  Rouch\'e's theorem on
-$|t|=CS/n$ gives a unique zero $T_n(q)$, and
+We separate the part analytic on a disk of radius comparable to
+$n^{-1}$ from the poles that can approach within order $n^{-2}$
+of the origin. Fix a sufficiently small $\sigma\in(0,\pi^2)$.
+When $S\ge\sigma$, $\Re\Gamma_n(0,q)\ge c\sigma$, and varying $t$
+changes $\Gamma_n$ by at most $Cn|t|$. Thus the kernel is analytic
+and bounded on $|t|<c_\sigma/n$. When $S<\sigma$, put
+$D_n=\Gamma_n-n\ii\phi$. Then $|D_n|\le C(S+n|t|)$. If $p\nmid n$,
+the distance of $n\phi$ to $2\pi\Z$ is at least $2\pi/p$, and
+the same conclusion follows on reducing $\sigma$ and $c_\sigma$.
+
+For an odd multiple of $p$ we have
 \[
- D_n=n(t-T_n)A_n(t,q),\qquad |T_n|\le CS/n,
+ \coth(\Gamma_n/2)=2/D_n+\mathcal R(D_n),\qquad
+        \mathcal R(w)=\coth(w/2)-2/w .
 \]
-where $A_n$ is holomorphic on a fixed smaller $t$-disk and bounded away
-from zero.  The latter facts also follow directly by integrating
-$n^{-1}\partial_tD_n$ along the segment from $T_n$ to $t$.
-For $J_n=H_n/A_n$ use the exact division
+Choose $c_0>0$ so small that $\mathcal R$ is holomorphic and bounded
+over the range of $D_n$ for $S<\sigma$, $|t|\le c_0/n$.
+Put $\omega=B(0)/(\ii s_\phi)$. Uniformly in these
+angles, $|D_n(0,q)|\le C S$ and on a fixed small $t$ disk
+\[
+       \left|n^{-1}\partial_tD_n-\omega\right|\le |\omega|/4 .
+\]
+Indeed the individual derivatives are continuous at $(0,0)$
+and $|\omega|$ is bounded below. Integrating along a segment gives
+$|D_n(t,q)-n\omega t|\le CS+n|\omega|\,|t|/4$. On $|t|=K S/n$ the right
+side is smaller than $n|\omega|\,|t|$ for a fixed large $K$.
+Take $\sigma$ small enough that $K\sigma<c_0/2$.
+Rouch\'e's theorem gives one zero $T_n(q)$ inside this circle.
+Moreover,
+\[
+ D_n=n(t-T_n)A_n(t,q),\qquad
+ A_n(t,q)=\int_0^1 n^{-1}\partial_tD_n(T_n+s(t-T_n),q)\,\dd s .
+\]
+On $|t|\le c_0/n$ the segment stays in the derivative disk, so
+$|A_n-\omega|\le |\omega|/4$ there. In particular the factor $A_n$
+is analytic and bounded away from zero.
+
+With $J_n=H_n/A_n$ the exact division is
 \[
  \frac{2H_n}{D_n}=
  \frac{2J_n(T_n,q)}{n(t-T_n)}+
  \frac2n\frac{J_n(t,q)-J_n(T_n,q)}{t-T_n}.
 \]
-The second term has a removable singularity at the pole and, together
-with the $\mathcal R$ term, forms the analytic remainder. The pole
-term contributes a factor $-T_n^{-j-1}$ to the $j$th coefficient,
-which is why the angle dependence of $T_n$ matters even on a small
-neighborhood of the endpoint.
-Extracting coefficients, initially on $|t|<c/n^2$, gives
+On $|t|\le c_0/(2n)$ the difference quotient is bounded by
+$Cn E_n$ by Cauchy's estimate. Thus the second term and
+$H_n\mathcal R(D_n)$ together cost at most $C E_n$ there.
+All the regular pieces can now be integrated on a common disk
+$|t|<c_\sigma/n$. For the pole term, the original zero-free disk
+at $\epsilon=0$ has radius $c/n^2$, and the coefficient of $t^j$
+in $(t-T_n)^{-1}$ is $-T_n^{-j-1}$. Taking coefficients at each
+fixed $n$ and using \eqref{neg:new:jets} gives
+
 \begin{gather}
  a_j=\sum_{\substack{n\ {\rm odd}\\p\mid n}} A_{n,j}+R_j,\qquad
  A_{n,j}=-\int_{S<\sigma}
@@ -2441,11 +2748,20 @@ this bounds the total discarded moduli and $|R_j|$ by $O(e^{T_j-j})$.
 
 \subsection{Residue concentration in the first two windings}
 
-The minimum $S=\pi^2/n$ is attained in the windings $w=\pm1$. In the
-winding $w=1$ all $\delta_i$ equal $\pi/n$ at the minimum.
-Expanding the pole position about this configuration gives a beta integral.
-Lemma~\ref{neg:two-windings} estimates the error relative to this
-complex integral throughout $\mathcal I_j$.
+There are two possible cancellations in the sum for $a_j$.
+The terms with windings $1$ and $-1$ have the same phase by
+reflection. To compare different particle numbers, we first
+estimate this pair of integrals \emph{relative} to their common
+quadratic model throughout $\mathcal I_j$. In
+Section~\ref{sec:jet-subsequence} we then choose the derivative order
+so that one such pair dominates the sum of the moduli of all the
+other terms.
+
+For $w=1$ the minimum $S=\pi^2/n$ occurs at $\delta_i=\pi/n$ for
+every $i$. The expansion about this point involves both the motion
+of the pole, raised to power $-j-1$, and the variation of its residue.
+We keep the fourth powers of the angular deviations separately in
+the pole estimate, since their average gains a factor $1/n$.
 
 \paragraph{The pole and its residue.}
 Set $d_n=\pi/n$, $\tau_n=1-\cos d_n$, $B_n=B(\tau_n)$, and
@@ -2569,9 +2885,15 @@ For $\Re h>0$ and $j+1>\alpha_n$, \eqref{eq:shared-beta} gives
                                                         \label{neg:new:complexbeta}
 \end{equation}
 Its branch is fixed by $\Re h>0$.  Under the stated convergence
-condition, all real-variable integrations are absolutely convergent.  Since $\Im h_n=O(n^{-2})$,
+condition, all real-variable integrations are absolutely convergent.  Taking $h=a_n^*$ gives a positive radial measure. To use it for
+relative error bounds we need the cost of replacing the complex
+period by this positive one. The common gamma factors cancel,
+and $\Im h_n=O(n^{-2})$, $a_n^*=1+O(n^{-2})$ give
 \begin{equation}
-                   J_{a_n^*}/|J_{h_n}|=e^{O(n^{-2})}.   \label{neg:new:majorantcost}
+                   \frac{J_{a_n^*}}{|J_{h_n}|}
+ =\left(\frac{|h_n|}{a_n^*}\right)^{\alpha_n}
+ =\left(1+\frac{(\Im h_n)^2}{(a_n^*)^2}\right)^{\alpha_n/2}
+ =e^{O(n^{-2})}.   \label{neg:new:majorantcost}
 \end{equation}
 
 \begin{lemma}[The two nearest windings]\label{neg:two-windings}
@@ -2700,6 +3022,8 @@ Together with~\eqref{neg:new:modelerror}, these estimates cover every
 odd particle index.  The triangle inequality gives
 \eqref{neg:new:allj}.
 
+For the lower bound we need a single term that dominates even
+after summing the absolute values of its neighbors.
 At $j\asymp n^2\log n$, the error allowance $O(n^4/j)$ in
 \eqref{neg:new:logmodel} is larger than the logarithmic gap between
 neighboring models near the maximum. To isolate one particle number
@@ -2739,7 +3063,9 @@ In the other factors it suffices to take the midpoint derivative of
  (2j+1-m^2/2)\log m+
  \alpha_m\log\!\left(\frac{\pi^2|B(0)|}{4s_\phi^2}\right).
 \]
-The omitted linear term has bounded derivative. The corrections in
+The omitted linear term has bounded derivative. In particular
+the $x\log x$ from the factorial increment cancels the
+$-x\log x$ from differentiating $-\tfrac12 x^2\log x$. The corrections in
 $\log|B_m/B(0)|$, $\log|h_m|$ and $\log(2m^2\tau_m/\pi^2)$
 have convergent series in $m^{-2}$ with zero constant term.
 These corrections and the midpoint derivative error cost
@@ -3044,6 +3370,25 @@ For each physical susceptibility take $\lambda=1$ in
 Theorem~\ref{thm:unified}(viii).
 \end{proof}
 
+\Needspace{13\baselineskip}
+\paragraph{Formalization.}
+The \href{https://github.com/LeoLam233/square-lattice-ising-susceptibility/tree/v1.1.0/lean/anisotropic}{Lean 4 formalization (v1.1.0)}
+proves the eight assertions of Theorem~\ref{thm:unified}.
+Its analytic arguments include the pair-product estimate, the
+deformation of the constrained angular integrals, the shell and
+transfer estimates for the infinite tails, the resonant periods
+and the growth of the boundary coefficients at the negative odd edge.
+To identify the spin correlations, the
+\href{https://github.com/LeoLam233/square-lattice-ising-susceptibility/blob/v1.1.0/lean/anisotropic/IsingCommon/ManuscriptPlaneIdentification.lean#L148}{formal theorem}
+takes as hypotheses convergence in particle order of the plane
+expansion in each real phase \cite{ONGP,BL,IL}, the finite-volume comparison of boundary
+conditions \cite{KS}, the free and plus box limits and clustering in the plus
+state \cite{FV}, and the mixture theorem for two-spin observables
+\cite{Raoufi}. The proof identifies the plane two-point function
+with its plus-state value and determines the spontaneous magnetization. The
+\href{https://github.com/LeoLam233/square-lattice-ising-susceptibility/blob/v1.1.0/lean/anisotropic/IsingCommon/UISDCManuscriptFieldResponse.lean#L1195}{field derivative}
+also uses the finite-graph GHS inequality \cite{CGN}.
+
 \appendix
 \section{Pair factors and periods at fixed total momentum}\label{app:forms}
 
@@ -3081,64 +3426,114 @@ $C_\ell^N e^{-\kappa N^2}$ on the same set, including coincidences.
 Here $C_\ell$ may also depend on $\ell$ and the uniform quotient bound.
 \end{lemma}
 \begin{proof}
-For a list $w=(w_1,\ldots,w_N)$ the ordinary Cauchy determinant gives
+For a list $w=(w_1,\ldots,w_N)$ the Cauchy determinant gives
 \[
  D(w):=\prod_{i<j}H(w_i,w_j)^2=\det[1+H(w_i,w_j)].
 \]
-Indeed $1+H(v,w)=(1+v)(1-w)/(1-vw)$. Clearing the denominators
+Indeed $1+H(v,w)=(1+v)(1-w)/(1-vw)$. Clearing denominators
 in $\det[(1-v_iw_j)^{-1}]$ leaves the two Vandermonde factors by
 alternation and degree. Comparison at $v_Nw_N=1$ fixes the constant
-by induction. Hadamard's inequality gives $|D(w)|\le(C\sqrt N)^N$
-where the entries are bounded.
-
-The two determinants have different roles. The root determinant gains
-exponential decay from a cluster of nearby roots. Some of its factors
-will be used to absorb large entries in the angular determinant. We
-keep track of the decay that survives these deletions.
-
-On a fixed neighborhood of any permitted root tuple the stronger
-bound $|D(w)|\le C^N e^{-cN^2}$ holds. Cover the bounded root set
-by $s$ small disks, of radius chosen so that doubling any cluster
-about its disk center preserves the reciprocal gaps. Some disk contains
-$k\ge N/s$ roots. Dilate those roots about its
-center by a common complex parameter $\lambda$. For $|\lambda|\le2$
-the Hadamard bound applies, and $D$ has a zero of order at least
-$k(k-1)$ at $\lambda=0$. The maximum principle at $\lambda=1$
-gains $2^{-k(k-1)}$, which absorbs the factor $N^{N/2}$ after
-decreasing $c$.
-
-Choose a fixed $r>0$ so that the reciprocal gaps persist for
-$|w_i-u_i|\le r$. If $|D(w)|\le B_N$ there, deleting up to $N$
-factors $H(u_i,u_j)$ from $D(u)$ costs at most $C^N B_N$ in total
-modulus, provided each pair is deleted at most twice. The remaining
-product is holomorphic. Apply the submean inequality to its logarithmic
-modulus on the product of circles $w_i=u_i+r e^{\ii\theta_i}$.
-Each deleted numerator has mean log modulus at least $\log r$:
-averaging in $\theta_i$ alone gives $\log\max(r,|u_i-w_j|)$.
-Each denominator has bounded modulus. This proves the estimate,
-including coincidences by continuity.
-
-In each row of $[1+H(z_i,z_j)]$ choose an entry of largest modulus.
-The diagonal entries are one. Each off-diagonal choice absorbs one
-root factor, since
-$|(1+H(z_i,z_j))H(u_i,u_j)|\le |H(u_i,u_j)|+|P_{ij}|\le C$.
-No unordered pair is chosen more than twice. Hadamard's inequality
-and the deletion estimate give
+by induction. For an ordinary configuration,
 \[
- \left|\prod_{i<j}P_{ij}\right|^2=|D(z)D(u)|
-      \le C^N N^{N/2} B_N .
+              \left|\prod_{i<j}P_{ij}\right|^2=|D(z)D(u)|.
 \]
-For a limiting array, ordinary approximants eventually satisfy the bounds
-$M+1$ and $\delta/2$, so the estimate passes to the limit. For the
-dispersion roots in \eqref{eq:split-pair}, translate every independent
-angle by $\ii\varepsilon$ before imposing total momentum. The angular
-denominators are nonzero for all sufficiently small $\varepsilon>0$,
-and the first expression in \eqref{eq:split-pair} gives convergence of
-the complete pairs on the same root branches. With the stronger
-bound for $B_N$, decreasing the Gaussian exponent absorbs $N^{N/2}$.
-For a fixed divided block apply this bound to the other $N-\ell$
-labels, bound each cross pair by $M$ and each internal quotient by
-its uniform bound.
+The entries of the angular matrix may be large. We shall pair the
+largest entry in each row with one factor from the root product
+and estimate the remaining factors together.
+
+\smallskip\noindent\emph{Decay of the root product.}
+Choose $r>0$ so that on the closed polydisk $|w_i-u_i|\le r$ one has
+\[
+ |w_i|\le M+1,\qquad \delta/2\le|1-w_iw_j|\le K
+ \quad(1\le i,j\le N).
+\]
+For instance, take $r\le1$ with $(2M+1)r\le\delta/2$. These
+choices are independent of $N$. We claim that on this polydisk
+\[
+                 |D(w)|\le B_N:=C_0^N e^{-cN^2}.
+\]
+Cover $|w|\le M+1$ by $s$ disks of a fixed small radius $\rho$.
+At least $k\ge N/s$ of the coordinates belong to a single disk
+with center $w_*$. Replace those coordinates by
+$w_*+\lambda(w_i-w_*)$ and leave the others fixed. For
+$|\lambda|\le2$ each displacement is at most $3\rho$, so $\rho$
+can be chosen to preserve a gap $\delta/4$ for all pairs. Each
+row of the new matrix has Euclidean norm at most $C\sqrt N$.
+As a function of $\lambda$, its determinant has a zero of order
+at least $k(k-1)$ at zero, from the squared differences inside
+the cluster. Apply the maximum principle after removing this power
+of $\lambda$. Using Hadamard's inequality on $|\lambda|=2$ gives at $\lambda=1$
+\[
+             |D(w)|\le 2^{-k(k-1)}(C\sqrt N)^N .
+\]
+Since $s$ is fixed, decreasing $c$ absorbs the factor $N^{N/2}$
+and proves the claim.
+
+\smallskip\noindent\emph{Deletion of factors.}
+Let $E$ be a multiset of at most $N$ unordered pairs, with at most
+two copies of each pair. Denote by $D_E$ the product obtained by
+omitting one copy of $H(w_i,w_j)$, $i<j$, for every occurrence in
+$E$. This defines a holomorphic product even when roots coincide.
+We have
+\[
+                       |D_E(u)|\le B_N(K/r)^{|E|}.
+\]
+To see this, take independent normalized circle averages on
+$w_i=u_i+r e^{\ii\theta_i}$ and denote their product average by
+$\langle\cdot\rangle$. With $w_j$ fixed, Jensen's formula gives
+\[
+ \frac1{2\pi}\int_0^{2\pi}
+       \log|u_i+r e^{\ii\theta_i}-w_j|\,\dd\theta_i
+       =\log\max\{r,|u_i-w_j|\}\ge\log r.
+\]
+The logarithmic singularity when the circle passes through $w_j$
+is integrable. The positive part is uniformly bounded, so the same
+formula bounds the integral of the negative part uniformly in $w_j$.
+All the logarithms of individual factors are therefore integrable.
+Each omitted factor contributes at least $\log(r/K)$ to the
+average. Iterating the submean inequality in the coordinates gives
+\[
+ \log|D_E(u)|\le\langle\log|D_E(w)|\rangle
+   =\langle\log|D(w)|\rangle
+       -\sum_{\{i,j\}\in E}\langle\log|H(w_i,w_j)|\rangle
+   \le\log B_N+|E|\log(K/r).
+\]
+The bound is immediate if $D_E(u)=0$.
+
+\smallskip\noindent\emph{The angular rows.}
+Write $Z_{ij}=1+H(z_i,z_j)$ and choose $j_i$ with
+$|Z_{i j_i}|=\max_j|Z_{ij}|$. For each $j_i\ne i$ put the pair
+$\{i,j_i\}$ into $E$. Only rows $i$ and $j$ can select $\{i,j\}$,
+so the deletion estimate applies. Put $h_i=H(u_i,u_{j_i})$ for an
+off-diagonal choice and $h_i=1$ otherwise. The diagonal entries of
+$Z$ equal one. Off the diagonal,
+\[
+       |Z_{i j_i}h_i|\le |H(u_i,u_{j_i})|+|P_{i j_i}|
+                        \le 2M/\delta+M ,
+\]
+where $P_{ji}=P_{ij}$. Since $|D(u)|=|D_E(u)|\prod_i|h_i|$,
+Hadamard's inequality now yields
+\[
+ |D(z)D(u)|\le N^{N/2}|D_E(u)|\prod_i |Z_{i j_i}h_i|
+              \le N^{N/2}C^N B_N .
+\]
+Taking square roots and decreasing the Gaussian exponent proves
+the required bound. The product identity applies also when a selected root factor vanishes.
+
+For a limiting array, ordinary approximants eventually satisfy the
+bounds $M+1$ and $\delta/2$, so the estimate passes to the limit.
+For the roots in \eqref{eq:split-pair}, approximate a fixed tuple by
+translating all $N$ angles by $\ii\epsilon$ before imposing the
+momentum constraint. For small $\epsilon>0$ the angular denominators
+are nonzero and the first expression in \eqref{eq:split-pair} gives
+convergence on the same root branches. This approximation is
+pointwise and requires no change of integration cycle.
+
+Finally apply the bound to the $N-\ell$ labels outside the divided
+block. There are $\ell(N-\ell)$ cross pairs, each bounded by $M$,
+and $\ell(\ell-1)/2$ bounded internal quotients. Since
+$e^{-\kappa(N-\ell)^2}\le e^{2\kappa\ell N}e^{-\kappa N^2}$,
+their total cost is absorbed in $C_\ell^N$.
 \end{proof}
 
 \subsection{Gaussian measure at fixed total angle}
@@ -3311,49 +3706,98 @@ Lower derivatives are bounded, except at order $k-1$ when $\nu=1$,
 where the bound is $O(\log(e/\epsilon))$.
 \end{lemma}
 \begin{proof}
-The implicit function theorem gives
-$D=U(z,v)(z-\omega(v))$, where $U(0,0)=d$ and
-$\omega(v)=-cQ+O(|v|^3)$. The same integrals are obtained for completed
-Lebesgue measure by choosing a bounded Borel representative of a measurable
-cutoff, set to one on a smaller ball and to zero outside its support ball.
-Changing the cutoff to the
-indicator of the smaller ball adds a holomorphic function. On the
-intervening compact annulus the denominator is uniformly separated
-from zero for small $z$, giving an integrable bound.
-In polar coordinates $v=r\eta$, $Q(\eta)=1$, the measure
-$\Delta_n^2\dd v$ is $r^{2a-1}\dd r\,\dd m(\eta)$ with
-$\int\dd m=2G_n/\Gamma(a)$, by integrating $e^{-r^2}$.
+Write $\Phi_a(w)$ for the singular factor in the displayed
+decomposition, including $\pi/\sin\pi a$ or $(-1)^a$.
+First fix a small closed sector about the given ray. The common
+half-plane condition gives
+\[
+ |dz+hQ|\ge c_1(|z|+Q),\qquad |D(z,v)|\ge c_2(|z|+Q)
+\]
+for real $v$ and small $|z|+Q$. For the first inequality, normalize
+$|z|+Q=1$ and use the angular separation of $dz$ from the ray
+opposite to $h$. The Taylor remainder is $o(|z|+Q)$, which gives
+the second inequality. In particular the part of the integral
+outside any smaller ball about $v=0$ extends holomorphically
+across $z=0$ by compactness. We may replace $\chi$ by the indicator
+of $Q<r_0^2$ inside its region of constancy. For a cutoff measurable
+in the completion of Lebesgue measure, take a bounded Borel
+representative equal to one on the smaller ball and zero outside
+the support ball. This leaves the integral unchanged.
 
-For each $\eta$ put $\xi=r\sqrt{-\omega(r\eta)/(cr^2)}$, choosing
-the square root tending to one. This is holomorphically invertible
-in $r$ on uniform small disks, with inverse $R(\xi,\eta)=\xi+O(\xi^2)$.
-Its image of a short real radius lies in an arbitrarily narrow wedge
-about the positive axis. On a sufficiently small sector about the
-given ray, the two poles $\xi^2=-z/c$ stay outside this wedge.
-Deform the image path to a common real segment plus an endpoint
-segment away from zero. The latter contributes holomorphically at
-zero because its denominator is separated from zero there.
+The implicit function theorem factors the denominator as
+\[
+ D=U(z,v)(z-\omega(v)),\qquad U(0,0)=d,\qquad
+ \omega(v)=-cQ+O(|v|^3).
+\]
+In polar coordinates $v=r\eta$, $Q(\eta)=1$, write
+$\Delta_n(v)^2\dd v=r^{2a-1}\dd r\,\dd m(\eta)$.
+Integrating $e^{-r^2}$ gives $\int\dd m=2G_n/\Gamma(a)$.
+For each direction make the substitution
+\[
+ \xi=r\sqrt{\frac{-\omega(r\eta)}{cr^2}},\qquad
+ r=R(\xi,\eta)=\xi+O(\xi^2).
+\]
+The quotient under the square root is $1+O(r)$ uniformly on the
+compact sphere. Choose the root tending to one. Since $\partial_r\xi=1+O(r)$
+uniformly, the map and its inverse are analytic on common small disks. The denominator
+after removal of $U$ is exactly $z+c\xi^2$.
 
-On the real segment the numerator after $\xi^{2a-1}$ is removed is
-$(A/U)(z,R\eta)(R/\xi)^{2a-1}\partial_\xi R$. Since
-$R(-\xi,-\eta)=-R(\xi,\eta)$ and $\dd m(-\eta)=\dd m(\eta)$,
-its spherical average is even in $\xi$ and holomorphic, by uniform
-convergence on smaller disks. Substitution $u=\xi^2$ leaves
+For $r_0$ small the image of $[0,r_0]$ lies in a narrow sector
+about the positive real axis. Since $|\arg(z/c)|$ stays strictly
+below $\pi$, the two poles $\xi^2=-z/c$ lie outside this sector
+if it is sufficiently narrow. Deform each image path to a common
+real segment $[0,\sqrt b]$ followed by a segment to its endpoint.
+We may take $\sqrt b=r_0/2$, since the endpoints are
+$r_0+O(r_0^2)$. The last segments stay uniformly away from zero
+and their integrals are holomorphic at $z=0$.
+
+On the real segment the numerator after removing $\xi^{2a-1}$ is
+\[
+     (A/U)(z,R\eta)(R/\xi)^{2a-1}\partial_\xi R .
+\]
+The identity $R(-\xi,-\eta)=-R(\xi,\eta)$ and the invariance of
+$\dd m$ under reflection make its spherical integral even in $\xi$.
+Uniform convergence on smaller disks gives holomorphy in $(z,\xi)$.
+With $u=\xi^2$ the remaining integral is thus
 \[
  \int_0^b \frac{u^{a-1}B_1(z,u)}{z+cu}\,\dd u,\qquad
- B_1(0,0)=\frac{A_0G_n}{d\Gamma(a)},
+ B_1(0,0)=\frac{A_0G_n}{d\Gamma(a)}.
 \]
-with $B_1$ holomorphic. Its difference from $B(z)=B_1(z,-z/c)$
-is divisible by $u+z/c$, hence contributes another holomorphic
-function. For $J_a(w)=\int_0^b u^{a-1}(w+u)^{-1}\dd u$ the
-recurrence $J_{a+1}=b^a/a-wJ_a$ suffices. Modulo functions
-holomorphic at zero, $J_1=-\log w$ and $J_{1/2}=\pi/\sqrt w$.
-The latter follows by putting $u=t^2$ and subtracting the integral
-over $t\ge\sqrt b$ from $\int_0^\infty2(w+t^2)^{-1}\dd t$.
-Evaluation at real positive $w$ followed by continuation fixes the
-branch. These formulas give the displayed decomposition.
-Differentiation, using $\Gamma(1/2)=\sqrt\pi$ and
-$(w^{k-1}\log w)^{(k)}=(k-1)!/w$, gives \eqref{eq:local-period}.
+Here the factor $1/2$ from the substitution cancels the factor
+two in $\int\dd m$. Put $B(z)=B_1(z,-z/c)$. The difference
+$B_1(z,u)-B(z)$ is divisible by $u+z/c$, so its integral is
+holomorphic at zero. The rest is $B(z)J_a(w)/c$, where
+\[
+ J_a(w)=\int_0^b\frac{u^{a-1}}{w+u}\,\dd u,\qquad
+ J_{a+1}(w)=b^a/a-wJ_a(w).
+\]
+Modulo holomorphic functions at zero, $J_1=-\log w$ and
+$J_{1/2}=\pi/\sqrt w$. For the latter put $u=t^2$ and subtract
+the integral over $t\ge\sqrt b$ from
+$\int_0^\infty2(w+t^2)^{-1}\dd t$. Evaluation at $w>0$ followed
+by continuation fixes the branch. The recurrence gives $\Phi_a$
+in both cases.
+
+Finally the two singular factors satisfy the same derivative formula
+\[
+       \Phi_a^{(k)}(w)=(-1)^k\Gamma(a)\Gamma(\nu)w^{-\nu}.
+\]
+For $a=k$ this follows from
+$(w^{k-1}\log w)^{(k)}=(k-1)!/w$. For $a=k+1/2$ use
+$\sin\pi a=(-1)^k$ and $\Gamma(1/2)=\sqrt\pi$.
+At $z=\tau\epsilon$ the term with all $k$ derivatives on $\Phi_a$
+and $B$ replaced by $B(0)$ has coefficient
+\[
+ \frac{(-1)^k B(0)\Gamma(a)\Gamma(\nu)}{c^{k+1}}
+                   (\tau/c)^{-\nu}
+   =(-1)^k A_0G_n d^k h^{-a}(d\tau)^{-\nu}\Gamma(\nu)
+\]
+in front of $\epsilon^{-\nu}$, with the stated choice of arguments.
+The error from $B(z)-B(0)$ is $O(\epsilon^{1-\nu})$.
+Every derivative of $\Phi_a$ below order $k$ is bounded on this
+ray at zero except for the logarithm at order $k-1$ when $a=k$.
+Leibniz' rule gives \eqref{eq:local-period} and the lower-order
+bounds.
 \end{proof}
 
 \section*{Declaration of Generative AI Use}
@@ -3361,11 +3805,11 @@ $(w^{k-1}\log w)^{(k)}=(k-1)!/w$, gives \eqref{eq:local-period}.
 The substantive mathematical research reported in this manuscript, including
 the discovery of the results and the development of their proofs, was carried
 out by generative AI, primarily OpenAI's ChatGPT, within a research workflow
-designed and directed by the author. Generative AI was also used in the
-preparation of the manuscript. Generative AI was also used to develop the accompanying
-Lean 4 formalization. The author takes full responsibility for the content of
+designed and directed by the author. Generative AI was also used to prepare
+the manuscript and develop the Lean 4 formalization. The author takes full responsibility for the content of
 the manuscript.
 
+\clearpage
 \begin{thebibliography}{99}
 \bibitem{ONGP}
 W. P. Orrick, B. Nickel, A. J. Guttmann and J. H. H. Perk,
