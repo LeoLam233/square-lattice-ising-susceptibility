@@ -1,4 +1,4 @@
-# Reproduction guide
+# Reproducing the Lean proofs
 
 The two projects are independent and use the same pinned dependencies. Start with a fresh checkout or ZIP extraction on a Linux filesystem, with Git, standard build tools and the official Lean 4.34.1 toolchain. Elan can select that toolchain from each project's `lean-toolchain` file. To use the official Linux x86_64 distribution directly, put its `bin` directory first on `PATH`. [Official Lean release](https://github.com/leanprover/lean4/releases/tag/v4.34.1)
 
@@ -79,30 +79,3 @@ From the repository root, assemble the shared sources, two manuscript roots and 
 ```
 
 Use Bash for the joint block. The two recorded graph digests, the import closures and the source-attribution table are linked from the [technical verification record](TECHNICAL_VERIFICATION.md).
-
-## Rebuild the PDFs
-
-From the repository root, use pdfLaTeX from TeX Live 2026. Run each command three times to stabilize cross-references and the table of contents.
-
-```sh
-export SOURCE_DATE_EPOCH=1795910400 FORCE_SOURCE_DATE=1 TZ=UTC
-for pass in 1 2 3; do
-  pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -recorder isotropic-susceptibility.tex
-done
-export SOURCE_DATE_EPOCH=1796083200
-for pass in 1 2 3; do
-  pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -recorder anisotropic-susceptibility-boundary-jets.tex
-done
-```
-
-Build the [mixed differential-algebraic independence paper](mixed-ising-susceptibility/) from its own directory. Its references are included in the TeX source.
-
-```sh
-(
-  set -eu
-  cd mixed-ising-susceptibility
-  for pass in 1 2 3; do
-    pdflatex -interaction=nonstopmode -halt-on-error -file-line-error mixed_ising_susceptibility.tex
-  done
-)
-```

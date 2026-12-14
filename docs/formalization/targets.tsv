@@ -28,9 +28,9 @@ UISDC.thm:unified/ii	UISDC	anisotropic-susceptibility-boundary-jets.tex	231	235	
 UISDC.thm:unified/iii	UISDC	anisotropic-susceptibility-boundary-jets.tex	236	243	Joint and transverse boundary
 UISDC.thm:unified/iv	UISDC	anisotropic-susceptibility-boundary-jets.tex	244	248	Every fixed positive ratio
 UISDC.thm:unified/v	UISDC	anisotropic-susceptibility-boundary-jets.tex	249	264	Isotropic cover and descent
-UISDC.thm:unified/vi	UISDC	anisotropic-susceptibility-boundary-jets.tex	265	286	Previously approved part of the statement. See UISDC.thm:unified/vi.all-first-indices for the current full scope.
+UISDC.thm:unified/vi	UISDC	anisotropic-susceptibility-boundary-jets.tex	265	286	Noncollinear and isotropic derivative bounds and finite physical jets. See UISDC.thm:unified/vi.all-first-indices for both orientations and all cutoffs.
 UISDC.thm:unified/vii	UISDC	anisotropic-susceptibility-boundary-jets.tex	287	304	Sharp radial and negative-edge indicators
-UISDC.thm:unified/viii	UISDC	anisotropic-susceptibility-boundary-jets.tex	305	313	Previously approved part of the statement. See UISDC.thm:unified/viii.physical-s for the current full scope.
+UISDC.thm:unified/viii	UISDC	anisotropic-susceptibility-boundary-jets.tex	305	313	Differential transcendence of the reduced isotropic and fixed-ratio functions and the fixed-ratio energy response. See UISDC.thm:unified/viii.physical-s for the physical germs in s.
 UISDC.geo:new:endpoint	UISDC	anisotropic-susceptibility-boundary-jets.tex	339	349	Endpoint incidence determines the spectral frontier
 UISDC.geo:new:domains	UISDC	anisotropic-susceptibility-boundary-jets.tex	382	400	Exact physical domains and branches
 UISDC.geo:whole	UISDC	anisotropic-susceptibility-boundary-jets.tex	469	475	The whole spectral set
@@ -43,7 +43,7 @@ UISDC.geo:new:cover	UISDC	anisotropic-susceptibility-boundary-jets.tex	903	915	D
 UISDC.physical-series	UISDC	anisotropic-susceptibility-boundary-jets.tex	958	1286	Full-lattice correlation series and normalization
 UISDC.energy-response	UISDC	anisotropic-susceptibility-boundary-jets.tex	1288	1330	GHS and the energy-field derivative in the prescribed state
 UISDC.edge:new:gaussian	UISDC	anisotropic-susceptibility-boundary-jets.tex	1366	1380	A retained collision block
-UISDC.edge:new:budget	UISDC	anisotropic-susceptibility-boundary-jets.tex	1402	1428	Previously approved part of the statement. See UISDC.edge:new:budget.all-first-indices for the current full scope.
+UISDC.edge:new:budget	UISDC	anisotropic-susceptibility-boundary-jets.tex	1402	1428	Noncollinear derivative bounds for particle numbers N ≥ m+2 of the same parity as m, with m ≥ 2. See UISDC.edge:new:budget.all-first-indices for all cutoffs.
 UISDC.iso:new:budget	UISDC	anisotropic-susceptibility-boundary-jets.tex	1521	1542	Tail derivatives at an isotropic edge
 UISDC.lem:site-contour	UISDC	anisotropic-susceptibility-boundary-jets.tex	1584	1595	lem:site-contour
 UISDC.iso:new:jets	UISDC	anisotropic-susceptibility-boundary-jets.tex	1750	1761	Complete finite jets
@@ -75,7 +75,7 @@ ISO.revised:real-site	ISO	isotropic-susceptibility.tex	136	143	The short manuscr
 ISO.revised:finite-field	ISO	isotropic-susceptibility.tex	537	543	Conditional finite-volume order and the zero-field centered covariance.
 ISO.revised:right-slope	ISO	isotropic-susceptibility.tex	545	572	Pin release supplies the upper secant. Finite tilts and exhaustion give the matching lower right derivative.
 ISO.revised:left-slope	ISO	isotropic-susceptibility.tex	574	582	Spin reversal changes the boundary. The negative local tilt and reversed order squeeze give the left derivative.
-ISO.revised:main	ISO	isotropic-susceptibility.tex	72	84	Both physical input predicates are proved. Analytic conclusions retain the isotropic proof.
+ISO.revised:main	ISO	isotropic-susceptibility.tex	72	84	Site expansion, magnetic response and the main theorem from the three real-variable inputs.
 UISDC.revised:periodic	UISDC	anisotropic-susceptibility-boundary-jets.tex	1091	1126	Periodic rectangular moments, ordered plane formula and absolute summability. The independent-circle estimate identifies the vacuum at large distance.
 UISDC.revised:states	UISDC	anisotropic-susceptibility-boundary-jets.tex	1128	1151	Two-spin evenness and successive length, width and box limits identify one state simultaneously for all displacements.
 UISDC.revised:magnetization	UISDC	anisotropic-susceptibility-boundary-jets.tex	1153	1162	Uniqueness of the axial limit identifies the square of the plus-box mean with the vacuum.
