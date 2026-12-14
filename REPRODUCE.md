@@ -101,7 +101,7 @@ Build the [mixed differential-algebraic independence paper](mixed-ising-suscepti
 (
   set -eu
   cd mixed-ising-susceptibility
-  for pass in 1 2; do
+  for pass in 1 2 3; do
     pdflatex -interaction=nonstopmode -halt-on-error -file-line-error mixed_ising_susceptibility.tex
   done
 )

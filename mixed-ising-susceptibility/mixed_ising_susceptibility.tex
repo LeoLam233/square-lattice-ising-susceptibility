@@ -1,45 +1,120 @@
-\documentclass[11pt,reqno]{amsart}
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[a4paper,hmargin=26mm,vmargin=25mm]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{microtype}
-\usepackage[a4paper,margin=27mm]{geometry}
-\usepackage[hidelinks]{hyperref}
-
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Mixed Differential-Algebraic Independence of the Full Square-Lattice Ising Susceptibility},pdfauthor={Dehao Lin}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \newtheorem{lemma}{Lemma}
-\theoremstyle{remark}
-\newtheorem*{remark}{Remark}
 \newcommand{\C}{\mathbb C}
 \newcommand{\N}{\mathbb N_0}
 \newcommand{\T}{\mathbb T}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\trdeg}{\operatorname{trdeg}}
-
-\title[Mixed differential-algebraic independence of the Ising susceptibility]{Mixed Differential-Algebraic Independence of the Full Square-Lattice Ising Susceptibility}
-\hypersetup{pdftitle={Mixed Differential-Algebraic Independence of the Full Square-Lattice Ising Susceptibility}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{Mixed Differential-Algebraic Independence of the\\
+Full Square-Lattice Ising Susceptibility}
+\author{Dehao Lin}
 \date{}
+\makeatletter
+\renewcommand{\@maketitle}{\begin{center}
+  \vspace*{.5\baselineskip}{\LARGE\@title\par}\vspace{.5\baselineskip}
+  {\large\@author\par}
+  {\small School of Physics, Sun Yat-sen University\par
+  \href{https://orcid.org/0009-0001-4551-8490}{ORCID 0009-0001-4551-8490}\par}
+\end{center}}
+\makeatother
 
 \begin{document}
-\begin{abstract}
-We prove that the full zero-field susceptibility of the nearest-neighbor square-lattice Ising model, with two independent complex couplings, satisfies no nonzero algebraic partial differential equation over the rational function field of the couplings. This holds separately for the high-temperature susceptibility and the low-temperature connected susceptibility. We prove a formal criterion that any such equation for a series with rational coefficient functions forces their poles to have only finitely many accumulation points. In an expansion of the Ising particle integrals in a small coupling ratio, the first term of each contributing particle sector is explicit. Roots of unity of unbounded prime order occur as poles in coefficients of the full sum. A local convergence estimate and a finite-jet transcendence-degree bound transfer the formal obstruction to the two physical germs.
-\end{abstract}
 \maketitle
+\begin{abstract}
+We prove that the full zero-field susceptibility of the nearest-neighbor
+square-lattice Ising model satisfies no nonzero algebraic partial
+differential equation over the rational function field of the two
+independent complex couplings.
+The result holds separately for the high-temperature susceptibility
+and the connected low-temperature susceptibility. For a formal series
+with rational coefficient functions, such an equation permits only
+finitely many accumulation points of their poles. In the Ising
+expansion we locate, for each primitive root of odd prime order,
+the first coefficient with a pole at that root. Exactly one particle
+sector supplies the pole. A count of independent derivatives transfers
+the result from the expansion variables to the physical couplings.
+\end{abstract}
 
 \section{Introduction}
 
-Partially resummed anisotropic series have long been used to test D-finiteness in lattice models. For the square-lattice susceptibility, Guttmann and Enting found evidence from high-temperature series, and Guttmann related the observed root-of-unity poles to the onset of successive odd-particle sectors \cite{GE,Guttmann}. The coefficient-pole theorem recorded by Orrick, Nickel, Guttmann, and Perk and proved by Bousquet-M\'elou and Rechnitzer applies to a series D-finite in its expansion variable \cite[\S\,3.2, Theorem~1]{ONGP}\cite[Lemma~9]{BMR}. We use the lowest nonzero linearization of a polynomial relation to obtain a criterion for arbitrary mixed algebraic PDEs. A closely related linearization, using Euler derivatives, appears in the work of Li, Li, Qi, and Sun on the high-temperature pressure of the simple-cubic Ising model \cite[\S\,2.4]{LLQS}. Here the pole accumulation theorem is stated and proved for arbitrary formal series with rational coefficient functions.
+Guttmann and Enting \cite{GE} found evidence of accumulating poles
+in the partially resummed high-temperature series for the anisotropic
+Ising susceptibility. Guttmann \cite[\S\,3]{Guttmann} related the
+appearance of poles at roots of unity to the first contributions of
+successive odd-particle sectors.
+
+To detect such a pole in a coefficient of the full series, one has
+to rule out cancellation between sectors. We do this by finding the first
+Taylor coefficient in which the pole can occur. At that order all
+smaller sectors are regular at the root of unity in question, and
+the larger sectors have yet to enter the expansion. The argument
+works in both phases.
+
+Consider a formal series in \(r\) with coefficients in \(\C(x)\). A polynomial relation among the mixed derivatives
+of the series gives a \emph{linear} differential equation in \(x\)
+for the \(n\)th coefficient \(h_n\) whenever \(n\) is large. The leading
+coefficient of this equation depends polynomially on \(n\).
+Its zeros restrict where new poles can occur.
 
 \begin{theorem}[Coefficient-pole criterion]\label{thm:criterion}
-Let \(F(r,x)=\sum_{n\ge0}h_n(x)r^n\in\C(x)[[r]]\). If a nonzero polynomial over \(\C(r,x)\) in finitely many of the derivatives \(\partial_r^i\partial_x^jF\), \(i,j\in\N\), vanishes, the union of the pole sets of the \(h_n\) has only finitely many accumulation points on the Riemann sphere. Consequently, infinitely many accumulation points imply algebraic independence of the family indexed by \((i,j)\in\N^2\).
+Let \(F(r,x)=\sum_{n\ge0}h_n(x)r^n\in\C(x)[[r]]\). If a nonzero
+polynomial over \(\C(r,x)\) in finitely many of the derivatives
+\(\partial_r^i\partial_x^jF\), \(i,j\in\N\), vanishes, the union of
+the pole sets of the \(h_n\) has only finitely many accumulation
+points on the Riemann sphere. Consequently, infinitely many accumulation
+points imply algebraic independence of the family indexed by
+\((i,j)\in\N^2\).
 \end{theorem}
 
-Let \(K_h=\beta J_h\) and \(K_v=\beta J_v\) be the dimensionless horizontal and vertical couplings of the zero-field, nearest-neighbor model on \(\mathbb Z^2\). Put \(a=\sinh(2K_h)\), \(b=\sinh(2K_v)\), and \(q=ab\). For positive real couplings the two phases are given by \(q<1\) and \(q>1\). The reduced susceptibilities (with the usual factor of inverse temperature removed) are
+Here and below \(\N=\{0,1,2,\ldots\}\), so the family includes the
+function itself. For a series D-finite in \(r\), the pole restriction
+is recorded by Orrick, Nickel, Guttmann and Perk
+\cite[\S\,3.2, Theorem~1]{ONGP} and proved by Bousquet-M\'elou and
+Rechnitzer \cite[Lemma~9]{BMR}. We obtain it for a nonlinear relation
+by retaining the terms of lowest order in its linearization.
+Li, Li, Qi and Sun \cite[\S\,2.4]{LLQS} use a closely related
+linearization with Euler derivatives for the high-temperature
+pressure of the simple-cubic Ising model. We develop the coefficient-pole
+argument for the square lattice given in \cite[\S\,8]{Reconstruction}.
+
+The pole set itself can be infinite. For example, the formal series
+\[
+ F=\sum_{n\ge0}\frac{r^n}{1-nx}
+ \quad\text{satisfies}\quad
+ (1-xr\partial_r)F=\frac{1}{1-r}.
+\]
+Its coefficients have poles at every \(1/n\), \(n\ge1\), with the
+single accumulation point \(0\).
+
+\subsection*{The Ising susceptibility}
+
+For the nearest-neighbor square-lattice model at zero field, write
+\(K_h=\beta J_h\) and \(K_v=\beta J_v\) for the dimensionless horizontal
+and vertical couplings. Set
+\[
+ a=\sinh(2K_h),\qquad b=\sinh(2K_v),\qquad q=ab .
+\]
+For positive real couplings the reduced susceptibilities, with the usual
+factor of inverse temperature removed, are
 \begin{align}
  X_+ &=\sum_{z\in\mathbb Z^2}\langle\sigma_0\sigma_z\rangle_{\mathrm{HT}}, &&q<1,\label{eq:Xplus}\\
  X_- &=\sum_{z\in\mathbb Z^2}\bigl(\langle\sigma_0\sigma_z\rangle_{\mathrm{plus}}-M^2\bigr), &&q>1,\label{eq:Xminus}
 \end{align}
-where \(M^2=(1-q^{-2})^{1/4}\) on the positive real low-temperature phase. Both sums include \(z=0\). We use their physical holomorphic germs in the two independently complexified couplings.
+where \(M^2=(1-q^{-2})^{1/4}\) in the low-temperature phase.
+Both sums include \(z=0\). We consider the holomorphic germs at these
+physical points, varying \(K_h\) and \(K_v\) independently.
 
 \begin{theorem}[Full Ising susceptibility]\label{thm:ising}
 For each physical branch \(X_\pm\) separately, the family
@@ -49,93 +124,259 @@ For each physical branch \(X_\pm\) separately, the family
 is algebraically independent over \(\C(K_h,K_v)\).
 \end{theorem}
 
-Each new pole is detected in a single Taylor coefficient of a particle sum that converges normally near the expansion center. The theorem concerns the zero-momentum response in two independent variables and in one phase at a time. Restriction to a temperature curve can destroy algebraic independence. Guttmann et al. investigated the separate one-variable question at isotropy by long-series computations \cite{GJMP}.
+Restriction to a temperature curve can destroy algebraic independence.
+For the one-variable problem at isotropy, see the series analysis
+of Guttmann, Jensen, Maillard and Pantone \cite{GJMP}.
+
+To apply Theorem~\ref{thm:criterion}, we expand in the ratio \(r=a/b\), holding a spectral parameter \(x\)
+fixed. In these variables we can compute the first contribution of
+every sector in both phases. For an odd prime \(p\), the sector that
+introduces a primitive \(p\)th root as a pole has particle number
+\(p\) above the critical temperature and \(2p\) below it.
+
+These poles accumulate at every point of the unit circle. This gives
+independence of all mixed derivatives of each normalized series
+over \(\C(r,x)\).
+Recovering the couplings involves inverse hyperbolic functions, so
+we must also enlarge the coefficient field. Adjoining \(K_h,K_v\)
+can lower the transcendence degree of the derivatives through
+order \(N\) by at most two. A single differential relation, however,
+would reduce its growth from quadratic to at most linear in \(N\).
 
 \section{Proof of the coefficient-pole criterion}\label{sec:formal}
 
-Use the coefficientwise derivation \(\partial_x\) and formal derivation \(\partial_r\) on \(\C(x)((r))\), which contains \(\C(r,x)\) by expansion at \(r=0\). Clear denominators and choose a nonzero relation \(P(r,x,JF)=0\) of least total degree in the jet variables. Here \(P\in\C(x)[r][Y_{ij}\colon(i,j)\in S]\) for some finite index set \(S\), and \(JF=(\partial_r^i\partial_x^jF)_{(i,j)\in S}\). The degree is positive by the embedding of the coefficient field. In characteristic zero some \(P_{Y_{ij}}\) is a nonzero polynomial, and every such derivative has nonzero evaluation because its degree is smaller. Write
-\[
- A_{ij}=P_{Y_{ij}}(r,x,JF),\qquad
- I=\max_{(i,j)\in S}i,\qquad
- d=\min_{A_{ij}\ne0}(\ord_r A_{ij}-i).
-\]
-Let \(T\subset S\) be the indices attaining this minimum, and for \((i,j)\in T\) put \(c_{ij}(x)=[r^{d+i}]A_{ij}\). These are nonzero rational functions. The valuation in the definition of \(d\) accounts for both the possible vanishing of the linearization at \(r=0\) and the shifts caused by \(\partial_r\).
+\subsection{An equation for the next coefficient}
 
-For large \(n\), put \(F_{<n}=\sum_{k<n}h_k(x)r^k\) and \(R_n=F-F_{<n}\). Every component of \(JR_n\) has order at least \(n-I\). Finite polynomial Taylor expansion at \(JF\) gives
+Work in \(\C(x)((r))\), with formal differentiation in \(r\) and
+coefficientwise differentiation in \(x\). Expansion at \(r=0\)
+embeds \(\C(r,x)\) into this field. Clear denominators and choose
+a nonzero relation of least total degree in the jet variables,
+\[
+ P(r,x,JF)=0,\qquad
+ P\in\C(x)[r][Y_{ij}\colon(i,j)\in S],\qquad
+ JF=(\partial_r^i\partial_x^jF)_{(i,j)\in S},
+\]
+where \(S\subset\N^2\) is finite. The degree is positive.
+In characteristic zero at least one polynomial \(P_{Y_{ij}}\) is
+nonzero, and every such polynomial remains nonzero on substitution
+of \(JF\), by minimality of the degree.
+
+Write \(A_{ij}=P_{Y_{ij}}(r,x,JF)\). Acting on \(r^n\) for \(n\ge i\),
+\(\partial_r^i\) lowers the order by \(i\), while multiplication by
+a nonzero \(A_{ij}\) raises it by \(\ord_r A_{ij}\). Thus the first power at which the
+linearization can detect \(h_n\) is \(n+d\), where
+\[
+ d=\min_{A_{ij}\ne0}\bigl(\ord_r A_{ij}-i\bigr).
+\]
+Let \(T\) be the set of minimizers. For \((i,j)\in T\) put
+\(c_{ij}(x)=[r^{d+i}]A_{ij}\). These are fixed nonzero rational
+functions of \(x\).
+
+\subsection{Extracting the linear equation}
+
+To isolate \(h_n\), put \(I=\max_{(i,j)\in S}i\) and split
+\[
+ F=F_{<n}+R_n,\qquad F_{<n}=\sum_{k<n}h_k(x)r^k .
+\]
+For \(n\ge I\), every component of \(JR_n\) has order at least
+\(n-I\). Taylor expansion of the polynomial \(P\) at the full jet
+\(JF\), with increment \(-JR_n\), gives
 \[
  P(r,x,JF_{<n})=-\sum_{(i,j)\in S} A_{ij}\partial_r^i\partial_x^j R_n
-                    +O\bigl(r^{2(n-I)}\bigr),
+                    +O\bigl(r^{2(n-I)}\bigr).
 \]
-where the error denotes a formal series of at least the indicated order. Take \(n\ge I\) large enough that \(2(n-I)>n+d\). A term from \(h_k\) in the linear part has order at least \(k+d\), so no \(k>n\) contributes at order \(n+d\). At that order the equation is
+The error consists of terms with at least two factors from \(JR_n\).
+Choose \(n\) large enough that \(2(n-I)>n+d\). In the linear part,
+\[
+ A_{ij}\partial_r^i\partial_x^j(h_k r^k)
+   =(k)_{\underline i}\,h_k^{(j)}(x)\,r^{k-i} A_{ij},
+ \qquad k\ge n ,
+\]
+where \((k)_{\underline i}=k(k-1)\cdots(k-i+1)\) and
+\((k)_{\underline 0}=1\). Each such term has order at least \(k+d\).
+Only \(k=n\) and \((i,j)\in T\) can therefore contribute at order
+\(n+d\). Extracting this coefficient gives
 \begin{equation}\label{eq:recurrence}
  \sum_{(i,j)\in T} c_{ij}(x)(n)_{\underline i}\,h_n^{(j)}(x)
-       =-[r^{n+d}]P(r,x,JF_{<n}),
+       =-[r^{n+d}]P(r,x,JF_{<n}).
 \end{equation}
-where \((n)_{\underline i}=n(n-1)\cdots(n-i+1)\), with value \(1\) for \(i=0\). The right-hand side is a polynomial in finitely many \(x\)-derivatives of the earlier \(h_k\), with coefficients from \(\C(x)\) whose poles come from the fixed coefficients of \(P\).
+The right-hand side is a polynomial in the earlier \(h_k\) and
+their \(x\)-derivatives, with coefficients from \(P\). Although the
+\(A_{ij}\) were evaluated at \(JF\), only their fixed leading
+coefficients \(c_{ij}\) enter the operator on the left.
 
-Let \(J_* =\max_{(i,j)\in T}j\) and let \(i_*\) be the largest \(i\) with \((i,J_*)\in T\). The coefficient \(\ell_n(x)\) of \(h_n^{(J_*)}\) in \eqref{eq:recurrence} is a polynomial in \(n\) over \(\C(x)\), of degree \(i_*\) and leading coefficient \(c_{i_*J_*}(x)\). In particular, \(\ell_n\not\equiv 0\) for all sufficiently large integers \(n\). Choose a common starting index \(n_0\) from which this and \eqref{eq:recurrence} hold. Let \(B\) consist of \(\infty\), the poles of the coefficients of \(P\) and of all \(c_{ij}\), and the poles of \(h_0,\ldots,h_{n_0-1}\). At a finite point outside \(B\) and the zeros of \(\ell_k\) for \(n_0\le k\le n\), use induction in \eqref{eq:recurrence}. Its right-hand side is regular there. A pole of order \(m>0\) in \(h_n\) gives a pole of order \(m+J_*\) in the term with \(\ell_n\), strictly higher than in any term with a lower derivative. This also covers \(J_*=0\), when the term with \(\ell_n\) is the whole left-hand side. Thus every coefficient pole belongs to \(B\) or to the zero sets of the \(\ell_n\).
+\subsection{Where a new pole can occur}
 
-On compact sets avoiding the poles of the \(c_{ij}\) and the zeros of \(c_{i_*J_*}\), the functions \(n^{-i_*}\ell_n\) converge uniformly to \(c_{i_*J_*}\). A compact disk avoiding those sets contains no zeros of \(\ell_n\) for all sufficiently large \(n\). The zero sets from the remaining finitely many indices are finite. Every accumulation point of the coefficient poles therefore belongs to the finite set \(B\cup\{x:c_{i_*J_*}(x)=0\}\). This proves Theorem~\ref{thm:criterion}.
+Let \(J_*=\max_{(i,j)\in T}j\). The coefficient of the highest
+derivative \(h_n^{(J_*)}\) in \eqref{eq:recurrence} is
+\[
+ \ell_n(x)=\sum_{i:\,(i,J_*)\in T} c_{iJ_*}(x)(n)_{\underline i}.
+\]
+If \(i_*\) is the largest index in this sum, then \(\ell_n\), as a
+polynomial in \(n\) over \(\C(x)\), has degree \(i_*\) and leading
+coefficient \(c_{i_*J_*}\). In particular, we may choose \(n_0\)
+so that \eqref{eq:recurrence} holds and \(\ell_n\not\equiv0\) for
+all \(n\ge n_0\).
 
-\begin{remark}
-The proof uses no convergence hypothesis and allows any finite jet order and polynomial degree. A linear equation in \(\partial_r\) is the D-finite case of the criterion. For instance, \(F=\sum_{n\ge0}(1-nx)^{-1}r^n\) satisfies \((1-xr\partial_r)F=(1-r)^{-1}\) and has coefficient poles at every \(1/n\), \(n\ge1\).
-\end{remark}
+Let \(B\) consist of \(\infty\) and the poles of the coefficients
+of \(P\), of the \(c_{ij}\) and of \(h_0,\ldots,h_{n_0-1}\).
+Suppose that \(z\notin B\) first occurs as a pole in \(h_n\), of
+order \(m>0\). The right-hand side of \eqref{eq:recurrence} is
+regular at \(z\). If \(\ell_n(z)\ne0\), the top derivative term
+has pole order \(m+J_*\), strictly greater than that of any other
+term on the left. This is impossible, including when \(J_*=0\)
+and the left side is just \(\ell_n h_n\). Thus \(\ell_n(z)=0\).
+
+On each compact disk disjoint from \(B\) we have uniform convergence
+\[
+ n^{-i_*}\ell_n(x)\longrightarrow c_{i_*J_*}(x).
+\]
+If the disk also avoids the zeros of \(c_{i_*J_*}\), the limit is
+bounded away from zero there. Only finitely many \(\ell_n\) with
+\(n\ge n_0\) can then have zeros on the disk, and each has finitely
+many. All accumulation points of coefficient poles therefore lie in
+the finite set
+\[
+ B\ \cup\ \{x:c_{i_*J_*}(x)=0\}.
+\]
+This proves
+Theorem~\ref{thm:criterion}.\hfill\(\square\)
 
 \section{Exact particle integrals and local convergence}\label{sec:integrals}
+
+\subsection{The two phases}
 
 On the positive real physical regions set
 \begin{equation}\label{eq:rt}
  r=\frac{a}{b},\qquad t=\frac{\cosh(2K_h)\cosh(2K_v)}{b}.
 \end{equation}
-Then \(t>1+r\), since \((\cosh(2K_h)\cosh(2K_v))^2-(a+b)^2=(q-1)^2\). For \(\theta\in\T=\mathbb R/(2\pi\mathbb Z)\) put
+Then \(t>1+r\), since
+\((\cosh(2K_h)\cosh(2K_v))^2-(a+b)^2=(q-1)^2\).
+For \(\theta\in\T=\mathbb R/(2\pi\mathbb Z)\) let
 \[
  \cosh\gamma(\theta)=t-r\cos\theta,\qquad
- y(\theta)=e^{-\gamma(\theta)},
+ \gamma(\theta)>0,\qquad y(\theta)=e^{-\gamma(\theta)} .
 \]
-with \(\gamma>0\) on the physical regions. Use \(y_j=y(\theta_j)\) and abbreviate
+Use \(y_j=y(\theta_j)\) and put
 \begin{equation}\label{eq:factors}
  S(y)=\frac{2y}{1-y^2},\qquad G(Y)=\frac{1+Y}{1-Y},\qquad
  W_{ij}=\frac{4r y_i y_j\sin^2((\theta_i-\theta_j)/2)}{(1-y_i y_j)^2}.
 \end{equation}
-The exact \(L\)-particle term, with normalized Haar measure \(d\mu_{L-1}=\prod_{j<L}d\theta_j/(2\pi)\), is
+There are \(L-1\) independent angles in the \(L\)-particle integral.
+With \(\theta_L=-\sum_{j<L}\theta_j\bmod 2\pi\) and
+\(d\mu_{L-1}=\prod_{j<L}(d\theta_j/(2\pi))\), it is
 \begin{equation}\label{eq:particle}
  Z_L(r,t)=\frac{r^{L/2}}{L!}\int_{\T^{L-1}}
-       \prod_{j=1}^L S(y_j)\prod_{i<j}W_{ij}\,
-       G\!\left(\prod_{j=1}^L y_j\right)\,d\mu_{L-1},
- \qquad \theta_L=-\sum_{j<L}\theta_j\pmod{2\pi}.
+       \left(\prod_{j=1}^L S(y_j)\right)\left(\prod_{i<j}W_{ij}\right)\,
+       G\!\left(\prod_{j=1}^L y_j\right)\,d\mu_{L-1}.
 \end{equation}
-For \(L=1\) the integral is evaluation at \(\theta_1=0\). In the notation of \cite[(2.9), (3.13)--(3.16), (3.19)--(3.20)]{ONGP}, take \(s'=a\), \(s=b\), so \(\cot^2\alpha=r\) and \(r\xi=t\). The one-particle factor is \(S(y_j)=1/\sinh\gamma_j\), and \(W_{ij}\) is the square of \(\sqrt r\sin((\theta_i-\theta_j)/2)/\sinh((\gamma_i+\gamma_j)/2)\). The transverse lattice sum fixes the total angle modulo \(2\pi\), and the longitudinal sum \(\sum_{R\in\mathbb Z}(\prod_j y_j)^{|R|}\) gives \(G(\prod_j y_j)\).
+For \(L=1\) this means evaluation at \(\theta_1=0\).
 
-The full physical normalizations are \cite[(1.8)--(1.10), (4.1)--(4.2)]{ONGP}
+We use the particle representation of Orrick, Nickel, Guttmann
+and Perk \cite[(2.9), (3.13)--(3.16), (3.19)--(3.20)]{ONGP}.
+In their notation \(s'=a\), \(s=b\), so \(\cot^2\alpha=r\) and
+\(r\xi=t\). Writing \(\gamma_j=\gamma(\theta_j)\) gives
+\[
+ S(y_j)=\frac{1}{\sinh\gamma_j},\qquad
+ W_{ij}=\left(\frac{\sqrt r\,\sin((\theta_i-\theta_j)/2)}
+                       {\sinh((\gamma_i+\gamma_j)/2)}\right)^2 .
+\]
+The transverse lattice sum imposes the angle constraint. The
+longitudinal sum gives \(\sum_{R\in\mathbb Z}Y^{|R|}=G(Y)\)
+with \(Y=\prod_j y_j\).
+
+The physical normalizations are \cite[(1.8)--(1.10), (4.1)--(4.2)]{ONGP}
 \begin{align}
  X_+&=q^{-1/2}(1-q^2)^{1/4}\sum_{L\ge1,\ L\text{ odd}} Z_L(r,t),\label{eq:normplus}\\
  X_-&=(1-q^{-2})^{1/4}\sum_{L\ge2,\ L\text{ even}} Z_L(r,t).\label{eq:normminus}
 \end{align}
-The positive real powers fix the local branches. The zero-particle term in the low-temperature correlation is exactly \(M^2\), removed at every site by \eqref{eq:Xminus}.
+The positive real powers determine the local branches. In the
+low-temperature correlation the zero-particle contribution is
+\(M^2\) at every site, so it drops out of \eqref{eq:Xminus}.
 
-Choose \(x\in(0,1)\) on the real physical region by \(t=(x+x^{-1})/2\). Let \(\epsilon_+=1\), \(\epsilon_-=0\). For the indicated parity of \(L\), define \(F_{\pm,L}(r,x)\) by replacing \(r^{L/2}\) in \eqref{eq:particle} with \(r^{(L-\epsilon_\pm)/2}\) and substituting \(t=(x+x^{-1})/2\). Set \(F_+=\sum_{L\text{ odd}}F_{+,L}\) and \(F_-=\sum_{L\ge2,\ L\text{ even}}F_{-,L}\). In a polydisc about \((0,x_0)\) with any \(0<x_0<1\), the solution of
+\subsection{A Taylor expansion common to both phases}
+
+At fixed \(t>1\), the inner root \(y\) has the same limit \(x\)
+for all angles as \(r\to0\). We use \(x\) as our second coordinate. Thus
+\(t=(x+x^{-1})/2\), with \(0<x<1\) for real \(t>1\), and
 \begin{equation}\label{eq:dispersion}
- y^2-(x+x^{-1}-2r\cos\theta)y+1=0,\qquad y(0,x;\theta)=x,
+ y^2-(x+x^{-1}-2r\cos\theta)y+1=0,\qquad y(0,x;\theta)=x .
 \end{equation}
-is holomorphic in \((r,x)\), uniformly for real \(\theta\). Indeed one may apply the holomorphic branch \(u\mapsto u-\sqrt{u^2-1}\) near \(u=(x_0+x_0^{-1})/2>1\) to \(u=t-r\cos\theta\). This chooses the positive inner root on the neighboring real physical points.
+For any \(0<x_0<1\) there is a common polydisc about \((0,x_0)\)
+on which \(y\) is holomorphic in \((r,x)\) for every real \(\theta\).
+Indeed \(u=t-r\cos\theta\) stays uniformly near
+\((x_0+x_0^{-1})/2>1\), so we may take
+\(y=u-\sqrt{u^2-1}\) with the positive square root on the real axis.
 
-Shrink the closed polydisc so that \(|y|\le\rho<1\). There are constants \(B_0,C_0\) independent of \(L\) such that \(|S(y)|\le B_0\), \(|G(\prod y_j)|\le C_0\), and \(|W_{ij}|\le B_0|r|\). The last bound lets us assume \(|W_{ij}|\le\lambda<1\). Write \(m_L=L(L-1)/2\). The integer power \(r^{(L-\epsilon_\pm)/2}\) is holomorphic at zero, and by also taking \(|r|\le1\) we obtain
+We remove the common factor \(\sqrt r\) from the odd sectors
+before expanding. Put \(\epsilon_+=1\), \(\epsilon_-=0\), and let
+\(\mathcal L_+\) and \(\mathcal L_-\) denote the positive odd and
+positive even integers, respectively. For \(L\in\mathcal L_\pm\)
+define \(F_{\pm,L}\) by replacing \(r^{L/2}\) in \eqref{eq:particle}
+with \(r^{(L-\epsilon_\pm)/2}\) and using \eqref{eq:dispersion}.
+Then
+\[
+ F_\pm(r,x)=\sum_{L\in\mathcal L_\pm}F_{\pm,L}(r,x),\qquad
+ Z_L(r,t)=r^{\epsilon_\pm/2}F_{\pm,L}(r,x)\quad(r>0).
+\]
+All explicit powers of \(r\) in the new integrals are nonnegative
+integers.
+
+Shrink the polydisc so that \(|r|\le1\) and \(|y|\le\rho<1\).
+Then \(|1-y_i y_j|\ge1-\rho^2\) and
+\(|1-\prod_j y_j|\ge1-\rho^L\ge1-\rho\).
+Consequently \(|S|\le B_0\), \(|G|\le C_0\) and
+\(|W_{ij}|\le B_0|r|\) with constants independent of \(L\).
+Taking the \(r\)-radius smaller if necessary gives
+\(|W_{ij}|\le\lambda<1\). With \(m_L=L(L-1)/2\) pairs we obtain
 \begin{equation}\label{eq:majorant}
  |F_{\pm,L}(r,x)|\le C_0 B_0^L\lambda^{m_L}/L!.
 \end{equation}
-The integrals are holomorphic because the integrands are holomorphic with uniform bounds on the compact angle torus. The majorant proves normal convergence of both sums. Cauchy's formula allows Taylor coefficients to be taken under each integral and through the particle sum.
+The bounds hold on the whole angular torus, so each integral is
+holomorphic and both series converge normally. Cauchy's formula
+now permits extraction of an \(r\)-coefficient under the integral
+and through the particle sum.
 
-For use throughout either real phase, local normal convergence also holds at every positive real \(r,t\) with \(t>1+r\). At a real physical point,
+\subsection{Convergence at physical points}
+
+To transfer a local identity throughout a phase, we also need normal
+convergence near every real point with \(r>0\) and \(t>1+r\).
+Here the factor \(|r|\) need no longer be small. Instead, for each
+real angle we have
 \[
- \sinh(\gamma(\theta)/2)=\sqrt{(t-1-r)/2+r\sin^2(\theta/2)}
-                       >\sqrt r\,|\sin(\theta/2)|.
+ \sinh\bigl(\gamma(\theta)/2\bigr)
+ =\sqrt{(t-1-r)/2+r\sin^2(\theta/2)}
+ >\sqrt r\,|\sin(\theta/2)|.
 \]
-The addition rule for \(\sinh\), with \(\cosh(\gamma/2)\ge1\), and \(|\sin((\theta_i-\theta_j)/2)|\le|\sin(\theta_i/2)|+|\sin(\theta_j/2)|\) give \(W_{ij}<1\) for every real angle pair. By compactness the uniform bound \(|W_{ij}|\le\lambda<1\) persists in a small complex neighborhood of the point. The inner roots are again locally holomorphic and uniformly bounded by \(\rho<1\), because \(t-r\cos\theta>1\) uniformly at the real point. On this neighborhood \(r^{L/2}\) is bounded by an exponential in \(L\) with the local branch. The same estimate as \eqref{eq:majorant}, with new constants, proves normal convergence of \eqref{eq:normplus}--\eqref{eq:normminus} locally in the physical couplings.
+Since \(|\sin(u-v)|\le|\sin u|+|\sin v|\), the addition formula for
+\(\sinh\) gives
+\[
+ \sinh\bigl((\gamma_i+\gamma_j)/2\bigr)
+ \ge \sinh(\gamma_i/2)+\sinh(\gamma_j/2)
+ > \sqrt r\,|\sin((\theta_i-\theta_j)/2)|.
+\]
+Hence \(W_{ij}<1\). Compactness of the one- and two-angle tori
+gives \(|y|\le\rho<1\) and \(|W_{ij}|\le\lambda<1\) throughout
+one complex neighborhood of the point, chosen before \(L\).
+The roots are holomorphic there since \(t-r\cos\theta\) stays
+away from the branch points. The factor \(r^{L/2}\) is locally
+bounded by an exponential in \(L\), absorbed into \(B_0^L\).
+Thus \eqref{eq:majorant}, with new constants, also bounds \(Z_L\)
+locally and gives the required normal convergence in
+\eqref{eq:normplus}--\eqref{eq:normminus}.
 
 \section{The first occurrence of cyclotomic poles}\label{sec:poles}
 
+Two features of \eqref{eq:particle} determine the first occurrence
+of a pole. The factor \(G\) supplies the denominator \(1-x^L\)
+at \(r=0\), while each of the \(m_L\) pair factors delays the
+contribution of the sector by one power of \(r\).
+
 \begin{proposition}\label{prop:coefficients}
-For admissible \(L\), the \(r\)-Taylor coefficients of \(F_{\pm,L}\) are rational functions of \(x\) with possible poles only at \(0,\infty,\pm1\) and \(x^L=1\). The first nonzero coefficient is at order
+For admissible \(L\), the \(r\)-Taylor coefficients of \(F_{\pm,L}\)
+are rational functions of \(x\) with possible poles only at
+\(0,\infty,\pm1\) and \(x^L=1\). The first nonzero coefficient
+is at order
 \begin{equation}\label{eq:orders}
  d_L^+=\frac{L^2-1}{2},\qquad d_L^-=\frac{L^2}{2},
 \end{equation}
@@ -147,63 +388,281 @@ and its value is
 \end{proposition}
 
 \begin{proof}
-Put \(\mathcal R=\C[x,x^{-1},(1-x^2)^{-1}]\). In \eqref{eq:dispersion} the derivative of the left side with respect to \(y\) at \(r=0,\ y=x\) is \(x-x^{-1}\), a unit of \(\mathcal R\). Coefficient comparison determines each successive coefficient of \(y\) by division by this unit and gives a polynomial in \(\cos\theta\) over \(\mathcal R\). In the integrand the denominators \(1-y_i^2\) and \(1-y_i y_j\) have constant term \(1-x^2\), while \(1-\prod y_j\) has constant term \(1-x^L\). Hence every coefficient of the integrand is a finite Laurent polynomial in \(u_j=e^{i\theta_j}\) over \(\mathcal R[(1-x^L)^{-1}]\), since the cosines and \(\sin^2((\theta_i-\theta_j)/2)\) are Laurent polynomials. Substitute \(u_L=(\prod_{j<L}u_j)^{-1}\) and integrate to extract the constant term. This proves the rationality and the pole restriction.
+Put \(\mathcal R=\C[x,x^{-1},(1-x^2)^{-1}]\).
+The derivative of the left side of \eqref{eq:dispersion} with
+respect to \(y\) at \(r=0,\ y=x\) is \(x-x^{-1}\), a unit of
+\(\mathcal R\). Comparing successive powers of \(r\) therefore
+gives \([r^n]y\in\mathcal R[\cos\theta]\) for all \(n\).
 
-Each \(W_{ij}\) contributes a factor \(r\), so the explicit power is \(m_L+(L-\epsilon_\pm)/2=d_L^\pm\). At \(r=0\), all \(y_j=x\). The product of the one-particle factors and of \(W_{ij}/r\) then equals \((2x/(1-x^2))^{L+2m_L}\prod_{i<j}\sin^2((\theta_i-\theta_j)/2)\). Here \(L+2m_L=L^2\). To evaluate the normalized angle integral use
+In \eqref{eq:factors}, \(1-y_i^2\) and \(1-y_i y_j\) have
+constant term \(1-x^2\), whereas \(1-\prod_j y_j\) has constant
+term \(1-x^L\). With \(u_j=e^{i\theta_j}\), every coefficient of
+the integrand is consequently a Laurent polynomial in the \(u_j\)
+over \(\mathcal R[(1-x^L)^{-1}]\). Substitution of
+\(u_L=(\prod_{j<L}u_j)^{-1}\) and integration extract a constant
+term over the same ring. This proves the pole restriction.
+
+The explicit power of \(r\) is \(m_L+(L-\epsilon_\pm)/2=d_L^\pm\).
+After removing it we can put \(y_j=x\) in all factors. Since
+\(L+2m_L=L^2\), this gives
+\[
+ [r^{d_L^\pm}]F_{\pm,L}
+ =\frac{S(x)^{L^2}G(x^L)}{L!}
+   \int_{\T^{L-1}}\prod_{i<j}\sin^2((\theta_i-\theta_j)/2)\,d\mu_{L-1}.
+\]
+To evaluate the constrained integral, use the Vandermonde identity
 \[
  4^{m_L}\prod_{i<j}\sin^2((\theta_i-\theta_j)/2)
-    =\left|\det(u_i^{j-1})_{i,j=1}^L\right|^2.
+       =\left|\det(u_i^{j-1})_{i,j=1}^L\right|^2.
 \]
-Every Laurent monomial on the right has exponent sum zero. After substituting for \(u_L\), its constant term survives precisely if all its exponents before substitution are equal. They must then all be zero. In the two determinant expansions this happens exactly when the two permutations coincide. Thus the normalized integral is \(4^{-m_L}L!\), including \(L=1\). It cancels the \(1/L!\) of \eqref{eq:particle}. Inserting \(G(x^L)\) gives \eqref{eq:leading}, which is nonzero for \(0<x<1\).
+A pair of permutations \(\pi,\sigma\) in the determinant expansion
+gives the exponents \(e_i=\pi(i)-\sigma(i)\), with \(\sum_i e_i=0\).
+The angle constraint sends the corresponding monomial to
+\[
+ u_1^{e_1}\cdots u_L^{e_L}
+      =\prod_{i<L}u_i^{e_i-e_L}.
+\]
+It survives integration exactly when all \(e_i=e_L\), hence when
+all \(e_i=0\). The surviving pairs are \(\pi=\sigma\), each with
+sign \(+1\). Thus the integral is \(4^{-m_L}L!\), including \(L=1\).
+The factorial cancels, giving \eqref{eq:leading}, which is nonzero
+for \(0<x<1\).
 \end{proof}
 
-By \eqref{eq:orders} and normal convergence, the coefficient \(h_{\pm,n}=[r^n]F_\pm\) is the finite sum over admissible \(L\) with \(d_L^\pm\le n\). Fix an odd prime \(p\) and a primitive \(p\)-th root \(\zeta\). Among the positive odd sector indices, the first multiple of \(p\) is \(L=p\). Among the positive even indices, it is \(L=2p\). For either choice, every smaller admissible sector is regular at \(\zeta\) in every coefficient by Proposition~\ref{prop:coefficients}. Every larger sector vanishes through order \(d_L^\pm\). At that order \eqref{eq:leading} has a simple pole at \(\zeta\), because \(1-\zeta^2\ne0\), \(1+\zeta^L=2\), and the derivative of \(1-x^L\) there is nonzero. This is a simple pole of \(h_{\pm,d_L^\pm}\) and its first occurrence in the corresponding full series. As \(p\) ranges through the odd primes, the points \(e^{2\pi i k/p}\), \(1\le k<p\), accumulate at every point of the unit circle. Theorem~\ref{thm:criterion} now gives algebraic independence over \(\C(r,x)\) of all mixed derivatives of each \(F_\pm\).
+\subsection*{A pole of the full coefficient}
 
-This also holds for the corresponding holomorphic germs in the polydisc about \((0,x_0)\). A relation at any point of the polydisc, with denominators cleared to give polynomial coefficients in \(r,x\), would vanish throughout the polydisc by the identity theorem. Its Taylor expansion at \(r=0\) would give a formal relation, since rational functions inject into the meromorphic germs in \(x\) at \(x_0\).
+By normal convergence and \eqref{eq:orders}, the coefficient
+\[
+ h_{\pm,n}(x)=[r^n]F_\pm
+   =\sum_{\substack{L\in\mathcal L_\pm\\ d_L^\pm\le n}}
+                      [r^n]F_{\pm,L}
+\]
+is a finite sum of rational functions. Fix an odd prime \(p\) and a
+primitive \(p\)th root \(\zeta\). By Proposition~\ref{prop:coefficients}
+a sector can contribute a pole at \(\zeta\) only if \(p\mid L\).
+The first such index \(L_*\) and its order \(n_*=d_{L_*}^\pm\)
+are as follows.
+\begin{center}
+\setlength{\tabcolsep}{13pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Phase & Admissible \(L\) & \(L_*\) & \(n_*\) \\
+\midrule
+High temperature & \(1,3,5,\ldots\) & \(p\) & \((p^2-1)/2\) \\
+Low temperature  & \(2,4,6,\ldots\) & \(2p\) & \(2p^2\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+All coefficients of smaller admissible sectors are regular at \(\zeta\). Every larger sector starts strictly after \(n_*\).
+Thus \(h_{\pm,n}\) is regular there for \(n<n_*\), and at the
+first possible order we have
+\[
+ h_{\pm,n_*}(x)
+ =H(x)+4^{-m_{L_*}}\left(\frac{2x}{1-x^2}\right)^{L_*^2}
+                              \frac{1+x^{L_*}}{1-x^{L_*}},
+ \qquad H\ \text{regular at }\zeta .
+\]
+Since \(\zeta^2\ne1\), \(1+\zeta^{L_*}=2\) and \(1-x^{L_*}\)
+has a simple zero at \(\zeta\), the pole is simple.
+For a primitive cube root of unity, the first coefficients with a
+pole are \([r^4]F_+\) and \([r^{18}]F_-\).
 
-\section{Physical branches and the coupling coefficient field}\label{sec:transfer}
+As \(p\) runs through the odd primes, the points
+\(e^{2\pi i k/p}\), \(1\le k<p\), accumulate at every point
+of the unit circle. Theorem~\ref{thm:criterion} gives algebraic
+independence over \(\C(r,x)\) of the mixed derivatives of each
+\(F_\pm\).
 
-At fixed \(t>1\), the identity
+\subsection*{From formal series to germs}
+
+The poles just used belong to rational coefficient functions. The
+series itself need only converge near \((0,x_0)\), \(0<x_0<1\).
+Indeed, a relation among the germs of the derivatives at any point
+of that polydisc, after clearing denominators, would vanish identically
+there by the identity theorem. Expanding at \(r=0\) gives the same
+relation formally, since a rational function of \(x\) whose germ
+vanishes at \(x_0\) is identically zero. This proves independence
+for the holomorphic germs throughout the polydisc.
+
+\section{Return to the physical couplings}\label{sec:transfer}
+
+The point \(r=0\) is a convenient expansion center for the integrals.
+To use their independence we need a nearby point in each physical
+phase and a way to change the coefficient field from \(\C(r,x)\)
+to \(\C(K_h,K_v)\).
+
+\subsection{The two inverse branches}\label{sec:branches}
+
+Fix \(x\in(0,1)\), so \(t=(x+x^{-1})/2>1\). With \(a=rb\) and
+\(q=rb^2\), squaring \eqref{eq:rt} gives
 \begin{equation}\label{eq:chart}
- t^2=1+r^2+r(q+q^{-1})=1+r^2+r^2 b^2+b^{-2}
+ t^2=1+r^2+r(q+q^{-1})=1+r^2+r^2 b^2+b^{-2}.
 \end{equation}
-has two positive solutions for \(q\) when \(0<r<t-1\). Set \(A=t^2-1\), \(B=A-r^2\), so that \(B>2r\). The high-temperature solution is \(q_+=2r/(B+\sqrt{B^2-4r^2})\), and the low-temperature solution is \(q_-=q_+^{-1}\). With \(a=rb\) and \(b^2=q/r\), the limits as \(r\downarrow0\) are
+For \(0<r<t-1\), put \(A=t^2-1\) and \(B=A-r^2>2r\).
+The quadratic \(rq^2-Bq+r=0\) has reciprocal roots
+\[
+ q_+=\frac{2r}{B+\sqrt{B^2-4r^2}}<1,\qquad q_-=q_+^{-1}>1 .
+\]
+Thus the same \((r,x)\) describes one point in each phase.
+Since \(b^2=q/r\), the limits as \(r\downarrow0\) are
 \begin{align*}
- &q_+\sim r/A,\qquad b\longrightarrow A^{-1/2},\qquad a\longrightarrow0 &&(\text{high temperature}),\\
- &q_-\sim A/r,\qquad a\longrightarrow\sqrt A,\qquad b\sim\sqrt A/r &&(\text{low temperature}).
+ &q_+\sim r/A,\qquad b\longrightarrow A^{-1/2},\qquad a\longrightarrow0
+      &&(\text{high temperature}),\\
+ &q_-\sim A/r,\qquad a\longrightarrow\sqrt A,\qquad b\sim\sqrt A/r
+      &&(\text{low temperature}).
 \end{align*}
-In the high-temperature limit, \(K_h\to0\) and \(K_v\to\tfrac12\operatorname{arsinh}(A^{-1/2})\). In the low-temperature limit, \(K_h\to\tfrac12\operatorname{arsinh}(\sqrt A)\) and \(K_v=\tfrac12\log(2\sqrt A/r)+o(1)\). For small positive \(r\), both solutions are at finite positive couplings in their respective phases, and the inner-root integrals used above coincide with the physical integrals there. On each chart \eqref{eq:normplus}--\eqref{eq:normminus} read
-\begin{equation}\label{eq:prefactors}
- X_+=U_+ F_+,
- \quad U_+=\sqrt{r/q_+}\,(1-q_+^2)^{1/4},
- \qquad X_-=U_- F_-,
- \quad U_-=(1-q_-^{-2})^{1/4}.
-\end{equation}
-The factors \(U_\pm\) are nonzero algebraic germs at these positive points. The maps between \((K_h,K_v)\) and \((a,b)\) are locally invertible there. For the next change of coordinates, \((a,b)\mapsto(r,b)\) has nonzero Jacobian and \(\partial_b t|_r=(q^2-1)/(t b^3)\ne0\) by \eqref{eq:chart}. Also \(dt/dx=(1-x^{-2})/2\ne0\) for \(0<x<1\). Thus \((r,x)\) is a local coordinate system on each branch at small positive \(r\).
+In the first case \(K_h\to0\) and \(K_v\to\tfrac12\arsinh(A^{-1/2})\).
+In the second \(K_h\to\tfrac12\arsinh(\sqrt A)\) and
+\(K_v=\tfrac12\log(2\sqrt A/r)+o(1)\).
+In particular, the low-temperature limit sends one coupling to
+infinity. We make the change of coordinates at a \emph{positive}
+\(r\) inside the polydisc, where both couplings are finite.
 
-We use the following elementary growth bound for jets, a special case of the dimension count for partial differential fields (cf. \cite[Lemma~2.3]{LLQS}).
+The changes \((K_h,K_v)\mapsto(a,b)\mapsto(r,b)\) have nonzero
+Jacobians there. By \eqref{eq:chart},
+\[
+ \left.\frac{\partial t}{\partial b}\right|_r
+       =\frac{q^2-1}{t b^3}\ne0,\qquad
+ \frac{dt}{dx}=\frac{1-x^{-2}}{2}\ne0 .
+\]
+Thus \((r,x)\) are local coordinates on either branch. The positive
+inner root in \eqref{eq:dispersion} is the physical one, and
+\eqref{eq:normplus}--\eqref{eq:normminus} become
+\begin{equation}\label{eq:prefactors}
+ \begin{aligned}
+ X_+&=U_+ F_+, & U_+&=\sqrt{r/q_+}\,(1-q_+^2)^{1/4},\\
+ X_-&=U_- F_-, & U_-&=(1-q_-^{-2})^{1/4}.
+ \end{aligned}
+\end{equation}
+The \(U_\pm\) are nonzero algebraic germs over \(\C(r,x)\).
+
+The inverse map to \(K_h,K_v\) involves \(\arsinh\). We will
+therefore work over a common differential field containing both
+\(\C(r,x)\) and \(\C(K_h,K_v)\). The next lemma controls the
+effect of a relation over this field (cf.\ \cite[Lemma~2.3]{LLQS}).
+
+\subsection{Growth of the field of derivatives}
 
 \begin{lemma}\label{lem:growth}
-Let \(E\) be a differential field of characteristic zero with two commuting derivations \(D_1,D_2\). For an element \(f\) of a differential extension, write \(J_N(f)=(D_1^iD_2^j f)_{i+j\le N}\). If the family of jets has a nonzero polynomial relation over \(E\), then \(\trdeg_E E(J_N(f))=O(N)\) as \(N\to\infty\).
+Let \(E\) be a differential field of characteristic zero with two
+commuting derivations \(D_1,D_2\). For an element \(f\) of a
+differential extension, write
+\(J_N(f)=(D_1^iD_2^j f)_{i+j\le N}\).
+If the family of jets has a nonzero polynomial relation over \(E\),
+then \(\trdeg_E E(J_N(f))=O(N)\) as \(N\to\infty\).
 \end{lemma}
 
 \begin{proof}
-Order the indices by total order and then by the first index. This order is preserved by adding the same multi-index. Choose a relation \(P\) with the least possible largest jet index \(\alpha\), and then with minimal degree in that variable. The leading coefficient as a polynomial in that jet has nonzero evaluation, since its vanishing would give a relation with smaller largest index (or a nonzero element of \(E\) equal to zero). The evaluated partial derivative with respect to the same jet is nonzero, by minimality of the degree. The jet at \(\alpha\) is algebraic over the lower-ranked jets and \(E\). For \(\beta\in\N^2\setminus\{(0,0)\}\), apply \(D^\beta=D_1^{\beta_1}D_2^{\beta_2}\) to the relation. By the product rule the jet at \(\alpha+\beta\) appears linearly with coefficient \(P_{Y_\alpha}(Jf)\). A proper sub-index of \(\beta\) gives a jet of smaller total order, and the full index \(\beta\) applied to a lower-ranked jet also gives a lower rank than \(\alpha+\beta\). Induction in the chosen order shows that every jet indexed by \(\alpha+\N^2\) of order at most \(N\) is algebraic over the field obtained by adjoining to \(E\) the order-\(\le N\) jets outside that set. There are at most \((\alpha_1+\alpha_2)(N+1)\) of those, since their first index is less than \(\alpha_1\) or their second index is less than \(\alpha_2\).
+Write \(f_\nu=D_1^{\nu_1}D_2^{\nu_2}f\). Order the indices by total
+order and then by first coordinate, writing \(\prec\) for this order. This ordering is preserved by
+translation. Among all relations choose \(P\) with the least possible
+largest index \(\alpha\), and then with minimal degree in \(Y_\alpha\).
+Its leading coefficient in \(Y_\alpha\) remains nonzero on evaluation,
+since otherwise there would be a relation using only smaller indices.
+Thus \(f_\alpha\) is algebraic over the field generated by
+the lower jets over \(E\).
+Minimality of the degree and characteristic zero also give
+\(S=P_{Y_\alpha}((f_\nu)_\nu)\ne0\).
+
+For any nonzero multi-index \(\beta\), differentiating the relation
+gives
+\[
+ 0=D^\beta P((f_\nu)_\nu)
+   = S f_{\alpha+\beta}
+       +Q_\beta\bigl((f_\nu)_{\nu\prec\alpha+\beta}\bigr),
+\]
+where \(Q_\beta\) has coefficients in \(E\). The displayed highest
+jet arises only when all derivatives fall on one occurrence of
+\(f_\alpha\). Splitting the derivatives among factors or differentiating
+a coefficient gives lower total order. Applying all of them to a
+lower jet gives a lower index by translation invariance.
+
+Induction in this order shows that every jet of order at most \(N\)
+in \(\alpha+\N^2\) is algebraic over the field generated over \(E\)
+by jets of order at most \(N\) outside this set. Their indices lie
+in two strips in the triangle of order \(N\),
+\[
+ i+j\le N,\qquad i<\alpha_1\ \text{or}\ j<\alpha_2 .
+\]
+There are at most \((\alpha_1+\alpha_2)(N+1)\) such indices.
 \end{proof}
 
-Work in the field of meromorphic germs at a positive point in a small-\(r\) chart. Write \(k=\C(r,x)\) and let \(E_0\) be the field of germs algebraic over \(k\). This is closed under \(\partial_r,\partial_x\) by implicit differentiation of minimal polynomials in characteristic zero. It contains \(a,b,U_\pm\) by \eqref{eq:chart} and \eqref{eq:prefactors}. Adjoin the local functions \(K_h=\tfrac12\operatorname{arsinh}a\) and \(K_v=\tfrac12\operatorname{arsinh}b\) to form \(E=E_0(K_h,K_v)\). Their first derivatives in \(r,x\) are algebraic over \(k\), so \(E\) is a differential field for these partial derivatives and \(\trdeg_k E\le2\). The quadratic count
+\subsection{Proof of Theorem~\ref{thm:ising}}
+
+Work in the field of meromorphic germs at the chosen point of one
+branch. Put \(k=\C(r,x)\), and let \(E_0\) be the field of germs
+algebraic over \(k\). It contains \(a,b,U_\pm\) on the respective
+branch and is closed under \(\partial_r,\partial_x\) by implicit
+differentiation of minimal polynomials in characteristic zero.
+Set
 \[
- \trdeg_k k(J_N(F_\pm))=\binom{N+2}{2}
+ E=E_0(K_h,K_v),\qquad K_h=\tfrac12\arsinh a,\qquad
+ K_v=\tfrac12\arsinh b .
 \]
-from \S\ref{sec:poles} implies \(\trdeg_E E(J_N(F_\pm))\ge \binom{N+2}{2}-2\), by the transcendence-degree tower formula. Here \(J_N\) uses \(\partial_r,\partial_x\). Lemma~\ref{lem:growth} excludes any relation over \(E\) among these jets. This step is needed because the dimensionless couplings are inverse hyperbolic functions of the algebraic coordinates.
+For \(D=\partial_r,\partial_x\) we have
+\[
+ D K_h=\frac{D a}{2\sqrt{1+a^2}},\qquad
+ D K_v=\frac{D b}{2\sqrt{1+b^2}} .
+\]
+Both derivatives lie in \(E_0\). Hence \(E\) is a differential
+field and \(\trdeg_k E\le2\).
 
-The Jacobian of the coordinate change and its inverse have entries in \(E\). The chain rule expresses the two physical derivations as \(E\)-linear combinations of \(\partial_r,\partial_x\) and conversely. By repeated chain and product rules, using \eqref{eq:prefactors} and \(U_\pm^{-1}\in E\), the order-\(\le N\) jets of \(X_\pm\) in physical coordinates and those of \(F_\pm\) in \((r,x)\) each generate the same field over \(E\). Each indexed family has exactly \(\binom{N+2}{2}\) entries. Since this is the transcendence degree of the common field over \(E\), the physical jets are algebraically independent over \(E\), and hence over \(\C(K_h,K_v)\).
+Write \(J_N^{r,x}\) and \(J_N^{K_h,K_v}\) for the jets in the two coordinate systems.
+For \(J=J_N^{r,x}(F_\pm)\), Section~\ref{sec:poles} and the tower
+formula give
+\[
+ \binom{N+2}{2}
+   =\trdeg_k k(J)
+   \le\trdeg_k E(J)
+   =\trdeg_k E+\trdeg_E E(J)
+   \le 2+\trdeg_E E(J).
+\]
+Thus \(\trdeg_E E(J)\ge\binom{N+2}{2}-2\) for every \(N\).
+A single relation among these derivatives over \(E\) would instead give
+\(\trdeg_E E(J)=O(N)\) by Lemma~\ref{lem:growth}, a contradiction. Thus the entire family of \((r,x)\)-derivatives remains
+algebraically independent over \(E\).
 
-The two positive real phases are connected, as seen in the coordinates \((\log a,\log b)\) where each is a half-plane. By the local normal convergence in \S\ref{sec:integrals}, a rational-coefficient relation at any physical point, with denominators cleared, would give a real-analytic identity throughout that phase. It would then vanish as a holomorphic identity at the small-\(r\) point, because a holomorphic germ vanishing on a real open rectangle vanishes identically by successive one-variable identity theorems. This proves Theorem~\ref{thm:ising} for both physical branches.
+\paragraph{Change of derivations.}
+The matrix in the chain rule
+\[
+ \begin{pmatrix}\partial_r\\ \partial_x\end{pmatrix}
+ =
+ \begin{pmatrix}
+    \partial_r K_h & \partial_r K_v\\
+    \partial_x K_h & \partial_x K_v
+ \end{pmatrix}
+ \begin{pmatrix}\partial_{K_h}\\ \partial_{K_v}\end{pmatrix}
+\]
+is invertible by Section~\ref{sec:branches}. Its entries and those of
+its inverse lie in \(E\). In particular \(E\) is also closed under
+the two physical derivations.
+
+Applying these derivations to \(X_\pm=U_\pm F_\pm\) up to \(N\) times
+produces only \((r,x)\)-derivatives of \(F_\pm\) of order at most
+\(N\), with coefficients in \(E\). Applying the same argument to
+\(F_\pm=U_\pm^{-1}X_\pm\) gives the reverse inclusion. Hence
+\[
+ E\bigl(J_N^{K_h,K_v}(X_\pm)\bigr)=E\bigl(J_N^{r,x}(F_\pm)\bigr).
+\]
+The field on the right has transcendence degree \(\binom{N+2}{2}\)
+over \(E\). The list on the left contains
+exactly that many entries, proving their independence over \(E\)
+and hence over \(\C(K_h,K_v)\).
+
+\paragraph{Continuation within each phase.}
+Each positive real phase is connected, since in coordinates
+\((\log a,\log b)\) it is a half-plane. A relation at any physical
+germ, after clearing denominators, would give a real-analytic identity
+throughout that phase by the local convergence in
+Section~\ref{sec:integrals}. At the small positive \(r\) chosen above
+it would then hold on a real rectangle. Applying the one-variable
+identity theorem in each coordinate gives a holomorphic relation
+there, a contradiction in either phase.\hfill\(\square\)
 
 \section*{Manuscript preparation}
-This article develops the coefficient-pole argument from the broader reconstruction \cite[\S\,8]{Reconstruction}. OpenAI Codex assisted with proof reconstruction, reference checking, and manuscript preparation.
+OpenAI Codex assisted with proof reconstruction, reference checking, and manuscript preparation.
 
+{\small
 \begin{thebibliography}{99}
 \bibitem{BMR} M. Bousquet-M\'elou and A. Rechnitzer, \emph{Lattice animals and heaps of dimers}, Discrete Math. \textbf{258} (2002), 235--274. \href{https://doi.org/10.1016/S0012-365X(02)00352-7}{doi:10.1016/S0012-365X(02)00352-7}.
 \bibitem{GE} A.~J. Guttmann and I.~G. Enting, \emph{Solvability of some statistical mechanical systems}, Phys. Rev. Lett. \textbf{76} (1996), 344--347. \href{https://doi.org/10.1103/PhysRevLett.76.344}{doi:10.1103/PhysRevLett.76.344}.
@@ -211,6 +670,7 @@ This article develops the coefficient-pole argument from the broader reconstruct
 \bibitem{GJMP} A.~J. Guttmann, I. Jensen, J.-M. Maillard, and J. Pantone, \emph{Is the full susceptibility of the square-lattice Ising model a differentially algebraic function?}, J. Phys. A: Math. Theor. \textbf{49} (2016), 504002. \href{https://arxiv.org/abs/1607.04168}{arXiv:1607.04168}.
 \bibitem{LLQS} J. Li, Y. Li, Y. Qi, and H.-Y. Sun, \emph{Differential transcendence and non-holonomicity of the three-dimensional Ising model}, preprint (2026). \href{https://arxiv.org/abs/2612.02396v1}{arXiv:2612.02396v1}.
 \bibitem{ONGP} W.~P. Orrick, B. Nickel, A.~J. Guttmann, and J.~H.~H. Perk, \emph{The susceptibility of the square lattice Ising model: New developments}, J. Stat. Phys. \textbf{102} (2001), 795--841. \href{https://arxiv.org/abs/cond-mat/0103074}{arXiv:cond-mat/0103074}.
-\bibitem{Reconstruction} \emph{Natural boundaries and differential transcendence of the full susceptibility of the square-lattice Ising model}, 34-page reconstruction, \texttt{alternative-proof}, \texttt{square-lattice-ising-susceptibility} (2026). \href{https://raw.githubusercontent.com/LeoLam233/square-lattice-ising-susceptibility/143b0110f01b318771e07797ef8e38a6a686f833/alternative-proof/ising-susceptibility-reconstructed.tex}{Versioned source}.
+\bibitem{Reconstruction} \href{https://raw.githubusercontent.com/LeoLam233/square-lattice-ising-susceptibility/143b0110f01b318771e07797ef8e38a6a686f833/alternative-proof/ising-susceptibility-reconstructed.tex}{\emph{Natural boundaries and differential transcendence of the full susceptibility of the square-lattice Ising model}}, preprint (2026), \S\,8.
 \end{thebibliography}
+}
 \end{document}

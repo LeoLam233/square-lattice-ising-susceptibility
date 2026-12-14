@@ -2,7 +2,7 @@
 
 **Dehao Lin**, School of Physics, Sun Yat-sen University. [ORCID 0009-0001-4551-8490](https://orcid.org/0009-0001-4551-8490)
 
-[PDF, 6 pages](mixed_ising_susceptibility.pdf) · [LaTeX source](mixed_ising_susceptibility.tex)
+[PDF, 9 pages](mixed_ising_susceptibility.pdf) · [LaTeX source](mixed_ising_susceptibility.tex)
 
 The paper proves that all mixed derivatives in the two independent physical couplings are algebraically independent over the rational function field of those couplings. The result holds separately for the full high-temperature susceptibility and the full low-temperature connected susceptibility.
 
@@ -10,7 +10,7 @@ The general coefficient-pole criterion applies to formal series with rational co
 
 ## Supporting documents
 
-- [Mathematical dependencies and audit](mathematical_dependency_audit.md)
+- [Mathematical dependencies and audit of the December 8 manuscript](mathematical_dependency_audit.md)
 - [Comparison with the other Ising manuscripts](ising_series_theorem_comparison.md)
 - [Literature and originality record](literature_and_originality_record.md)
 
