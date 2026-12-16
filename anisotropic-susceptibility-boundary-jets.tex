@@ -3372,22 +3372,22 @@ Theorem~\ref{thm:unified}(viii).
 
 \Needspace{13\baselineskip}
 \paragraph{Formalization.}
-The \href{https://github.com/LeoLam233/square-lattice-ising-susceptibility/tree/v1.1.0/lean/anisotropic}{Lean 4 formalization (v1.1.0)}
-proves the eight assertions of Theorem~\ref{thm:unified}.
-Its analytic arguments include the pair-product estimate, the
-deformation of the constrained angular integrals, the shell and
-transfer estimates for the infinite tails, the resonant periods
-and the growth of the boundary coefficients at the negative odd edge.
-To identify the spin correlations, the
-\href{https://github.com/LeoLam233/square-lattice-ising-susceptibility/blob/v1.1.0/lean/anisotropic/IsingCommon/ManuscriptPlaneIdentification.lean#L148}{formal theorem}
-takes as hypotheses convergence in particle order of the plane
-expansion in each real phase \cite{ONGP,BL,IL}, the finite-volume comparison of boundary
-conditions \cite{KS}, the free and plus box limits and clustering in the plus
-state \cite{FV}, and the mixture theorem for two-spin observables
-\cite{Raoufi}. The proof identifies the plane two-point function
-with its plus-state value and determines the spontaneous magnetization. The
-\href{https://github.com/LeoLam233/square-lattice-ising-susceptibility/blob/v1.1.0/lean/anisotropic/IsingCommon/UISDCManuscriptFieldResponse.lean#L1195}{field derivative}
-also uses the finite-graph GHS inequality \cite{CGN}.
+All theorems, propositions, lemmas and corollaries in this paper,
+including those in Appendix~\ref{app:forms}, have been formalized in \href{https://github.com/LeoLam233/square-lattice-ising-susceptibility/blob/ebd35115162b43b4cb0a25badaca5ba8c06cec31/docs/formalization/PASSAGES.md#anisotropic-susceptibility}{Lean~4}.
+The \href{https://github.com/LeoLam233/square-lattice-ising-susceptibility/blob/ebd35115162b43b4cb0a25badaca5ba8c06cec31/lean/anisotropic/IsingCommon/StateCurrent.lean#L77}{proof of Theorem~\ref*{thm:unified}} derives the plane form-factor
+expansion from the Boltzmann weights on periodic rectangles.
+It first takes the infinite-length limit at fixed circumference
+and then lets the circumference tend to infinity. The proof
+establishes the finite-volume comparison of boundary conditions
+and the mixture representation of translation-invariant Gibbs
+states. It identifies the plane two-point function with its
+plus-state value and determines the spontaneous magnetization.
+The formalization also proves the finite-graph GHS inequality and
+uses it to obtain the two-sided field derivative at high temperature
+and the right derivative in the low-temperature plus phase.
+The analytic arguments include the constrained contour deformations,
+the shell and transfer estimates for the infinite tails, the resonant
+periods and the growth of the boundary coefficients at the negative odd edge.
 
 \appendix
 \section{Pair factors and periods at fixed total momentum}\label{app:forms}

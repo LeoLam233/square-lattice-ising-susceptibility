@@ -887,19 +887,19 @@ above. A differential relation at $w=0$ would yield one for $F_\nu(E)$
 by the birational change of variable $w=1/(2E)$.
 
 \paragraph{Formalization.}
-The \href{https://github.com/LeoLam233/square-lattice-ising-susceptibility/tree/v1.1.0/lean/isotropic}{Lean 4 proof of the main theorem (v1.1.0)}
-includes the pair-product bound, the contour deformations,
-the uniform estimate~\eqref{sites-bound} and the resulting bounds
-on the infinite tail. The identification with the Ising model uses the
-real-temperature form-factor expansion \cite{ONGP}, the equality of
-the periodic and plus two-point functions and the spontaneous
-magnetization formula \cite{BGJS} as inputs. The field derivative
-also uses the GHS inequality \cite{CGN}. At the dense set of
-resonances used in Section~\ref{sec:dt}, the formal proof
-establishes divergence of the $k$th derivative of the full sum and
-boundedness of the lower derivatives along the chosen ray.
-The sharper asymptotics \eqref{eq:leading}--\eqref{eq:positive}
-and the example in Appendix~\ref{app:five} lie outside its scope.
+The \href{https://github.com/LeoLam233/square-lattice-ising-susceptibility/blob/ebd35115162b43b4cb0a25badaca5ba8c06cec31/lean/isotropic/IsingCommon/ExactShortComplete.lean#L51}{main theorem} and all propositions and lemmas in this paper
+have been formalized in \href{https://github.com/LeoLam233/square-lattice-ising-susceptibility/blob/ebd35115162b43b4cb0a25badaca5ba8c06cec31/docs/formalization/PASSAGES.md#isotropic-susceptibility}{Lean~4}. Starting from finite Ising systems,
+the proof derives the real-temperature form-factor expansion,
+establishes equality of the periodic and plus-state two-point
+functions and determines the spontaneous magnetization. It also
+proves the finite-graph GHS inequality used in Appendix~\ref{app:response}.
+The analytic argument includes the pair-product bound, the
+constrained contour deformations and the uniform estimate~\eqref{sites-bound}
+controlling the infinite tail. The formal proof gives the leading
+terms and the positive amplitude in Proposition~\ref{prop:resonance}
+and evaluates the five-particle amplitude $B_*$ in Appendix~\ref{app:five}.
+A \href{https://github.com/LeoLam233/square-lattice-ising-susceptibility/blob/ebd35115162b43b4cb0a25badaca5ba8c06cec31/docs/verification/semantics/TableMeaning.lean#L12}{separate Lean calculation} verifies the numerical table
+using the coefficients tabulated in OEIS A002906~\cite{OEIS}.
 
 \appendix
 \section{The zero-field response}\label{app:response}
