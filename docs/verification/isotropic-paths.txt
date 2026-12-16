@@ -1,0 +1,20 @@
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.UISDC.RealSpin.manuscript_isotropic -value-> LinIsing.UISDC.IsotropicResponse.manuscript_from_sources
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.UISDC.RealSpin.isotropic_sites_and_response -value-> LinIsing.UISDC.RealSpin.scalar_expansion -value-> LinIsing.UISDC.RealSpin.Curve.first_limit
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.UISDC.RealSpin.isotropic_sites_and_response -value-> LinIsing.UISDC.RealSpin.scalar_expansion -value-> LinIsing.UISDC.RealSpin.Particles.plane_series
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.UISDC.RealSpin.isotropic_sites_and_response -value-> LinIsing.UISDC.RealSpin.scalar_expansion -value-> LinIsing.UISDC.RealSpin.Particles.positive_series
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.UISDC.RealSpin.isotropic_sites_and_response -value-> LinIsing.UISDC.RealSpin.scalar_expansion
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.UISDC.RealSpin.isotropic_sites_and_response -value-> LinIsing.UISDC.RealSpin.scalar_expansion -value-> LinIsing.UISDC.RealSpin.Particles.plane_series -value-> LinIsing.UISDC.RealSpin.Particles.all_sites -value-> LinIsing.UISDC.RealSpin.Particles.width_limit -value-> LinIsing.UISDC.RealSpin.Particles.cylinder_eq -value-> LinIsing.UISDC.RealSpin.Curve.all_widths
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.UISDC.RealSpin.isotropic_sites_and_response -value-> LinIsing.UISDC.RealSpin.scalar_expansion -value-> LinIsing.UISDC.RealSpin.Particles.plane_series -value-> LinIsing.UISDC.RealSpin.Particles.all_sites -value-> LinIsing.UISDC.RealSpin.Particles.width_limit
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.UISDC.RealSpin.isotropic_sites_and_response -value-> LinIsing.UISDC.RealSpin.scalar_expansion -value-> LinIsing.UISDC.RealSpin.Particles.positive_series -value-> LinIsing.UISDC.RealSpin.Particles.vacuum
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.UISDC.RealSpin.isotropic_sites_and_response -value-> LinIsing.UISDC.RealSpin.Four.simple_graph_ghs -value-> LinIsing.UISDC.RealSpin.Four.finite_graph_ghs
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.UISDC.RealSpin.isotropic_sites_and_response -value-> LinIsing.UISDC.RealSpin.iso_ff
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.UISDC.RealSpin.isotropic_sites_and_response -value-> LinIsing.UISDC.RealSpin.iso_boundary
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.UISDC.RealSpin.isotropic_sites_and_response -value-> LinIsing.UISDC.RealSpin.Four.simple_graph_ghs
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.UISDC.RealSpin.isotropic_sites_and_response
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.UISDC.RealSpin.manuscript_isotropic
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.UISDC.RealSpin.isotropic_sites_and_response -value-> LinIsing.UISDC.RealSpin.iso_boundary -value-> LinIsing.UISDC.RealSpin.Edges.all_pairs
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.ISO.Sharp.exact_first -value-> LinIsing.ISO.Sharp.proposition6
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.ISO.Sharp.exact_first -value-> LinIsing.ISO.Sharp.proposition6_uniform
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.ISO.Sharp.five_particle_and_full -value-> LinIsing.ISO.Sharp.Five.appendixB_both
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.ISO.Sharp.five_particle_and_full -value-> LinIsing.ISO.Sharp.Five.B_rounding
+LinIsing.ISO.Sharp.revised_isotropic -value-> LinIsing.ISO.Sharp.five_particle_and_full -value-> LinIsing.ISO.Sharp.Five.physical_radial

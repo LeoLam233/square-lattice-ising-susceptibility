@@ -1,393 +1,247 @@
 {
   "platform": "WSL2, Linux x86_64",
+  "date": "2026-12-16",
+  "manuscript_commit": "41450d5f8f938e13245f3a0d1685920ffdc81481",
+  "manuscript_sha256": {
+    "anisotropic-susceptibility-boundary-jets.pdf": "93831e004a2c309b7c4aa140c26b9f0da6b503a66cd535984f22cca2f446fc7b",
+    "anisotropic-susceptibility-boundary-jets.tex": "638a53728c9f6b1ccfccea5c800f70e020e7f1a8191f215dff3bbf622446aa61",
+    "isotropic-susceptibility.pdf": "b28340f6b4c7bcf8a03dde00ddff6384ea52043e4fbc29405cbce1924ad5131c",
+    "isotropic-susceptibility.tex": "d12a3989fae304e4f8f345d48050436bf15721ab767b9873f9cb827d568b64e5"
+  },
+  "toolchain": "leanprover/lean4:v4.34.1",
   "lean_commit": "5045d0056413266e57c625dcd7c365b10e377c52",
   "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
   "official_checker_sha256": "ccef1bfe9bfeecea65137d94a69033c1a89f360711f50fa3178e7ba3e696fcbe",
-  "joint_project_source_manifest_sha256": "0dbf52e23426d0352b363f00be4cce434c187cfe1f38f4cb12f7ced26df5907e",
-  "manuscript_sha256": {
-    "anisotropic-susceptibility-boundary-jets.pdf": "754334a7ec85d0fa9359e9284dd07300d6b52163567ede5a98c5509d6adecc1e",
-    "anisotropic-susceptibility-boundary-jets.tex": "52648bf99b8a1f37f460059e38e97be48111a673746af7ac880753ba67b8ac69",
-    "isotropic-susceptibility.pdf": "098f93e867f167b61951018adf9277cb50a8018eecc8e2e2b326e141d5b00ef7",
-    "isotropic-susceptibility.tex": "b792152835d77517b1c9417f8e4826ab13fccc3da8657b30c1abbca23188a7e5"
+  "source_manifests": {
+    "lean/isotropic/SHA256SUMS": "9a61545fdf1eea69174f3af1cf12ad7b904eef3f46698c2a27c728ee400e5780",
+    "lean/anisotropic/SHA256SUMS": "3d50d13ac5b17fa852e39cc83045c967e2ec77bccd3eca240b826ca4d440a444",
+    "docs/verification/joint/SHA256SUMS": "78f703c2070b6fa3648853cc179a556f31a4363630216c483dd78d9f7ad4ef71",
+    "docs/verification/semantics/SHA256SUMS": "ebc8b24d6926f3f425d734f8e1341e571ab14109ad511821fe7427f13886a117",
+    "docs/verification/table/SHA256SUMS": "5d7b6b65c4704daf166ca4f384abbc475a0a73f2075d4bb272a76396945e3bf8"
   },
-  "joint_checks": [
-    {
-      "step": "lean-version",
-      "argv": [
-        "lean",
-        "--version"
-      ],
-      "start": "2026-12-01T12:51:45.280774+00:00",
-      "end": "2026-12-01T12:51:45.304253+00:00",
-      "exit": 0,
-      "log_sha256": "355a9a028f81641782d75d6e6b58dec70f29d2f61238a9e271690259d9bf5680"
-    },
-    {
-      "step": "lake-version",
-      "argv": [
-        "lake",
-        "--version"
-      ],
-      "start": "2026-12-01T12:51:45.304479+00:00",
-      "end": "2026-12-01T12:51:45.326201+00:00",
-      "exit": 0,
-      "log_sha256": "36526a338068c343bedff5daa38fec328b4f722df1e8f0b5d026d4f0f908f3a3"
-    },
-    {
-      "step": "default-build",
-      "argv": [
-        "lake",
-        "build"
-      ],
-      "start": "2026-12-01T12:51:45.326410+00:00",
-      "end": "2026-12-01T13:03:12.707662+00:00",
-      "exit": 0,
-      "log_sha256": "7a6aed79e45aa5bdae3e5d87be6441eba10f0d8f831460ddf01b93ffda7a7d98"
-    },
-    {
-      "step": "named-build",
-      "argv": [
-        "lake",
-        "build",
-        "IsoManuscript",
-        "BoundaryJetsManuscript",
-        "PaperAudit"
-      ],
-      "start": "2026-12-01T13:03:12.717867+00:00",
-      "end": "2026-12-01T13:03:14.589392+00:00",
-      "exit": 0,
-      "log_sha256": "66c610505346207f21074279742e8a86bd743a762c4f364e9ae3250a0be9dd89"
-    },
-    {
-      "step": "readback-ISO",
-      "argv": [
-        "lake",
-        "env",
-        "lean",
-        "-DwarningAsError=true",
-        "IsoManuscriptReadback.lean"
-      ],
-      "start": "2026-12-01T13:03:14.650518+00:00",
-      "end": "2026-12-01T13:03:41.901857+00:00",
-      "exit": 0,
-      "log_sha256": "4347be4ee2fff9358235af655d6b80280d18c71942eba1b2d498983172d3a3b5"
-    },
-    {
-      "step": "readback-UISDC",
-      "argv": [
-        "lake",
-        "env",
-        "lean",
-        "-DwarningAsError=true",
-        "BoundaryJetsManuscriptReadback.lean"
-      ],
-      "start": "2026-12-01T13:03:44.217524+00:00",
-      "end": "2026-12-01T13:04:29.283674+00:00",
-      "exit": 0,
-      "log_sha256": "4ec3484a628f71a9c31f777879132fb9450fcdfedc2203d20b9aae645eb86864"
-    },
-    {
-      "step": "kernel-IsoManuscript",
-      "argv": [
-        "lake",
-        "env",
-        "leanchecker",
-        "--fresh",
-        "--verbose",
-        "IsoManuscript"
-      ],
-      "start": "2026-12-01T13:04:32.694393+00:00",
-      "end": "2026-12-01T13:11:44.468708+00:00",
-      "exit": 0,
-      "log_sha256": "85c6190404b675410691c547d9b8e890b5b3e69a557d0dbd94f1e1722cd07b76"
-    },
-    {
-      "step": "kernel-BoundaryJetsManuscript",
-      "argv": [
-        "lake",
-        "env",
-        "leanchecker",
-        "--fresh",
-        "--verbose",
-        "BoundaryJetsManuscript"
-      ],
-      "start": "2026-12-01T13:11:44.470113+00:00",
-      "end": "2026-12-01T13:18:27.973637+00:00",
-      "exit": 0,
-      "log_sha256": "f9d36a31b208ff5c62cb553a63ac6b388ad81ccc55a8649eb438cba58164ba4b"
-    },
-    {
-      "step": "kernel-PaperAudit",
-      "argv": [
-        "lake",
-        "env",
-        "leanchecker",
-        "--fresh",
-        "--verbose",
-        "PaperAudit"
-      ],
-      "start": "2026-12-01T13:18:27.974301+00:00",
-      "end": "2026-12-01T13:25:06.638247+00:00",
-      "exit": 0,
-      "log_sha256": "7f780661049c5c72f1f1b57a0db18ce05ac347017cd00c7fabcd3407505b86b1"
-    },
-    {
-      "step": "actual-proof-root-imports",
-      "argv": [
-        "python3",
-        "tools/import-footprint.py",
-        "<verification-directory>"
-      ],
-      "start": "2026-12-01T13:25:06.638529+00:00",
-      "end": "2026-12-01T13:25:09.691870+00:00",
-      "exit": 0,
-      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "step": "actual-source-reuse",
-      "argv": [
-        "python3",
-        "tools/source-accounting.py",
-        "<verification-directory>"
-      ],
-      "start": "2026-12-01T13:25:09.692150+00:00",
-      "end": "2026-12-01T13:25:10.009217+00:00",
-      "exit": 0,
-      "log_sha256": "9e2982c1419460566b529d96d543af520e6d1b0d1ebf64e9b8f150a14f020133"
-    }
-  ],
-  "standalone": {
+  "dependency_cache": "Pinned dependencies only. Each proof project started without project build products.",
+  "theorems": {
     "isotropic": {
-      "root": "IsoManuscript",
-      "compiler_readback_imports_equal_source_closure_plus_support": true,
-      "isolated_and_joint_graph_sha256": "f27e17a24782d0dc5cfb16d749a516da0dddde0e64ca5628b29ae5f15468a992",
-      "roots": 572,
-      "checked_routes": 536,
-      "identical_declaration_and_route_readbacks": true,
-      "official_checker_exit": 0,
-      "complete": true,
-      "commands": [
-        {
-          "step": "setup",
-          "argv": [
-            "python3",
-            "tools/setup.py",
-            "--runtime"
-          ],
-          "start": "2026-12-01T12:41:43.745938+00:00",
-          "end": "2026-12-01T12:41:43.842668+00:00",
-          "exit": 0,
-          "log_sha256": "31be6e4785b3eb5ff841fb6aa1d71a03855d7063617797e77d68166ac6460179"
-        },
-        {
-          "step": "build",
-          "argv": [
-            "lake",
-            "build"
-          ],
-          "start": "2026-12-01T12:41:43.842904+00:00",
-          "end": "2026-12-01T12:47:38.690091+00:00",
-          "exit": 0,
-          "log_sha256": "0df7d51501b354752107ed4ceb058d0e24a6482a62e700e5abdebee05d3f0052"
-        },
-        {
-          "step": "named-build",
-          "argv": [
-            "lake",
-            "build",
-            "IsoManuscript",
-            "PaperAuditSupport"
-          ],
-          "start": "2026-12-01T12:47:38.690634+00:00",
-          "end": "2026-12-01T12:47:40.652075+00:00",
-          "exit": 0,
-          "log_sha256": "6d6acf8dd967533a87e86cbd5a499f899efb3315572e12a20768878ec746bc53"
-        },
-        {
-          "step": "readback",
-          "argv": [
-            "lake",
-            "env",
-            "lean",
-            "-DwarningAsError=true",
-            "IsoManuscriptReadback.lean"
-          ],
-          "start": "2026-12-01T13:25:37.644783+00:00",
-          "end": "2026-12-01T13:25:59.943462+00:00",
-          "exit": 0,
-          "log_sha256": "5e98c56370fb03368ac9c9ac47898ca6be8123f585d4c2e885122e9ac95255ce"
-        },
-        {
-          "step": "kernel",
-          "argv": [
-            "lake",
-            "env",
-            "leanchecker",
-            "--fresh",
-            "--verbose",
-            "IsoManuscript"
-          ],
-          "start": "2026-12-01T13:26:00.984352+00:00",
-          "end": "2026-12-01T13:32:00.991929+00:00",
-          "exit": 0,
-          "log_sha256": "85c6190404b675410691c547d9b8e890b5b3e69a557d0dbd94f1e1722cd07b76"
-        }
-      ],
-      "published_project_files": 285,
-      "published_lean_files": 280,
-      "graph_nodes": 69069,
-      "axioms": [
+      "name": "LinIsing.ISO.Sharp.revised_isotropic",
+      "module": "IsingCommon.ExactShortComplete",
+      "first_line": 51,
+      "last_line": 68,
+      "printed_type_sha256": "849cc65b055e213b95534d86012772bfcb7b5bfa2b53821e7f247098383c14af",
+      "transitive_axioms": [
+        "propext",
         "Classical.choice",
-        "Quot.sound",
-        "propext"
+        "Quot.sound"
       ],
-      "literal_expressions": 593,
-      "previous_expression_comparison": {
-        "identical": 593
-      },
-      "physical_entry_binders": [
-        {
-          "binder": "ff",
-          "binder_info": "default",
-          "domain_expression_sha256": "c26301c05c29fac77dac5d4e64c37e32d6c4d8ab91ad5612a7e1329c708441b3"
-        },
-        {
-          "binder": "bc",
-          "binder_info": "default",
-          "domain_expression_sha256": "bca36be67d4dcb8b4384a997f04cec6d3879992cead241564b7ee54cd8f66425"
-        },
-        {
-          "binder": "source",
-          "binder_info": "default",
-          "domain_expression_sha256": "9f227e3d1b18cd004b1d4beca3ae966b21c57588e0075e400b5f985dd04060ed"
-        }
-      ],
-      "literal_literature_type_checks": {}
+      "type_and_axiom_inventory": 2408,
+      "inventory_graph_nodes": 77214,
+      "outer_parameters": 0,
+      "final_root_closure": 76641,
+      "final_root_project_declarations": 5634,
+      "audited_value_only_paths": 20,
+      "graph_sha256": "e5c2b18f7119bf25669f7ba168ecf04f63192aaca3b860b276339935f56e7009",
+      "IsingCommon_imports": 530
     },
     "anisotropic": {
-      "root": "BoundaryJetsManuscript",
-      "compiler_readback_imports_equal_source_closure_plus_support": true,
-      "isolated_and_joint_graph_sha256": "8312c34241e18a865b72a3ebb058df79d32b66fb200eb3a4e57dea2cb3de5a32",
-      "roots": 1493,
-      "checked_routes": 1194,
-      "identical_declaration_and_route_readbacks": true,
-      "official_checker_exit": 0,
-      "complete": true,
-      "commands": [
-        {
-          "step": "setup",
-          "argv": [
-            "python3",
-            "tools/setup.py",
-            "--runtime"
-          ],
-          "start": "2026-12-01T12:47:40.653091+00:00",
-          "end": "2026-12-01T12:47:40.754698+00:00",
-          "exit": 0,
-          "log_sha256": "31be6e4785b3eb5ff841fb6aa1d71a03855d7063617797e77d68166ac6460179"
-        },
-        {
-          "step": "build",
-          "argv": [
-            "lake",
-            "build"
-          ],
-          "start": "2026-12-01T12:47:40.754905+00:00",
-          "end": "2026-12-01T13:02:40.903524+00:00",
-          "exit": 0,
-          "log_sha256": "4b7a8c8f3cfff928b6c0978964508b085bfa5fa343bc7e3d480a12c7b9fc0f1c"
-        },
-        {
-          "step": "named-build",
-          "argv": [
-            "lake",
-            "build",
-            "BoundaryJetsManuscript",
-            "PaperAuditSupport"
-          ],
-          "start": "2026-12-01T13:02:40.914379+00:00",
-          "end": "2026-12-01T13:02:43.284941+00:00",
-          "exit": 0,
-          "log_sha256": "d59a8aa57fc8817db30afe58cc5bba17fa22c5fdab3d88b2587149d1e85c6d31"
-        },
-        {
-          "step": "readback",
-          "argv": [
-            "lake",
-            "env",
-            "lean",
-            "-DwarningAsError=true",
-            "BoundaryJetsManuscriptReadback.lean"
-          ],
-          "start": "2026-12-01T13:32:01.112053+00:00",
-          "end": "2026-12-01T13:32:37.719766+00:00",
-          "exit": 0,
-          "log_sha256": "037b4bc7bccac6424636ccc3089445974e4b8ff746932a67bea272b145dd51fe"
-        },
-        {
-          "step": "kernel",
-          "argv": [
-            "lake",
-            "env",
-            "leanchecker",
-            "--fresh",
-            "--verbose",
-            "BoundaryJetsManuscript"
-          ],
-          "start": "2026-12-01T13:32:39.228384+00:00",
-          "end": "2026-12-01T13:39:21.373168+00:00",
-          "exit": 0,
-          "log_sha256": "f9d36a31b208ff5c62cb553a63ac6b388ad81ccc55a8649eb438cba58164ba4b"
-        }
-      ],
-      "published_project_files": 704,
-      "published_lean_files": 699,
-      "graph_nodes": 82215,
-      "axioms": [
+      "name": "LinIsing.UISDC.RealSpin.Equality.revised_anisotropic",
+      "module": "IsingCommon.StateCurrent",
+      "first_line": 75,
+      "last_line": 91,
+      "printed_type_sha256": "4c93a78f3c4e82f7c10d7b5f2cf317e2fea1dabbee412d9fac6240bcd332437f",
+      "transitive_axioms": [
+        "propext",
         "Classical.choice",
-        "Quot.sound",
-        "propext"
+        "Quot.sound"
       ],
-      "literal_expressions": 1542,
-      "previous_expression_comparison": {
-        "identical": 1533,
-        "added": 3,
-        "changed": 6
-      },
-      "physical_entry_binders": [
-        {
-          "binder": "ff",
-          "binder_info": "default",
-          "domain_expression_sha256": "f41c037c630d4932db386066c51010cd58459af66a140ea458397a242e677479"
-        },
-        {
-          "binder": "hc",
-          "binder_info": "default",
-          "domain_expression_sha256": "f0efdd643daf0e459fd9698757185574ad94af07bd185a9882b665153871cf0d"
-        },
-        {
-          "binder": "boxes",
-          "binder_info": "default",
-          "domain_expression_sha256": "2800caea452875b8b619ae79015b9455e068d0289bcbe157d712a3b50eef5016"
-        },
-        {
-          "binder": "mix",
-          "binder_info": "default",
-          "domain_expression_sha256": "f3efa0afa63db8e01dbc27ac8b5a7b0a331344af2a08a3eb437535646ed63cf2"
-        }
-      ],
-      "literal_literature_type_checks": {
-        "LinIsing.UISDC.RealPlane.OrderedPlaneSeries": "d7e656d95a09a2ad42821056a238e6d2a3e4ffd481e27bd8bfbf6855f74d7739",
-        "LinIsing.UISDC.RealPlane.FiniteBoundaryComparison": "a75cfc2d2b302477e577b4f395c2a2e5fbcf47ced1597d89710a8d1fcd277b6e",
-        "LinIsing.UISDC.RealPlane.BoxStates": "93da2428712cb766dc6c32dd975a5b1ebfc1c604aeb2b990a6909dfafb2673a5",
-        "LinIsing.UISDC.RealPlane.HomogeneousPairMixture": "166beeff7f03b7d44c22a9a4839af6d86af9750ec843b4b580ddf5c314cc6c14"
-      }
+      "type_and_axiom_inventory": 3196,
+      "inventory_graph_nodes": 85922,
+      "outer_parameters": 0,
+      "final_root_closure": 84164,
+      "final_root_project_declarations": 8870,
+      "audited_value_only_paths": 18,
+      "graph_sha256": "e7dcf7dde2568d27f1fa36ad02048aac7bb26d20642625e522b7c8d9f4399b52",
+      "IsingCommon_imports": 835
     }
   },
-  "lowest_particle_sectors": {
-    "exit": 0,
-    "source_freeze": "0dbf52e23426d0352b363f00be4cce434c187cfe1f38f4cb12f7ced26df5907e",
-    "probe_sha256": "1c579ad42ddc25fa72034c9d45144f56cd81fa22b9841c6ef7830208e8c12707",
-    "log_sha256": "cc8115bb6cd03b23a2e9895021240533b0717c646e43adecac3af0d76c37ab9b"
-  }
+  "checks": {
+    "legacy_rows_checked": 12,
+    "applied_legacy_terms_checked": 26,
+    "open_source_parameters_on_physical_roots": 0
+  },
+  "runs": [
+    {
+      "project": "joint",
+      "command": "lake build IsoManuscript BoundaryJetsManuscript PaperAudit",
+      "exit": 0,
+      "log": "joint/joint-rebuild.log",
+      "sha256": "754576a624a3033e06ca4beacf35fc17cd3137f1fddd2f3063f9921fe5d0711c"
+    },
+    {
+      "project": "joint",
+      "command": "lake env lean -j1 -DwarningAsError=true docs/verification/readback/IsoManuscriptReadback.lean",
+      "exit": 0,
+      "log": "joint/readback-IsoManuscript.log",
+      "sha256": "8130231708368e8c85d6a3989ef6ea731d0b6e18d54f5e7eebe51576135ad881"
+    },
+    {
+      "project": "isotropic",
+      "command": "lake build",
+      "exit": 0,
+      "log": "isotropic/isotropic.log",
+      "sha256": "63aa4bf516fc31c012973565c66b821aab5956fcc0f1f0cd5782e560eb6a2e5f"
+    },
+    {
+      "project": "isotropic",
+      "command": "lake env lean -j1 -DwarningAsError=true docs/verification/readback/IsoManuscriptReadback.lean",
+      "exit": 0,
+      "log": "isotropic/readback-IsoManuscript.log",
+      "sha256": "b38f25a9e433c1fa1c2e1db08f935b6f043c559e5ba3cb75866ce4ce6f684fb4"
+    },
+    {
+      "project": "joint",
+      "command": "python3 docs/verification/audit_graph.py ISO ISO.graph.jsonl readback-IsoManuscript.log .",
+      "exit": 0,
+      "log": "joint/audit-ISO.log",
+      "sha256": "3f7133b795c8ae380f7988fb10e60b2ce72185938c72024b8eec32c6e5ff932f"
+    },
+    {
+      "project": "joint",
+      "command": "lake env lean -j1 -DwarningAsError=true docs/verification/readback/BoundaryJetsManuscriptReadback.lean",
+      "exit": 0,
+      "log": "joint/readback-BoundaryJetsManuscript.log",
+      "sha256": "300f9dd49a6222e019a5adc86b86ac70ffc418eceab65d694e5440db61cfc11f"
+    },
+    {
+      "project": "anisotropic",
+      "command": "lake build",
+      "exit": 0,
+      "log": "anisotropic/anisotropic.log",
+      "sha256": "788926af6e4d78a42f8416f2f4432187f8819f70ac042384f45a605ca8cbad10"
+    },
+    {
+      "project": "anisotropic",
+      "command": "lake env lean -j1 -DwarningAsError=true docs/verification/readback/BoundaryJetsManuscriptReadback.lean",
+      "exit": 0,
+      "log": "anisotropic/readback-BoundaryJetsManuscript.log",
+      "sha256": "ff3901d46629dd2d0f3f3e06015c081558523935eb6820df861bdaad500331ca"
+    },
+    {
+      "project": "joint",
+      "command": "python3 docs/verification/audit_graph.py UISDC UISDC.graph.jsonl readback-BoundaryJetsManuscript.log .",
+      "exit": 0,
+      "log": "joint/audit-UISDC.log",
+      "sha256": "b0af576d964940447514d492c227c674e9a4b7fec29aa79c648c22e5802f6a1f"
+    },
+    {
+      "project": "joint",
+      "command": "lake env lean -j1 -DwarningAsError=true docs/verification/readback/PhysicalTargets.lean",
+      "exit": 0,
+      "log": "joint/readback-PhysicalTargets.log",
+      "sha256": "092102f821231735c426ee2e5ef8c78174a9b223bc7467a20c139a821dc15237"
+    },
+    {
+      "project": "joint",
+      "command": "lake env lean -j1 -DwarningAsError=true docs/verification/readback/PhysicalPorts.lean",
+      "exit": 0,
+      "log": "joint/readback-PhysicalPorts.log",
+      "sha256": "55165ef3f23a42a75dc3bcee38953872d9fa9086c2d0d9d6ab375c384b30300c"
+    },
+    {
+      "project": "joint",
+      "command": "lake env lean -j1 -DwarningAsError=true docs/verification/readback/AppliedPassages.lean",
+      "exit": 0,
+      "log": "joint/readback-AppliedPassages.log",
+      "sha256": "193607c7523511cd94b8f7ef5e089e3724fbcbb71349a3b26dcc22e266659294"
+    },
+    {
+      "project": "joint",
+      "command": "lake env leanchecker --fresh --verbose IsoManuscript",
+      "exit": 0,
+      "log": "joint/fresh-IsoManuscript.log",
+      "sha256": "ad39fbbc72456d268f5ed58094e040784f88a3421617c6de81df9df7ee09452a"
+    },
+    {
+      "project": "joint",
+      "command": "lake env leanchecker --fresh --verbose BoundaryJetsManuscript",
+      "exit": 0,
+      "log": "joint/fresh-BoundaryJetsManuscript.log",
+      "sha256": "9393b3dfa6206743236c950300b508bb1c8431d6a2050a2e3be7ba8824fbc4dd"
+    },
+    {
+      "project": "joint",
+      "command": "lake env leanchecker --fresh --verbose PaperAudit",
+      "exit": 0,
+      "log": "joint/fresh-PaperAudit.log",
+      "sha256": "74488b78121a177922c83b71e5320a85c2329cb1c355752aaab3d669e352335a"
+    },
+    {
+      "project": "isotropic",
+      "command": "lake env leanchecker --fresh --verbose IsoManuscript",
+      "exit": 0,
+      "log": "isotropic/fresh-IsoManuscript.log",
+      "sha256": "fcb124e268ddc8c9a5477d7a97898241a2c43daa784cb28eddeb279813d5ecd0"
+    },
+    {
+      "project": "anisotropic",
+      "command": "lake env leanchecker --fresh --verbose BoundaryJetsManuscript",
+      "exit": 0,
+      "log": "anisotropic/fresh-BoundaryJetsManuscript.log",
+      "sha256": "a9c6144db3429e16e889b13ed5d7845166ca8dc4a025826bee419bdfcc723160"
+    },
+    {
+      "project": "supplements",
+      "command": "Build, read back and run lake env leanchecker --fresh --verbose PaperThree",
+      "exit": 0,
+      "log": "supplements/three.log",
+      "sha256": "9fdaae9c68ff3789331bb1204875c76861e9b4416e5a4ae2fb0a9c380011f54b"
+    },
+    {
+      "project": "supplements",
+      "command": "Build, read back and run lake env leanchecker --fresh --verbose PaperEdges",
+      "exit": 0,
+      "log": "supplements/edges.log",
+      "sha256": "b47fcdbd5420b322cc69395d592bf6fda4b6f9915df954af8023dd99b4df9133"
+    },
+    {
+      "project": "supplements",
+      "command": "Build, read back and run lake env leanchecker --fresh --verbose TableMeaning",
+      "exit": 0,
+      "log": "supplements/meaning.log",
+      "sha256": "31cf77db1ff1797a25d2104bbafea148ed1f73974139a20b4c3eb9ef3394ae11"
+    },
+    {
+      "project": "supplements",
+      "command": "Build, read back and run lake env leanchecker --fresh --verbose AppB",
+      "exit": 0,
+      "log": "supplements/table.log",
+      "sha256": "ec5985fd3ce7b9b629a60aa673ddd5f32b6ccbcdb82b91c5c3467acee77213f7"
+    },
+    {
+      "project": "standalone",
+      "command": "python3 docs/verification/compare_imports.py",
+      "exit": 0,
+      "log": "standalone/compare.log",
+      "sha256": "6b6faf06b16e35ae692fc1d4a48c623fea035919c391cdc74ef151c9042233c7"
+    }
+  ],
+  "additional_invocation": {
+    "project": "joint",
+    "root": "BoundaryJetsManuscript",
+    "exit": 143,
+    "script_exit": 1,
+    "log": "extra/repeated-joint-BoundaryJetsManuscript.log",
+    "sha256": "dafc82270a82c66148f803f93a72c2bafa3449b846cbd906f10ecd26ace1cdcb",
+    "reason": "A second invocation was stopped after all three joint roots had returned 0 in separate processes. The joint BoundaryJetsManuscript replay completed at 04:13:47 UTC. The repeat began at 04:15:18 UTC."
+  },
+  "appendix_b": {
+    "input_sha256": "0817490117b9241730e1bb2ff33583c41a3d6402980d5dad3428759c2ff3fc0b",
+    "through": 2043,
+    "real_components": 12,
+    "integer_root": "AppendixB.exact_table",
+    "complex_root": "AppendixB.Semantics.exact_complex_table",
+    "scope": "Finite comparison on the pinned OEIS A002906 values. The physical amplitude is proved independently.",
+    "cross_check_sha256": "8a3a24438d158507606543440faceb2b75c7a5bac40c3654dac96feb974348cc"
+  },
+  "standalone_and_joint_graphs_equal": true,
+  "standalone_and_joint_readbacks_equal": true,
+  "mapped_passages": 113
 }

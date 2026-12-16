@@ -1,81 +1,63 @@
 # Reproducing the Lean proofs
 
-The two projects are independent and use the same pinned dependencies. Start with a fresh checkout or ZIP extraction on a Linux filesystem, with Git, standard build tools and the official Lean 4.34.1 toolchain. Elan can select that toolchain from each project's `lean-toolchain` file. To use the official Linux x86_64 distribution directly, put its `bin` directory first on `PATH`. [Official Lean release](https://github.com/leanprover/lean4/releases/tag/v4.34.1)
+Use Linux, Bash, Git, Python 3 and the official [Lean 4.34.1 toolchain](https://github.com/leanprover/lean4/releases/tag/v4.34.1). Both projects pin mathlib and its dependencies in `lake-manifest.json`. Run the following blocks from the repository root. The optional `lake exe cache get` step downloads compiled dependencies.
 
-## Verify and build from the repository
+## Standalone projects
 
-Run these commands from the repository root. `lake exe cache get` retrieves the dependency build products for the pinned mathlib checkout. Omit that command for a build from source. Lake uses the Git revisions in `lake-manifest.json`.
-
-```sh
+```bash
 (
-  set -eu
+  set -e
   cd lean/isotropic
-  sha256sum -c SHA256SUMS
-  lean --version
-  lake --version
+  sha256sum -c SHA256SUMS --quiet
   lake exe cache get
   lake build
   lake env leanchecker --fresh --verbose IsoManuscript
 )
 ```
 
-```sh
+```bash
 (
-  set -eu
+  set -e
   cd lean/anisotropic
-  sha256sum -c SHA256SUMS
-  lean --version
-  lake --version
+  sha256sum -c SHA256SUMS --quiet
   lake exe cache get
   lake build
   lake env leanchecker --fresh --verbose BoundaryJetsManuscript
 )
 ```
 
-The recorded run on WSL2 used three Lean threads and replayed one root at a time. The run used an ext4 working directory. See the [verification record](TECHNICAL_VERIFICATION.md) for the toolchain, build results and replay hashes.
+## Joint check
 
-## Use either standalone ZIP
+For a single build of the shared modules, use the [assembly script](docs/verification/assemble.sh). It verifies both source manifests and the manifest of the combined project. The [verification script](docs/verification/verify_joint.sh) builds the two manuscript roots and `PaperAudit`, reads the declarations and their axioms, checks the applications of the real-temperature results and replays all three roots with `lake env leanchecker --fresh --verbose`.
 
-Download either Lean ZIP and the release's `SHA256SUMS` into the same directory. Check the selected archive with `grep '  isotropic-lean.zip$' SHA256SUMS | sha256sum -c -` for the isotropic ZIP, or use `anisotropic-boundary-jets-lean.zip` in the pattern for the anisotropic ZIP. Extract into its own directory and run `sha256sum -c SHA256SUMS` inside that directory. The same build and replay commands apply from its `project/` directory. [Release downloads](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/tag/v1.1.0)
-
-Each ZIP includes source packs for all nine locked dependencies. With the pinned compiler already installed, use the following to restore the source checkouts and build from those copies. Use `BoundaryJetsManuscript` as the root for the anisotropic ZIP.
-
-```sh
-set -eu
-sha256sum -c SHA256SUMS
-python3 tools/restore-dependencies.py
-cd project
-lake build
-lake env leanchecker --fresh --verbose IsoManuscript
-```
-
-## Reproduce the joint kernel replay and declaration readbacks
-
-From the repository root, assemble the shared sources, two manuscript roots and joint verification inputs in a fresh directory. The joint manifest checks every assembled project file. The two portable readback programs write their dependency graphs to the current directory.
-
-```sh
+```bash
 (
-  set -eu
-  repo="$PWD"
-  joint="$(mktemp -d)"
-  cp -R "$repo"/lean/isotropic/IsingCommon "$joint/"
-  cp -R "$repo"/lean/anisotropic/IsingCommon/. "$joint/IsingCommon/"
-  cp -R "$repo"/lean/isotropic/LICENSES "$joint/"
-  cp "$repo"/lean/isotropic/{IsoManuscript.lean,PaperAuditSupport.lean,lake-manifest.json,lean-toolchain} "$joint/"
-  cp "$repo"/lean/anisotropic/BoundaryJetsManuscript.lean "$joint/"
-  cp "$repo"/docs/verification/joint/* "$joint/"
-  cd "$joint"
-  sha256sum -c SHA256SUMS
-  lake exe cache get
-  lake build
-  lake build IsoManuscript BoundaryJetsManuscript PaperAudit
-  lake env lean -DwarningAsError=true "$repo/docs/verification/readback/IsoManuscriptReadback.lean"
-  lake env lean -DwarningAsError=true "$repo/docs/verification/readback/BoundaryJetsManuscriptReadback.lean"
-  lake env leanchecker --fresh --verbose IsoManuscript
-  lake env leanchecker --fresh --verbose BoundaryJetsManuscript
-  lake env leanchecker --fresh --verbose PaperAudit
-  sha256sum ISO.graph.jsonl UISDC.graph.jsonl
+  set -e
+  v="$PWD/docs/verification"
+  work=$(mktemp -d)
+  echo "Project and logs in $work"
+  bash "$v/assemble.sh" "$work/joint"
+  (cd "$work/joint" && lake exe cache get)
+  bash "$v/verify_joint.sh" "$work/joint" "$work/logs" all
+  (cd "$work/joint" && sha256sum -c "$v/graphs.sha256")
 )
 ```
 
-Use Bash for the joint block. The two recorded graph digests, the import closures and the source-attribution table are linked from the [technical verification record](TECHNICAL_VERIFICATION.md).
+The graphs are written to `joint/`. The logs include the printed statements, proof paths and transitive axiom sets. [PhysicalPorts.lean](docs/verification/readback/PhysicalPorts.lean) checks the twelve statements in the [theorem table](docs/formalization/external-inputs.tsv). [AppliedPassages.lean](docs/verification/readback/AppliedPassages.lean) checks 26 applications of earlier theorems.
+
+## Examples and numerical comparison
+
+After both standalone builds, compare the generated Lean declarations under the two import orders and check the three-particle example and the regular-edge calculations.
+
+```bash
+python3 docs/verification/compare_imports.py
+bash docs/verification/supplements.sh
+```
+
+To include the numerical table in Appendix B, pass the original [OEIS A002906 b-file](https://oeis.org/A002906/b002906.txt) to the same script. The input SHA-256 is `0817490117b9241730e1bb2ff33583c41a3d6402980d5dad3428759c2ff3fc0b`. The [generator](docs/verification/table/generate.py) checks the input bytes and writes the integer calculations in a temporary project. The script verifies the generated source hashes, runs an exact Python cross-check and replays the `AppB` and `TableMeaning` proofs.
+
+```bash
+bash docs/verification/supplements.sh /path/to/b002906.txt
+```
+
+[Verification record](TECHNICAL_VERIFICATION.md) · [Manuscript passages](docs/formalization/PASSAGES.md)

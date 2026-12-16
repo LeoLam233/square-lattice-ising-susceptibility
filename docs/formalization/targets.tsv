@@ -1,88 +1,114 @@
-id	paper	source	first_line	last_line	obligation
-ISO.main	ISO	isotropic-susceptibility.tex	79	86	Physical and reduced susceptibility theorem
-ISO.lem:pair-bound	ISO	isotropic-susceptibility.tex	151	160	Uniform complete pair product
-ISO.prop:site	ISO	isotropic-susceptibility.tex	294	306	Equation (6) and high-particle derivative tails
-ISO.prop:resonance	ISO	isotropic-susceptibility.tex	407	418	Noncancellation at the general first resonance
-ISO.domains	ISO	isotropic-susceptibility.tex	79	86	Both holomorphy domains, value at zero
-ISO.nb-reduced	ISO	isotropic-susceptibility.tex	79	86	Reduced high and low functions: whole circle
-ISO.nb-physical	ISO	isotropic-susceptibility.tex	79	86	Physical high and every continued exterior low branch
-ISO.dt-reduced	ISO	isotropic-susceptibility.tex	79	86	Both phases, every real germ of the reduced function
-ISO.dt-physical	ISO	isotropic-susceptibility.tex	79	86	Both phases, every real germ with the physical field factor
-ISO.dt-series	ISO	isotropic-susceptibility.tex	91	98	Normalized odd/even w-series at the origin; see also end of §5
-ISO.pair-site	ISO	isotropic-susceptibility.tex	110	148	Actual root and pair identities, removable values, real site coefficients and ordered state
-ISO.site-to-bulk	ISO	isotropic-susceptibility.tex	194	231	Site symmetry, double summability, signed geometric and Fourier sums
-ISO.origin-reflection	ISO	isotropic-susceptibility.tex	232	240	Origin and signed parity reflection; equations (3)–(4)
-ISO.contour	ISO	isotropic-susceptibility.tex	250	292	Moving contour, (5), endpoints and uniform complex gaps
-ISO.tail-trace	ISO	isotropic-susceptibility.tex	309	339	Gaussian site bound, energy disk, shell sum and one-sided jets
-ISO.constrained	ISO	isotropic-susceptibility.tex	341	363	Constrained Stokes homotopy, nonresonant complement and equation (7)
-ISO.chart	ISO	isotropic-susceptibility.tex	364	395	Constrained physical density, Jacobian, equation (8) and Vandermonde radial measure
-ISO.grid	ISO	isotropic-susceptibility.tex	399	430	All allowed grids, least resonant index, algebraic-integer endpoint exclusion
-ISO.center	ISO	isotropic-susceptibility.tex	431	446	Exact central value, strictly positive magnitude, same phase at all physical collisions
-ISO.radial	ISO	isotropic-susceptibility.tex	448	474	Same ray and rotation; parity-dependent divergent derivative and bounded lower orders
-ISO.remainder	ISO	isotropic-susceptibility.tex	476	484	Lower and intermediate orders plus actual infinite tail, on the same ray
-ISO.transport	ISO	isotropic-susceptibility.tex	488	498	Density, reflection, coordinate and physical factors on all branches
-ISO.separant	ISO	isotropic-susceptibility.tex	500	532	Least relation, continuous boundary trace, differentiated identity and reflection
-UISDC.thm:unified	UISDC	anisotropic-susceptibility-boundary-jets.tex	223	315	thm:unified
-UISDC.thm:unified/i	UISDC	anisotropic-susceptibility-boundary-jets.tex	226	230	Physical components
-UISDC.thm:unified/ii	UISDC	anisotropic-susceptibility-boundary-jets.tex	231	235	Holomorphy and mixed normal convergence
-UISDC.thm:unified/iii	UISDC	anisotropic-susceptibility-boundary-jets.tex	236	243	Joint and transverse boundary
-UISDC.thm:unified/iv	UISDC	anisotropic-susceptibility-boundary-jets.tex	244	248	Every fixed positive ratio
-UISDC.thm:unified/v	UISDC	anisotropic-susceptibility-boundary-jets.tex	249	264	Isotropic cover and descent
-UISDC.thm:unified/vi	UISDC	anisotropic-susceptibility-boundary-jets.tex	265	286	Noncollinear and isotropic derivative bounds and finite physical jets. See UISDC.thm:unified/vi.all-first-indices for both orientations and all cutoffs.
-UISDC.thm:unified/vii	UISDC	anisotropic-susceptibility-boundary-jets.tex	287	304	Sharp radial and negative-edge indicators
-UISDC.thm:unified/viii	UISDC	anisotropic-susceptibility-boundary-jets.tex	305	313	Differential transcendence of the reduced isotropic and fixed-ratio functions and the fixed-ratio energy response. See UISDC.thm:unified/viii.physical-s for the physical germs in s.
-UISDC.geo:new:endpoint	UISDC	anisotropic-susceptibility-boundary-jets.tex	339	349	Endpoint incidence determines the spectral frontier
-UISDC.geo:new:domains	UISDC	anisotropic-susceptibility-boundary-jets.tex	382	400	Exact physical domains and branches
-UISDC.geo:whole	UISDC	anisotropic-susceptibility-boundary-jets.tex	469	475	The whole spectral set
-UISDC.geo:new:root	UISDC	anisotropic-susceptibility-boundary-jets.tex	498	510	Canonical transfer root
-UISDC.geo:new:faces	UISDC	anisotropic-susceptibility-boundary-jets.tex	526	544	Regular faces, coordinates, and dense phases
-UISDC.geo:new:slices	UISDC	anisotropic-susceptibility-boundary-jets.tex	738	746	Regular points on each prescribed line
-UISDC.slice-spectrum	UISDC	anisotropic-susceptibility-boundary-jets.tex	793	861	Temperature-line spectrum, periods, local width and grid accumulation
-UISDC.geo:new:collar	UISDC	anisotropic-susceptibility-boundary-jets.tex	865	874	Inward deformation and componentwise continuation
-UISDC.geo:new:cover	UISDC	anisotropic-susceptibility-boundary-jets.tex	903	915	Disk and exterior coordinates
-UISDC.physical-series	UISDC	anisotropic-susceptibility-boundary-jets.tex	958	1286	Full-lattice correlation series and normalization
-UISDC.energy-response	UISDC	anisotropic-susceptibility-boundary-jets.tex	1288	1330	GHS and the energy-field derivative in the prescribed state
-UISDC.edge:new:gaussian	UISDC	anisotropic-susceptibility-boundary-jets.tex	1366	1380	A retained collision block
-UISDC.edge:new:budget	UISDC	anisotropic-susceptibility-boundary-jets.tex	1402	1428	Noncollinear derivative bounds for particle numbers N ≥ m+2 of the same parity as m, with m ≥ 2. See UISDC.edge:new:budget.all-first-indices for all cutoffs.
-UISDC.iso:new:budget	UISDC	anisotropic-susceptibility-boundary-jets.tex	1521	1542	Tail derivatives at an isotropic edge
-UISDC.lem:site-contour	UISDC	anisotropic-susceptibility-boundary-jets.tex	1584	1595	lem:site-contour
-UISDC.iso:new:jets	UISDC	anisotropic-susceptibility-boundary-jets.tex	1750	1761	Complete finite jets
-UISDC.prop:positive-edge	UISDC	anisotropic-susceptibility-boundary-jets.tex	1802	1827	Full-tail noncancellation at a positive edge
-UISDC.iso:new:radial:arithmetic	UISDC	anisotropic-susceptibility-boundary-jets.tex	1918	1927	The first equality resonance
-UISDC.iso:new:radial:first	UISDC	anisotropic-susceptibility-boundary-jets.tex	1976	1990	A sharp first-particle period
-UISDC.iso:new:radial:full	UISDC	anisotropic-susceptibility-boundary-jets.tex	2040	2069	Sharp complete physical radial remainders
-UISDC.iso:prime-power-arcs	UISDC	anisotropic-susceptibility-boundary-jets.tex	2131	2151	iso:prime-power-arcs
-UISDC.neg:new:indicator	UISDC	anisotropic-susceptibility-boundary-jets.tex	2277	2298	Exact full-index indicator
-UISDC.neg:new:transport	UISDC	anisotropic-susceptibility-boundary-jets.tex	2758	2769	Analytic coordinate and factor transport
-UISDC.da:new:separant	UISDC	anisotropic-susceptibility-boundary-jets.tex	2813	2820	Separant criterion
-UISDC.da:radial	UISDC	anisotropic-susceptibility-boundary-jets.tex	2938	2945	The radial derivation
-UISDC.lem:analytic-det	UISDC	anisotropic-susceptibility-boundary-jets.tex	2979	2996	A pointwise bound for the complete pair product
-UISDC.lem:gaussian-period	UISDC	anisotropic-susceptibility-boundary-jets.tex	3072	3092	Periods at fixed total momentum
-UISDC.p:transfer	UISDC	anisotropic-susceptibility-boundary-jets.tex	3132	3162	Derivatives of a transfer sum
-UISDC.lem:local-period	UISDC	anisotropic-susceptibility-boundary-jets.tex	3195	3226	A scalar integral for a fixed collision
-UISDC.near-endpoints	UISDC	anisotropic-susceptibility-boundary-jets.tex	1248	1286	Quantitative single-particle tails, HT origin and LT exterior asymptotics
-UISDC.shell-grouping	UISDC	anisotropic-susceptibility-boundary-jets.tex	1620	1699	Directional grouping, Fejer gain, derivative budget after summation
-UISDC.odd-orientation	UISDC	anisotropic-susceptibility-boundary-jets.tex	1875	1894	Constraint after shifting all angles; even-edge periods and negative odd regularity
-UISDC.radial-constants	UISDC	anisotropic-susceptibility-boundary-jets.tex	2040	2128	Physical measure amplitudes, integration constants, nonzero terms and sharp moduli
-UISDC.primitive-orders	UISDC	anisotropic-susceptibility-boundary-jets.tex	2131	2152	All admissible primitive orders d, arc density, derivative order versus arc length
-UISDC.residue-pair	UISDC	anisotropic-susceptibility-boundary-jets.tex	2451	2529	Two nearest odd windings, concentration and error
-UISDC.fourth-moment	UISDC	anisotropic-susceptibility-boundary-jets.tex	2530	2574	Fourth angular moment with the Vandermonde weight
-UISDC.beta-comparison	UISDC	anisotropic-susceptibility-boundary-jets.tex	2573	2646	Actual residue, beta periods and common phase
-UISDC.all-index	UISDC	anisotropic-susceptibility-boundary-jets.tex	2662	2690	All-j upper bound with compact-family uniformity
-UISDC.same-sequence	UISDC	anisotropic-susceptibility-boundary-jets.tex	2691	2750	Selected j_n, neighbour gaps, same-subsequence complex amplitude and root asymptotic
-UISDC.physical-transport	UISDC	anisotropic-susceptibility-boundary-jets.tex	2752	2801	Analytic units and nonramified changes; coefficient and indicator transport
-ISO.revised:real-site	ISO	isotropic-susceptibility.tex	136	143	The short manuscript's own site bound upgrades ordered partial sums to HasSum, and the isotropic periodic/plus theorem identifies each plus-box limit.
-ISO.revised:finite-field	ISO	isotropic-susceptibility.tex	537	543	Conditional finite-volume order and the zero-field centered covariance.
-ISO.revised:right-slope	ISO	isotropic-susceptibility.tex	545	572	Pin release supplies the upper secant. Finite tilts and exhaustion give the matching lower right derivative.
-ISO.revised:left-slope	ISO	isotropic-susceptibility.tex	574	582	Spin reversal changes the boundary. The negative local tilt and reversed order squeeze give the left derivative.
-ISO.revised:main	ISO	isotropic-susceptibility.tex	72	84	Site expansion, magnetic response and the main theorem from the three real-variable inputs.
-UISDC.revised:periodic	UISDC	anisotropic-susceptibility-boundary-jets.tex	1091	1126	Periodic rectangular moments, ordered plane formula and absolute summability. The independent-circle estimate identifies the vacuum at large distance.
-UISDC.revised:states	UISDC	anisotropic-susceptibility-boundary-jets.tex	1128	1151	Two-spin evenness and successive length, width and box limits identify one state simultaneously for all displacements.
-UISDC.revised:magnetization	UISDC	anisotropic-susceptibility-boundary-jets.tex	1153	1162	Uniqueness of the axial limit identifies the square of the plus-box mean with the vacuum.
-UISDC.revised:main	UISDC	anisotropic-susceptibility-boundary-jets.tex	223	315	All eight conclusions from the real-variable inputs, with every first tail index and the local magnetic-field germs in s.
-UISDC.revised:field-left	UISDC	anisotropic-susceptibility-boundary-jets.tex	1314	1329	The full HT derivative uses a signed squeeze. The LT derivative is one-sided.
-UISDC.revised:factor-measurability	UISDC	anisotropic-susceptibility-boundary-jets.tex	3142	3171	General transfer estimate and construction of all hypotheses on the physical collar. The angle restriction precedes completion.
-UISDC.revised:cutoff	UISDC	anisotropic-susceptibility-boundary-jets.tex	3204	3235	Cutoff replacement preserves all parameter values and the fixed-collision asymptotics.
-UISDC.thm:unified/vi.all-first-indices	UISDC	anisotropic-susceptibility-boundary-jets.tex	265	286	All first tail indices n ≥ 2 on either regular collar, isotropic edge derivatives and finite physical jets.
-UISDC.edge:new:budget.all-first-indices	UISDC	anisotropic-susceptibility-boundary-jets.tex	1402	1428	Same-parity noncollinear boundary derivatives and continuity moduli, starting at every n ≥ 2.
-UISDC.thm:unified/viii.physical-s	UISDC	anisotropic-susceptibility-boundary-jets.tex	305	313	Rational differential transcendence in the physical variables, including both local isotropic magnetic-field germs in s.
+index	paper	TeX	first	last	title	TeX_slice_sha256
+1	isotropic	isotropic-susceptibility.tex	51	81	Physical phases, the energy field and the full lattice sum	c8f224cd0563d8c7afc364e4d5dad938d8eacdb1d00c9a41f61329f5655da99a
+2	isotropic	isotropic-susceptibility.tex	82	89	Main theorem	9aa6f2634322e24740f0c6e7b3a519c4fd5580c3432521044b4a1f84df161548
+3	isotropic	isotropic-susceptibility.tex	91	113	Energy coordinates, normalization and particle parity	162ccd055fc924a13e6c31f36f6bf485e02fa13454656c3a1361a5d32047d1a5
+4	isotropic	isotropic-susceptibility.tex	114	170	Unit fugacity, angular kernel and boundary conditions	8edf85dd9b37fa32d505548358ce20b5a7e7c6a2195e81f182712911c7712e72
+5	isotropic	isotropic-susceptibility.tex	171	182	Pair product on a common contour	4d8a00d768c8121ea19d2120f88b97b9ed8f191d1c5240329baa1240da705870
+6	isotropic	isotropic-susceptibility.tex	183	280	Summation order, lattice symmetries and the origin	a0cbea6f773a4d2153a3815d4be468673b424439446efa19be9fb88cdf10eba9
+7	isotropic	isotropic-susceptibility.tex	304	314	Decay on an angular graph	5c2fcb42e608a22bb94314ff2ba5aa634609156e751188fb3fbde22e649c660f
+8	isotropic	isotropic-susceptibility.tex	356	369	Denominators on the deformed contour	169b3df2034d52414a03754953a0b01741139bcd5ad510a41139d29c7594baaf
+9	isotropic	isotropic-susceptibility.tex	401	413	Site derivatives and the high-particle tail	b917d5bf81f79f92346f1b46db7229b334d07ca72baa17467f67f9689a18711c
+10	isotropic	isotropic-susceptibility.tex	475	493	Deformation at fixed total angle	cef9f997395a0dfb8d2a148130f3b090568f8cf6ad299a78aa831eba2f8791e3
+11	isotropic	isotropic-susceptibility.tex	494	670	Local expansion, least resonant order, endpoints and angular mass	60db5dd16a2d65725adc2f2579a1637b14b47e902cfa468dc8b8a5576b6ebdd8
+12	isotropic	isotropic-susceptibility.tex	692	719	Leading term at the first resonance	7e74a4e1ec945e2f76544d6439c30b1040cafc446440143245306b1da01e7077
+13	isotropic	isotropic-susceptibility.tex	720	800	Physical direction, amplitude and remainders	de2164cc1c05d9aa583e700090434ee463618056b9bf2cbf1b49e583cb9b100e
+14	isotropic	isotropic-susceptibility.tex	801	825	Density, physical branches and the full series	4ac1555234642da517ab18010c714b1c8fd3308b698472c9a4edbaf1de13c11e
+15	isotropic	isotropic-susceptibility.tex	826	835	One-sided traces of the lower derivatives	011319882489d507af58efd8a605b9b5623e34d33cbcc8470361f80cecd34cba
+16	isotropic	isotropic-susceptibility.tex	836	902	Boundary traces, the separant and rational coefficients	844b479e8c25813522a48c3a2d0d77b7a2cff2fc893464ca6bcb8a9d880c471d
+17	isotropic	isotropic-susceptibility.tex	905	953	Finite GHS and the two field derivatives	b290423f660e25eaf10674eac2332e4bcc1a62d7232852850c4c4641f187e320
+18	isotropic	isotropic-susceptibility.tex	954	969	First five-particle resonance and four centers	a5fe25799c2958e02fe1bd6f6c9cc1b05d5bfb56a5fd1c0f9c64ae0d2ef503ed
+19	isotropic	isotropic-susceptibility.tex	971	990	Gaussian constants at odd orders	de7f783d6a941f10618b7260eb05db29970d06f45d3735811b15f04064b28b2f
+20	isotropic	isotropic-susceptibility.tex	992	1009	Logarithmic coefficient for the five-particle term and full sum	817a3815fde3fd7a49dd3b1ff33e740746d328ec2c3cb3a94a9072d4f5bac9fb
+21	isotropic	isotropic-susceptibility.tex	1011	1030	Radial substitution and four equal amplitudes	99879cb964bbcd03cbc12352344b3f368f5cc3d7c6081382143a568bec7a6949
+22	isotropic	isotropic-susceptibility.tex	1032	1042	Physical prefactor, exact amplitude and rounding	935effa163226ade0ffeb188a254a8b5bc353537a4ac0c11a9c8a11aa09355fa
+23	isotropic	isotropic-susceptibility.tex	1043	1057	Lagrange inversion, logarithmic terms and averaging	98abe274849fa6b82f93b35b4c6c3891e5d473063a0411514d3c6c06a06bedda
+24	isotropic	isotropic-susceptibility.tex	1059	1071	Numerical comparison using OEIS A002906 through degree 2043	59dcc4ec3ad86165e8a201df484dbea8a46ed0e413e6ab6fe8459b06eddf5070
+25	anisotropic	anisotropic-susceptibility-boundary-jets.tex	137	221	Lattice, independent couplings, field and continuation	31b55e2ba89222eb979c30b3ddf6125490d1bf6d0a4618382cbc827b8360f57a
+26	anisotropic	anisotropic-susceptibility-boundary-jets.tex	222	314	Theorem 2.1	2a1387546eb080d4727192007faf70cc2bc20e5e8581756e67cc93d5827a6387
+27	anisotropic	anisotropic-susceptibility-boundary-jets.tex	225	229	Coupling domains	8e28dc568b3dfed71541774bd7669cbbe418d3fc342a8781847edebd12324335
+28	anisotropic	anisotropic-susceptibility-boundary-jets.tex	230	234	The physical functions	ca7d735fc6b23bd33bdc0b45356b81152f523090c90ab7201f14d4b4ed82dfc9
+29	anisotropic	anisotropic-susceptibility-boundary-jets.tex	235	242	The joint boundary	2a97f6cbf2f105fe9dbe9e1f90f76b7a8546bf1fa27be25a478fc0309a2913b5
+30	anisotropic	anisotropic-susceptibility-boundary-jets.tex	243	247	Fixed anisotropy	29df19169d146ea96c7fbd0f59ed31781817601ad2327b8a60dda53b297f8468
+31	anisotropic	anisotropic-susceptibility-boundary-jets.tex	248	263	Equal couplings	e170a158b36faec8342735998d27bda21d3065dea78ccb5dcc4a0387589376dc
+32	anisotropic	anisotropic-susceptibility-boundary-jets.tex	264	285	Boundary derivatives	9c5453569874b568958f9adc67ca00a782422989f05f57e77cb87a6c0be2b9ca
+33	anisotropic	anisotropic-susceptibility-boundary-jets.tex	286	303	Sharp asymptotics	1f39f5027f23d102544a2658c96501659eb8ecad50d16a1a12ed6ffcaf61c98f
+34	anisotropic	anisotropic-susceptibility-boundary-jets.tex	304	312	Differential transcendence	5ffe0a3592e6a0d92835bf8530f35c8fba0de0cf61083710dfe5ae551ded5f97
+35	anisotropic	anisotropic-susceptibility-boundary-jets.tex	338	348	Endpoint incidence determines the spectral frontier	bfb89ccb43be2a43433f112ef920f045497e7c5a72b82965c7861075d83afed5
+36	anisotropic	anisotropic-susceptibility-boundary-jets.tex	381	399	Exact physical domains and branches	69555323c80ec464968d17593c52b153d2be4524c8ac839bdf1f331c9a4ba7f1
+37	anisotropic	anisotropic-susceptibility-boundary-jets.tex	468	474	The whole spectral set	a0d1f9ae6bc2cb2cdc8c49df1413706acf7691e946efb5a7d9567b9d2e6367f9
+38	anisotropic	anisotropic-susceptibility-boundary-jets.tex	497	509	Canonical transfer root	c40646fa509670bc9f25c8286397afdf93337ea1585769c0d048174880419eb1
+39	anisotropic	anisotropic-susceptibility-boundary-jets.tex	525	543	Regular faces, coordinates, and dense phases	93eeed68635cd1b85e015c4bf65bfc380dfd3953edb936b8dc1abb6125b71c06
+40	anisotropic	anisotropic-susceptibility-boundary-jets.tex	601	736	Temperature domains at each positive coupling ratio	ff356b57cdbf6735d4aed7a2789140ceeda1f4a1e040a38fd8e7d407192cf073
+41	anisotropic	anisotropic-susceptibility-boundary-jets.tex	737	745	Regular points on each prescribed line	3b75068a056bb4951a439055a8718b0069e8d6e3deb73cfb996ca4be7339a377
+42	anisotropic	anisotropic-susceptibility-boundary-jets.tex	792	863	Periods, local width and accumulation of finite-volume zeros	edca3516aad1368ea08fca2494b3023dd92082507ef50c7327fe0522d53b00ad
+43	anisotropic	anisotropic-susceptibility-boundary-jets.tex	866	875	Inward deformation and componentwise continuation	fa2765476f9f42bacb3ed142b496cc33e595ac014bea0332a53cdb5e17f5ebec
+44	anisotropic	anisotropic-susceptibility-boundary-jets.tex	904	916	Disk and exterior coordinates	5c4c031dbfcd8a94bbc9f3e5403b89bae0d53c03da4385d5bf24d7a02f2b4765
+45	anisotropic	anisotropic-susceptibility-boundary-jets.tex	959	1023	Physical expansion and the vacuum term	cae19dee691aba98918f8bbeab9532f89816d00ec474c33da5da9542a549e898
+46	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1024	1088	The pair product and the two-circle lattice integral	845567154f6ddcb44aac102b815bfd49b2d05582f4a1c05a8f036bf206f377c4
+47	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1089	1199	Ordered limits, Gibbs states and summation over sites	b599cec1e5b61f991040d47bcbb9f9a2c922e0e95699ab324915f35cc9dac5d9
+48	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1200	1271	Equal couplings, low temperature and the origin	3acee39ae1d64634dacd08aa169b5ff2992733f2e1b00098de6fc420f477bdc6
+49	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1272	1315	Field normalization, phase-dependent derivatives and temperature slices	4299fe45e68af3f59f60743b288c898d99c00ea5b102a7c5fb2ed40769015dd2
+50	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1350	1364	A retained collision block	8b0016b3d77db810b48c2923fa952d553177a7487e70bb4d8e3e5d3935bba016
+51	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1386	1412	Tail derivatives at a noncollinear edge	47798d3b68b66fd944d51622f612d47b31dde1aa68718048e4317a7a0223265a
+52	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1505	1526	Tail derivatives at an isotropic edge	a99ea3d4aa025fe6a0177d9fa92513475b89685c7bfbb6b05b5846ac8b873d48
+53	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1528	1567	Lattice coordinates and grouping by direction	a99340c6a23351b286a86e7f5f56fe971de9eefeb015c69093c4df3814319db6
+54	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1568	1579	Decay on the angular contour	2b7a266df724dbabecd5f3c492e0919e2743e73de93d65d0030c87c57f864ab3
+55	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1683	1691	Summation on a lattice shell	5da939e2d844a92404198c2b904a89d299de442b2ab468f5bd4a6c36c7999de0
+56	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1692	1769	Shell sums, parity tails and moduli of continuity	9fe475e0e15fae78fbb79eaffb53308e59ae44c937beb695b01b2cf3c498370a
+57	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1789	1797	Deformation with fixed real collision charts	d4582fde68a4fc87027359de3dbadc82b1fd7f14b20b2bfbdb94061ff6bfd0e2
+58	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1995	2006	Complete finite jets	e4b699421fe5c9d0c3085d0fd89348127073a8618a20d735f45731c22b6b53b7
+59	anisotropic	anisotropic-susceptibility-boundary-jets.tex	2047	2072	Full-tail noncancellation at a positive edge	a5ec799d3d2831fbd3e87151eb78de1472f0695a7610b8017570731a92546606
+60	anisotropic	anisotropic-susceptibility-boundary-jets.tex	2122	2142	Exchange of axes, conjugation and the two negative edges	49e68bc5d545e6c769b8c724dca7edd419bb439952bddcdbd551eef70327c417
+61	anisotropic	anisotropic-susceptibility-boundary-jets.tex	2165	2174	The first equality resonance	6aafae65891cd515a03f5013873d1abcd01942a22911e3c1f5a1aabbf1cca75e
+62	anisotropic	anisotropic-susceptibility-boundary-jets.tex	2223	2237	A sharp first-particle period	ec5895ee8d7c4aefcf1fd92b1956511d2ba4740062d19044482ab5c64de69fa2
+63	anisotropic	anisotropic-susceptibility-boundary-jets.tex	2238	2312	Physical measure, integral constants and errors	419e73049112feeb5137831f065fc20d7103e632381647c9e14e6c15caf6a5b4
+64	anisotropic	anisotropic-susceptibility-boundary-jets.tex	2313	2342	Sharp radial remainders for the reduced susceptibility	71ac772aed4262fa6829273aa33b398847e0bebf2a9b6514df2c8ba6fac53880
+65	anisotropic	anisotropic-susceptibility-boundary-jets.tex	2404	2424	The first diagonal resonance	9729bfe487343631d32e10ee888483a26f3e0af367500f1645da761b82c4813b
+66	anisotropic	anisotropic-susceptibility-boundary-jets.tex	2425	2507	Primitive orders, density and arc length	dbcd7bd37934f1b3e5cfc5caa91948d12b72b77e2af3725893db3545fa4b1733
+67	anisotropic	anisotropic-susceptibility-boundary-jets.tex	2550	2571	Exact full-index indicator	a780d663a50e2a183e0080323727cf26e06c82015cb843367f75acf40a081767
+68	anisotropic	anisotropic-susceptibility-boundary-jets.tex	2582	2748	Traces, pole decomposition, windings and uniform bounds	0cb9c06b183ae6febc13723e2b42b2ee33c3edebfe7ad808a4dd341847b364a4
+69	anisotropic	anisotropic-susceptibility-boundary-jets.tex	2749	2898	Fourth moment of the Vandermonde determinant, complex beta integral and residues	2cfcd2401cd184b0b7603b9898111fb1178282af90c38efd9b1b7c27fb4fa962
+70	anisotropic	anisotropic-susceptibility-boundary-jets.tex	2899	2909	The two nearest windings	a50af8a616ec3824239a37752d7313a9970c006841c34775bbfc300ceed729cf
+71	anisotropic	anisotropic-susceptibility-boundary-jets.tex	2977	3031	Upper envelope and model amplitude	289609401a94986edc564ba07ed8ceaedf55e4f2fb0afbd0add7bc6ff2a2dbaf
+72	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3032	3044	A dominant particle number	547a24df5c607140be4f17484ef9ed202e95d7d29856eb477d1979778dcf64b3
+73	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3045	3142	Complex remainders, phase and lower bound on the same subsequence	d5d97ff41b4a90c66fedccd2caa835e13728138bd955925f67f7d23057c0335a
+74	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3149	3160	Analytic coordinate and factor transport	89a94a58210e0012d7d3eed2d5797ca83a1c2c6117eff0937ba8bf70f387f615
+75	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3161	3193	Unramified changes of variable, prefactors and zero radius	0b3ca3af5253fa49886e23b1e368adc5f21f88167a5387cb08e1d887ea9c4cef
+76	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3204	3211	Separant criterion	226ae9d5c2abc6de80fc8fbe53b80503e7a0bb23e12f876c428a316b88c40781
+77	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3246	3349	Assembly of the physical germs and the main theorem	b13ace78b8fb02b79098e39e3d8e02d27c016cee4ecfe7a0e8eafdeb3353acba
+78	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3350	3357	The radial derivation	3b51c01b472d1df5b83a790fb051c51cf32811f3d1f8ad108858bd07998d5184
+79	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3358	3391	Radial derivatives and physical normalization	33791528ccbb800780340297d7f162bcc46fb60bd8c5ced20e9e6b4648f932b9
+80	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3410	3427	A pointwise bound for the complete pair product	15547d957e41649960804d4cfa936259c50156e0146edd6796b6a9c4270a8b8d
+81	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3553	3573	Periods at fixed total momentum	2d350bc4efdafa32362d874a41083ad96293955e35a38488793f62a64838a2b5
+82	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3613	3643	Derivatives of a transfer sum	c583997fbb423f95354ab37646f7257bae036d5613e1b076353e2c09f60779b2
+83	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3676	3707	A scalar integral for a fixed collision	8c35e3faf0343d7ef323ae544728a8276721bb2ca37aeb4e44efd9292a9aaaec
+S01	isotropic	isotropic-susceptibility.tex	281	302	Real phase, exterior branch and piecewise linear contour	5b0ce792bb9c6278dae03401bbe59e0073ff056c2d991dcab9d4f5e0b925755c
+S02	isotropic	isotropic-susceptibility.tex	466	473	Fixed total angle and the one-particle case	6bc562180ede6e8a9da454248fa87c8e353a291798e89bb3ea27e4187b3fb831
+S03	isotropic	isotropic-susceptibility.tex	671	691	Density of the two parity grids and endpoint exclusion	fecfba09859446e6b0972fc2b927e16d74b8d84ce445cc5228568839ef2f6913
+S04	anisotropic	anisotropic-susceptibility-boundary-jets.tex	778	782	Endpoint signs in each phase	e0d27bc2eeface1bf90587f8efbf5198d5154d8b75c2954ad543eee8679e8836
+S05	anisotropic	anisotropic-susceptibility-boundary-jets.tex	782	790	Complex parameter chart and uniform derivative bounds	4ca76c5aea292a080efc582d9ff18dee74da97cd24e4d23c180f4d47333693b2
+S06	anisotropic	anisotropic-susceptibility-boundary-jets.tex	792	807	Quadratic spectral width and fourth-order remainder	02f342ba042a7f905439d2627a5b8bc5fe024e832847eee94deb3fef35071ab4
+S07	anisotropic	anisotropic-susceptibility-boundary-jets.tex	808	818	Imaginary axis, double zeros and periods	3e472c2de95057cccb599d01b1816fc145e39d08ebb59612b5ff35b40cba71f1
+S08	anisotropic	anisotropic-susceptibility-boundary-jets.tex	819	830	Finite spectral zeros for both parities	da9bb4fd6346edcef15f68f85a97ec645f4ede0e014b71ab6651d184f42fdb17
+S09	anisotropic	anisotropic-susceptibility-boundary-jets.tex	831	850	Principal root in the high-temperature lens and displacement at the negative endpoint	c6ab5b56490e616f8d4e14833d082dd114e3d3bb27659fef212d9b83715ff95c
+S10	anisotropic	anisotropic-susceptibility-boundary-jets.tex	851	862	Collinearity criterion away from the imaginary axis	a48009a815f6cbf6a711a9d798394201f52c7e7154179f53dd9c3d5ca6095dfc
+S11	anisotropic	anisotropic-susceptibility-boundary-jets.tex	896	902	Detours in the unramified Riemann domain	19896ee20bbe2f87cf294a31dfb6a0dc82bfa45c7d8eb2118523d9f10355da1e
+S12	anisotropic	anisotropic-susceptibility-boundary-jets.tex	947	957	Low-temperature descent, branch values and energy factor	9cddccbf86db8e239d6a79312d084dbf4e2d53637b9c8d307e717e1c572b62c8
+S13	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1316	1348	Noncollinear endpoint and physical power	8868a4abd549d8b488ef7616b534b1474109fd9b73daeb7a76b6e5082cb17fdc
+S14	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1467	1470	Parity tail beyond the first singular order	4c39999927f33504b7f139198fc07df13258c37ac45ed5b024e2137b338d2e19
+S15	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1483	1503	Common sign in the angular constraint and the kernel	99cfa87248c683be2a9e8f041b91f995c34d0767934627c7541512542402e03d
+S16	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1639	1682	Shrinking disks and a retained block in one direction	97c32d452ccb3addd0d6599a20bca7b9527ce2114cf10ffaaa54ff695ec6c97e
+S17	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1683	1716	Fejér grouping of nearby directions	595952e657124c829bc20f7b1b97840ce519fa2e16adc8d16c7ca4abe4bf3cf9
+S18	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1771	1787	Exceptional orders and centers on the real graph	837862f42578cc870e2a7b78f204b58e8841b84e0c9887f41259fd4711dae354
+S19	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1891	1896	Three-particle example at x = 1 with negative sign	0c32de5824e1402f61c9049ca2975b5ce8a5501e2d81e7e0793403f674360d47
+S20	anisotropic	anisotropic-susceptibility-boundary-jets.tex	1974	1994	Continuation without collisions, one particle and reflection	870e5108b32e623b2e6e73500c59df21129185ea188d21378623584d567fc037
+S21	anisotropic	anisotropic-susceptibility-boundary-jets.tex	2022	2045	First finite resonance for prime phases at the positive endpoint	3f01ad948d816d67513c34a037dd88f46c814b1cac07bb0c32bd9630fccb7d2f
+S22	anisotropic	anisotropic-susceptibility-boundary-jets.tex	2143	2163	Off-diagonal prime family and the four angles	9e48ea2fb97e96104a0f4d50f46f4d4003591bcf090bc80cf0176add9deed725
+S23	anisotropic	anisotropic-susceptibility-boundary-jets.tex	2204	2221	Four phases and amplitudes in independent angular coordinates	97fea21b519a6139226c599ed4aa8d11ddd968f63f111303a3f10322ab1029ac
+S24	anisotropic	anisotropic-susceptibility-boundary-jets.tex	2384	2400	Attainment of both moduli by the physical tails	e00a289e8b3c1cd4538ffea925b2622d07b8c5bcacfd730a71ffd7fb75d6379e
+S25	anisotropic	anisotropic-susceptibility-boundary-jets.tex	2508	2548	Angular roots, inward domain and full sum at the negative odd edge	95ca330b3782cd2203b4624f7955a6b4de84d4a5a6467d3129624c4f67660531
+S26	anisotropic	anisotropic-susceptibility-boundary-jets.tex	2961	2975	Nearest windings and the complex model	9f84ec549c11c4185c344a1405857bb2b14bb405b82bdd2c04afb7fbf1f02829
+S27	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3194	3202	Boundary arc chosen for the order of a proposed differential equation	8fe0901c86c84310d3d26639bf3fa682dc9e667489ed2509a56c4d31994de6e6
+S28	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3392	3408	Fixed total angle and normalization of the pair factors	b34eec5eb7baa3298b8de4bc5f9046fc3644efdae1a56b483ec21f2013f642d4
+S29	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3539	3551	Gaussian mass and common translation	b5e4f31c09b7e1f9ce4e86670c3f3ece743926575f2f45fd8d331973f6b68c67
+S30	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3604	3611	All lifts of the momentum plane	d281fb905157f21e07f3f9f6b651c8f56c4e7185f1f5a7ca1c446773d57a3ad3

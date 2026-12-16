@@ -1,0 +1,18 @@
+LinIsing.UISDC.RealSpin.Equality.revised_anisotropic -value-> LinIsing.UISDC.RealPlane.manuscript_from_sources
+LinIsing.UISDC.RealSpin.Equality.revised_anisotropic -value-> LinIsing.UISDC.RealSpin.scalar_expansion -value-> LinIsing.UISDC.RealSpin.Curve.first_limit
+LinIsing.UISDC.RealSpin.Equality.revised_anisotropic -value-> LinIsing.UISDC.RealSpin.scalar_expansion -value-> LinIsing.UISDC.RealSpin.Particles.plane_series
+LinIsing.UISDC.RealSpin.Equality.revised_anisotropic -value-> LinIsing.UISDC.RealSpin.scalar_expansion -value-> LinIsing.UISDC.RealSpin.Particles.positive_series
+LinIsing.UISDC.RealSpin.Equality.revised_anisotropic -value-> LinIsing.UISDC.RealSpin.scalar_expansion
+LinIsing.UISDC.RealSpin.Equality.revised_anisotropic -value-> LinIsing.UISDC.RealSpin.scalar_expansion -value-> LinIsing.UISDC.RealSpin.Particles.plane_series -value-> LinIsing.UISDC.RealSpin.Particles.all_sites -value-> LinIsing.UISDC.RealSpin.Particles.width_limit -value-> LinIsing.UISDC.RealSpin.Particles.cylinder_eq -value-> LinIsing.UISDC.RealSpin.Curve.all_widths
+LinIsing.UISDC.RealSpin.Equality.revised_anisotropic -value-> LinIsing.UISDC.RealSpin.scalar_expansion -value-> LinIsing.UISDC.RealSpin.Particles.plane_series -value-> LinIsing.UISDC.RealSpin.Particles.all_sites -value-> LinIsing.UISDC.RealSpin.Particles.width_limit
+LinIsing.UISDC.RealSpin.Equality.revised_anisotropic -value-> LinIsing.UISDC.RealSpin.scalar_expansion -value-> LinIsing.UISDC.RealSpin.Particles.positive_series -value-> LinIsing.UISDC.RealSpin.Particles.vacuum
+LinIsing.UISDC.RealSpin.Equality.revised_anisotropic -value-> LinIsing.UISDC.RealSpin.Equality.all_sources -value-> LinIsing.UISDC.RealSpin.Four.finite_graph_ghs
+LinIsing.UISDC.RealSpin.Equality.revised_anisotropic -value-> LinIsing.UISDC.RealSpin.Edges.finite_comparison
+LinIsing.UISDC.RealSpin.Equality.revised_anisotropic -value-> LinIsing.UISDC.RealSpin.Equality.boxes_all
+LinIsing.UISDC.RealSpin.Equality.revised_anisotropic -value-> LinIsing.UISDC.RealSpin.Equality.mixture_all
+LinIsing.UISDC.RealSpin.Equality.revised_anisotropic -value-> LinIsing.UISDC.RealSpin.Equality.mixture_all -value-> LinIsing.UISDC.RealSpin.Equality.critical_zero
+LinIsing.UISDC.RealSpin.Equality.revised_anisotropic -value-> LinIsing.UISDC.RealSpin.Equality.mixture_all -value-> LinIsing.UISDC.RealSpin.Equality.original_mixture -value-> LinIsing.UISDC.RealSpin.Equality.all_locals
+LinIsing.UISDC.RealSpin.Equality.revised_anisotropic -value-> LinIsing.UISDC.RealSpin.Equality.all_sources
+LinIsing.UISDC.RealSpin.Equality.revised_anisotropic -value-> LinIsing.UISDC.RealSpin.Equality.via_equilibrium
+LinIsing.UISDC.RealSpin.Equality.revised_anisotropic -value-> LinIsing.UISDC.RealSpin.Equality.boxes_all -value-> LinIsing.UISDC.RealSpin.Plus.state_and_cluster
+LinIsing.UISDC.RealSpin.Equality.revised_anisotropic -value-> LinIsing.UISDC.RealSpin.Equality.mixture_all -value-> LinIsing.UISDC.RealSpin.Equality.original_mixture -value-> LinIsing.UISDC.RealSpin.Equality.all_homogeneous_pairs -value-> LinIsing.UISDC.RealSpin.Equality.Generated.limit -value-> LinIsing.UISDC.RealSpin.Equality.Scheme.edge_limit -value-> LinIsing.UISDC.RealSpin.Equality.Scheme.pressure -value-> LinIsing.UISDC.RealSpin.Equality.pressure_limit

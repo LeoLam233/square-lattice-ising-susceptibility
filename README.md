@@ -2,10 +2,10 @@
 
 Three papers on the full zero-field susceptibility of the square-lattice Ising model in the high- and low-temperature phases. The isotropic and anisotropic boundary papers have independent Lean 4 formalizations.
 
-| Paper | Current manuscript | Lean project (v1.1.0) | Archived preprint (v1.0.0) |
+| Paper | Current manuscript | Lean 4 project | Archived preprint (v1.0.0) |
 | --- | --- | --- | --- |
-| Natural boundary and differential transcendence of the isotropic square-lattice Ising susceptibility | [PDF, 14 pages](isotropic-susceptibility.pdf) · [TeX](isotropic-susceptibility.tex) | [Project](lean/isotropic/) · [Root](lean/isotropic/IsoManuscript.lean) · [Physical theorem](lean/isotropic/IsingCommon/ManuscriptIsotropicResponse.lean#L176) | [10.5281/zenodo.24684773](https://doi.org/10.5281/zenodo.24684773) |
-| Boundary jets of the anisotropic square-lattice Ising susceptibility | [PDF, 49 pages](anisotropic-susceptibility-boundary-jets.pdf) · [TeX](anisotropic-susceptibility-boundary-jets.tex) | [Project](lean/anisotropic/) · [Root](lean/anisotropic/BoundaryJetsManuscript.lean) · [Physical theorem](lean/anisotropic/IsingCommon/ManuscriptPlaneIdentification.lean#L148) | [10.5281/zenodo.24684820](https://doi.org/10.5281/zenodo.24684820) |
+| Natural boundary and differential transcendence of the isotropic square-lattice Ising susceptibility | [PDF, 14 pages](isotropic-susceptibility.pdf) · [TeX](isotropic-susceptibility.tex) | [Project](lean/isotropic/) · [Root](lean/isotropic/IsoManuscript.lean) · [Main theorem](lean/isotropic/IsingCommon/ExactShortComplete.lean#L51) | [10.5281/zenodo.24684773](https://doi.org/10.5281/zenodo.24684773) |
+| Boundary jets of the anisotropic square-lattice Ising susceptibility | [PDF, 49 pages](anisotropic-susceptibility-boundary-jets.pdf) · [TeX](anisotropic-susceptibility-boundary-jets.tex) | [Project](lean/anisotropic/) · [Root](lean/anisotropic/BoundaryJetsManuscript.lean) · [Main theorem](lean/anisotropic/IsingCommon/StateCurrent.lean#L75) | [10.5281/zenodo.24684820](https://doi.org/10.5281/zenodo.24684820) |
 | Mixed Differential-Algebraic Independence of the Full Square-Lattice Ising Susceptibility | [PDF, 9 pages](mixed-ising-susceptibility/mixed_ising_susceptibility.pdf) · [TeX](mixed-ising-susceptibility/mixed_ising_susceptibility.tex) · [Notes](mixed-ising-susceptibility/) | | |
 
 ## Results
@@ -18,9 +18,11 @@ Three papers on the full zero-field susceptibility of the square-lattice Ising m
 
 ## Formalization and reproduction
 
-The [v1.1.0 release](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/tag/v1.1.0) contains the two Lean 4.34.1 projects and the corresponding manuscripts. Each project states its [inputs from the literature](docs/formalization/EXTERNAL_INPUTS.md) as explicit hypotheses. The [coverage notes](docs/formalization/README.md) link the results to their Lean declarations.
+Both formalizations start from finite Ising spin systems. They prove the form-factor expansion, the required Gibbs-state identities and the finite-graph GHS inequality. The two main theorems depend only on `propext`, `Classical.choice` and `Quot.sound`.
 
-[Build and replay the Lean proofs](REPRODUCE.md) · [Verification results](TECHNICAL_VERIFICATION.md)
+The isotropic proof includes the leading singular term in Proposition 6 and the five-particle calculation in Appendix B. The anisotropic proof includes all eight assertions of Theorem 2.1 and the magnetic response in both phases. The formalization notes in the PDFs refer to the earlier [v1.1.0 release](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/tag/v1.1.0).
+
+[Proof overview](docs/formalization/) · [Manuscript passages and Lean declarations](docs/formalization/PASSAGES.md) · [Build and replay](REPRODUCE.md) · [Verification results](TECHNICAL_VERIFICATION.md)
 
 ## Authorship and citation
 

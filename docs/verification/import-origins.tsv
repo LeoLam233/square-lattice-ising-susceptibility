@@ -1,0 +1,13 @@
+name	ISO_module	UISDC_module
+AddHom.mk.congr_simp	Mathlib.Algebra.Module.Submodule.Equiv	Mathlib.Algebra.Module.Equiv.Basic
+ContinuousLinearMap.restrictScalars.congr_simp	Mathlib.Analysis.Complex.Basic	Mathlib.Analysis.Calculus.Deriv.Comp
+DFunLike.coe.hcongr_6	Mathlib.Algebra.Group.Hom.Defs	Mathlib.Logic.Equiv.Defs
+Function.IsFixedPt.eq_1	Mathlib.Order.OmegaCompletePartialOrder	Mathlib.Dynamics.PeriodicPts.Defs
+HasDerivAt.congr_simp	Mathlib.Analysis.Calculus.Deriv.Pow	Mathlib.Analysis.Calculus.Deriv.Add
+HasDerivAtFilter.congr_simp	Mathlib.Analysis.Calculus.Deriv.Mul	Mathlib.Analysis.Calculus.Deriv.Add
+HasDerivWithinAt.congr_simp	Mathlib.Analysis.Calculus.Deriv.Pow	Mathlib.Analysis.Calculus.Deriv.Add
+LinIsing.ISO.oneBody.eq_1	IsingCommon.ISOCollision	IsingCommon.UISDCLocalGaussianWeight
+LinIsing.ISO.siteGraphCoefficient.eq_1	IsingCommon.ISOSiteDiskBound	IsingCommon.UISDCEqualProofShellBounds
+LinIsing.UISDC.External.realP.eq_1	IsingCommon.RealFiniteNorm	IsingCommon.UISDCEqualProofPhysicalSeed
+LinearMap.mk.congr_simp	Mathlib.Algebra.Module.Submodule.Equiv	Mathlib.Algebra.Module.Equiv.Basic
+Prod.swap.eq_1	Mathlib.NumberTheory.Divisors	Mathlib.Order.Filter.Prod

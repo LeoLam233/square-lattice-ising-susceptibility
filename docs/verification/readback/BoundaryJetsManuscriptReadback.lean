@@ -38,11 +38,12 @@ elab_rules : command
       ("roots", toJson (names.map toString)),
       ("axioms", toJson ((state.axioms.toArray.qsort Name.lt).map toString))]
     out.putStrLn header.compress
+    let cachedModuleNames := env.header.moduleNames
     for n in ordered do
       let some info := env.checked.get.find? n | throwError "Unknown compiled constant {n}"
       let some id := indices[n]? | throwError "Missing index for {n}"
       let origin := match env.getModuleIdxFor? n with
-        | some idx => env.header.moduleNames[idx.toNat]!
+        | some idx => cachedModuleNames[idx.toNat]!
         | none => env.mainModule
       let typeDeps := info.type.getUsedConstantsAsSet
       let valueDeps := match info.value? (allowOpaque := true) with
@@ -6224,4 +6225,6830 @@ run_cmd Lean.logInfo "PAPER_PROOF_END|LinIsing.UISDC.complete_physical_main"
 run_cmd Lean.logInfo "PAPER_PROOF_BEGIN|LinIsing.UISDC.physical_functions"
 #print LinIsing.UISDC.physical_functions
 run_cmd Lean.logInfo "PAPER_PROOF_END|LinIsing.UISDC.physical_functions"
-#paper_dependency_graph "UISDC.graph.jsonl" [BoundaryJets.Appendix.CollisionPeriodDecomposition.amplitude_analytic, BoundaryJets.Appendix.CollisionPeriodDecomposition.amplitude_zero, BoundaryJets.Appendix.collision_angular_stieltjes_reduction, BoundaryJets.Appendix.full_angular_square_profile, BoundaryJets.Appendix.gaussian_period_arbitrary_retention, BoundaryJets.Appendix.local_collision_half_decomposition, BoundaryJets.Appendix.local_collision_integer_decomposition, BoundaryJets.Appendix.local_collision_stieltjes, BoundaryJets.Appendix.local_period, BoundaryJets.Appendix.ordinary_partial_gaussian_integral, BoundaryJets.Differential.exists_analytic_implicit_branch, BoundaryJets.NegativeEdge.entropyPart_step_sharp, BoundaryJets.NegativeEdge.factorial_stirling_remainder_bounds, BoundaryJets.NegativeEdge.manuscript_nearest_saddle_orders, BoundaryJets.NegativeEdge.physical_model_midpoint_bounded, BoundaryJets.Physical.finite_ising_covariance_antitone, BoundaryJets.Physical.finite_ising_covariance_derivative, BoundaryJets.Physical.finite_ising_uniform_concave, BoundaryJets.Physical.finite_ising_uniform_response, BoundaryJets.Physical.finite_ising_uniform_secant_bound, BoundaryJets.Tails.TransferCollarInput.boundaryJet_log_modulus, BoundaryJets.Tails.TransferCollarInput.boundaryJet_sqrt_modulus, BoundaryJets.Tails.TransferCollarInput.continuous_closed_collar_jet, BoundaryJets.Tails.TransferCollarInput.exists_uniform_jet_majorant, BoundaryJets.Tails.TransferCollarInput.fullSum_analytic, BoundaryJets.Tails.TransferCollarInput.lower_boundaryJet_lipschitz, BoundaryJets.Tails.TransferDiskInput.coefficient_jet_explicit, BoundaryJets.Tails.TransferDiskInput.coefficient_norm_local, BoundaryJets.Tails.analyticAt_integral_of_common_bounded_disk, BoundaryJets.Tails.liftedDensity_integral, BoundaryJets.Tails.quantitative_transfer_rate, BoundaryJets.Tails.torus_gaussian_all_lifts, BoundaryJets.Tails.transfer_double_log_modulus, BoundaryJets.Tails.transfer_double_sqrt_modulus, BoundaryJets.Tails.transfer_pseries_summable, IsPreconnected.subset_connectedComponentIn, IsingManuscript.UISDC.Shape.affineCoordinates_total, IsingManuscript.UISDC.Shape.mixedPair_identity, IsingManuscript.UISDC.Shape.pair_squareDifferences, IsingManuscript.UISDC.Shape.quadratic_translate, IsingManuscript.UISDC.Shape.quadratic_translate_centered, IsingManuscript.UISDC.Shape.quarticFlux, IsingManuscript.UISDC.Shape.sum_append_last, IsingManuscript.UISDC.Shape.vandermondeSq_translate, IsingManuscript.UISDC.adjacent_resonant_index_step, IsingManuscript.UISDC.fullBlock_shapeExponent, IsingManuscript.UISDC.highestTailDerivative_spec, IsingManuscript.UISDC.localPeriod_singular_order_gap, IsingManuscript.UISDC.odd_resonant_indices, IsingManuscript.UISDC.radialOrder_admissible_in_higher_tail, IsingManuscript.UISDC.radialOrder_eq_highestTail_add, IsingManuscript.UISDC.shapeExponent_retained_monotone, IsingManuscript.UISDC.sharpTail_exponent_gap, LinIsing.ISO.actual_particle_site_sum, LinIsing.ISO.analytic_product_chain_jet, LinIsing.ISO.angular_taylor_coeffs, LinIsing.ISO.diskRoot_spec, LinIsing.ISO.endpoint_phase_inequality, LinIsing.ISO.iterated_conjugated, LinIsing.ISO.least_relation_exists, LinIsing.ISO.least_separant_germ_nonzero, LinIsing.ISO.order_without_collision_extension, LinIsing.ISO.particle_reflection, LinIsing.ISO.phase_graph_pointwise, LinIsing.ISO.physical_contour_gaps, LinIsing.ISO.physical_phase_estimate, LinIsing.ISO.physical_site_disk_germs, LinIsing.ISO.rational_germ_iff_cleared, LinIsing.ISO.rational_germ_of_polynomial, LinIsing.ISO.schwarz_reflect_zero_trace, LinIsing.ISO.small_particle_bound, LinIsing.ISO.stable_transfer_gap, LinIsing.ISO.torusMean_annular, LinIsing.ISO.torus_physical_residues, LinIsing.ISO.twice_pairCount_add, LinIsing.ManuscriptCauchy.cleared_formula, LinIsing.ManuscriptCauchy.column_degree, LinIsing.ManuscriptCauchy.evaluation_matrix, LinIsing.ManuscriptCauchy.kernel_cauchy, LinIsing.ManuscriptCauchy.reciprocal_step, LinIsing.ManuscriptCauchy.two_alternants, LinIsing.ManuscriptCauchy.two_family_cauchy, LinIsing.ManuscriptContours.all_coordinate_change, LinIsing.ManuscriptContours.angleBox_independent, LinIsing.ManuscriptContours.annular_angle_integral, LinIsing.ManuscriptContours.annular_circle_average, LinIsing.ManuscriptContours.coordinate_change, LinIsing.ManuscriptHadamard.row_bound_by_entry, LinIsing.ManuscriptHadamard.row_hadamard, LinIsing.UISDC.AnalyticDivision.divide_coordinate, LinIsing.UISDC.AnalyticDivision.factor_along_root, LinIsing.UISDC.Angular.pair_eq_sinh, LinIsing.UISDC.Angular.root_of_decaying, LinIsing.UISDC.Beta.radial_integral_positive, LinIsing.UISDC.Beta.slitIntegral_analytic, LinIsing.UISDC.Beta.slitIntegral_differentiableAt, LinIsing.UISDC.Beta.slitIntegral_formula, LinIsing.UISDC.Beta.slit_compact_denominator, LinIsing.UISDC.Branches.high_axis_zeros, LinIsing.UISDC.Branches.low_axis_nonzero, LinIsing.UISDC.Branches.positive_restriction, LinIsing.UISDC.Branches.prefix_analytic, LinIsing.UISDC.Branches.prefix_fourth_power, LinIsing.UISDC.Branches.radicand_in_right_halfplane, LinIsing.UISDC.CircleLogs.analytic_log_submean, LinIsing.UISDC.CircleLogs.deleted_numerator_lower, LinIsing.UISDC.CircleLogs.denominator_mean, LinIsing.UISDC.CircleLogs.numerator_mean, LinIsing.UISDC.CircleLogs.restore_numerators, LinIsing.UISDC.Cluster.absorb_row_gaussian, LinIsing.UISDC.Cluster.angular_row_absorption, LinIsing.UISDC.Cluster.cluster_decay, LinIsing.UISDC.Cluster.complete_all_hadamard, LinIsing.UISDC.Cluster.complete_gaussian, LinIsing.UISDC.Cluster.deleted_root_gaussian, LinIsing.UISDC.Cluster.deletion_on_polydisk, LinIsing.UISDC.Cluster.divided_block_identity, LinIsing.UISDC.Cluster.divided_block_quotient, LinIsing.UISDC.Cluster.manuscript_pair_estimate, LinIsing.UISDC.Cluster.norm_complete_det, LinIsing.UISDC.Cluster.ordinary_complete_gaussian, LinIsing.UISDC.Cluster.ordinary_is_pair_limit, LinIsing.UISDC.Cluster.ordinary_pair_square, LinIsing.UISDC.Cluster.pair_limit_allowed, LinIsing.UISDC.Cluster.physical_pair_estimate, LinIsing.UISDC.Cluster.root_gaussian, LinIsing.UISDC.Cluster.subarray_allowed, LinIsing.UISDC.Cluster.unordered_block, LinIsing.UISDC.Collar.exceptional_grid_value, LinIsing.UISDC.Collar.excluded_head_finite, LinIsing.UISDC.Collar.horizontal_double_derivative, LinIsing.UISDC.Collar.physical_horizontal_tail_derivative, LinIsing.UISDC.Components.chart_agreement, LinIsing.UISDC.Components.dense_obstructions, LinIsing.UISDC.Components.high_frontier_spectral, LinIsing.UISDC.Components.inward_component, LinIsing.UISDC.Components.joint_components, LinIsing.UISDC.Components.joint_dense_obstructions, LinIsing.UISDC.Components.joint_high_inward, LinIsing.UISDC.Components.local_agreement_closure, LinIsing.UISDC.Components.low_frontier_spectral, LinIsing.UISDC.Components.no_unramified_first_exit, LinIsing.UISDC.Components.physical_component, LinIsing.UISDC.Components.real_point_out, LinIsing.UISDC.Components.slice_components, LinIsing.UISDC.Components.slice_dense_obstructions, LinIsing.UISDC.DomainTopology.high_contractible, LinIsing.UISDC.DomainTopology.high_open, LinIsing.UISDC.DomainTopology.high_star, LinIsing.UISDC.DomainTopology.low_contractible, LinIsing.UISDC.DomainTopology.low_open, LinIsing.UISDC.EdgeSymmetry.reflected_prefix, LinIsing.UISDC.EdgeSymmetry.reflected_sites, LinIsing.UISDC.EdgeSymmetry.reflected_susceptibility, LinIsing.UISDC.EdgeSymmetry.swapped_sites, LinIsing.UISDC.EdgeSymmetry.swapped_susceptibility, LinIsing.UISDC.Endpoint.endpoint_mem_spectrum, LinIsing.UISDC.Endpoint.full_endpoint_equivalence, LinIsing.UISDC.Endpoint.positive_incidence, LinIsing.UISDC.EnergyField.energy_field_derivative, LinIsing.UISDC.EnergyField.negative_local_upper, LinIsing.UISDC.EnergyField.physical_plus_right_derivative, LinIsing.UISDC.EnergyField.reflected_plus_order, LinIsing.UISDC.EnergyField.temperature_slice_energy, LinIsing.UISDC.EnergyField.two_sided_from_flip, LinIsing.UISDC.EqualRatio.Fourier.angular_abs_sum_square_le, LinIsing.UISDC.EqualRatio.Fourier.fejerEndpointGroups_card, LinIsing.UISDC.EqualRatio.Fourier.fejerKernel_norm_finite, LinIsing.UISDC.EqualRatio.Fourier.fejerKernel_norm_periodDistance, LinIsing.UISDC.EqualRatio.Fourier.fejerKernel_norm_sine, LinIsing.UISDC.EqualRatio.Fourier.fejerKernel_sine, LinIsing.UISDC.EqualRatio.Fourier.fejer_actual_site_density_group, LinIsing.UISDC.EqualRatio.Fourier.fejer_center_weight_sum, LinIsing.UISDC.EqualRatio.Fourier.fejer_direction_grouping, LinIsing.UISDC.EqualRatio.Fourier.fejer_endpoints_norm_bound, LinIsing.UISDC.EqualRatio.Fourier.fejer_gaussian_localization, LinIsing.UISDC.EqualRatio.Fourier.fejer_periodic_separated_sum, LinIsing.UISDC.EqualRatio.Fourier.fejer_sector_sum_bound, LinIsing.UISDC.EqualRatio.Fourier.graph_density_integrable, LinIsing.UISDC.EqualRatio.Fourier.periodDistance_sine_bound, LinIsing.UISDC.EqualRatio.Fourier.physical_center_weight_sum, LinIsing.UISDC.EqualRatio.Fourier.physical_centers_exist, LinIsing.UISDC.EqualRatio.Fourier.physical_group_graph, LinIsing.UISDC.EqualRatio.Fourier.physical_slope_lipschitz, LinIsing.UISDC.EqualRatio.Fourier.round_phase_mem_transferLiftIndices, LinIsing.UISDC.EqualRatio.Fourier.signed_group_graph, LinIsing.UISDC.EqualRatio.Fourier.stationary_fejer_nat_group_sum, LinIsing.UISDC.EqualRatio.Fourier.stationary_group_phase_separation, LinIsing.UISDC.EqualRatio.Summation.ShellCollarData.boundaryJet_log_modulus, LinIsing.UISDC.EqualRatio.Summation.ShellCollarData.boundaryJet_sqrt_modulus, LinIsing.UISDC.EqualRatio.Summation.ShellCollarData.lower_boundaryJet_lipschitz, LinIsing.UISDC.EqualRatio.Summation.ShellCollarData.particleJet_uniform_gaussian, LinIsing.UISDC.EqualRatio.actual_equal_physical_seeds, LinIsing.UISDC.EqualRatio.actual_graph_density_bound, LinIsing.UISDC.EqualRatio.actual_square_modes, LinIsing.UISDC.EqualRatio.all_signed_square_shells, LinIsing.UISDC.EqualRatio.both_circle_reflection, LinIsing.UISDC.EqualRatio.both_constrained_shifts, LinIsing.UISDC.EqualRatio.both_particle_neg_energy, LinIsing.UISDC.EqualRatio.both_particle_upper_reflection, LinIsing.UISDC.EqualRatio.both_real_identifications, LinIsing.UISDC.EqualRatio.character_radius_sector, LinIsing.UISDC.EqualRatio.common_coefficient, LinIsing.UISDC.EqualRatio.common_density, LinIsing.UISDC.EqualRatio.common_pair, LinIsing.UISDC.EqualRatio.common_root, LinIsing.UISDC.EqualRatio.compact_graph_filled, LinIsing.UISDC.EqualRatio.descended_analytic, LinIsing.UISDC.EqualRatio.diagonal_bond_sum, LinIsing.UISDC.EqualRatio.diagonal_coefficients, LinIsing.UISDC.EqualRatio.diagonal_finite_field, LinIsing.UISDC.EqualRatio.diagonal_finite_pair, LinIsing.UISDC.EqualRatio.diagonal_gibbs_mean, LinIsing.UISDC.EqualRatio.diagonal_published_site, LinIsing.UISDC.EqualRatio.diagonal_spectral_data, LinIsing.UISDC.EqualRatio.energy_field_on_cover, LinIsing.UISDC.EqualRatio.equal_connected_lattice, LinIsing.UISDC.EqualRatio.equal_couplings, LinIsing.UISDC.EqualRatio.equal_particle, LinIsing.UISDC.EqualRatio.equal_radius, LinIsing.UISDC.EqualRatio.equal_real_space_coefficient, LinIsing.UISDC.EqualRatio.equal_regions, LinIsing.UISDC.EqualRatio.equal_temperature_field, LinIsing.UISDC.EqualRatio.exponential_preimage, LinIsing.UISDC.EqualRatio.exterior_cover_fibers, LinIsing.UISDC.EqualRatio.exterior_normalization, LinIsing.UISDC.EqualRatio.exterior_on_physical_line, LinIsing.UISDC.EqualRatio.far_two_density, LinIsing.UISDC.EqualRatio.far_two_integral, LinIsing.UISDC.EqualRatio.field_from_long_input, LinIsing.UISDC.EqualRatio.finite_head_disk, LinIsing.UISDC.EqualRatio.full_budget_moduli, LinIsing.UISDC.EqualRatio.graph_cubature_gaussian, LinIsing.UISDC.EqualRatio.graph_fejer_localization, LinIsing.UISDC.EqualRatio.graph_pair_limit, LinIsing.UISDC.EqualRatio.graph_retained_zeros, LinIsing.UISDC.EqualRatio.graph_site_and_group, LinIsing.UISDC.EqualRatio.high_biholomorphism, LinIsing.UISDC.EqualRatio.high_frontier_norm, LinIsing.UISDC.EqualRatio.isotropic_coefficient_far_bound, LinIsing.UISDC.EqualRatio.isotropic_coefficient_far_isBigO, LinIsing.UISDC.EqualRatio.isotropic_complete_first, LinIsing.UISDC.EqualRatio.isotropic_even_coefficient_reflection, LinIsing.UISDC.EqualRatio.isotropic_far_tail_bound, LinIsing.UISDC.EqualRatio.isotropic_high_eighth_order, LinIsing.UISDC.EqualRatio.isotropic_high_fourth_root_bound, LinIsing.UISDC.EqualRatio.isotropic_high_tail_identity, LinIsing.UISDC.EqualRatio.isotropic_low_even_from_particles, LinIsing.UISDC.EqualRatio.isotropic_low_sixth_from_haar_and_parity, LinIsing.UISDC.EqualRatio.isotropic_low_sixth_order, LinIsing.UISDC.EqualRatio.isotropic_low_tail_identity, LinIsing.UISDC.EqualRatio.lens_onto_disk, LinIsing.UISDC.EqualRatio.literal_shell_four_sides, LinIsing.UISDC.EqualRatio.literal_shell_sector_sum, LinIsing.UISDC.EqualRatio.literal_signed_site_shell, LinIsing.UISDC.EqualRatio.low_covering, LinIsing.UISDC.EqualRatio.manuscript_coefficient, LinIsing.UISDC.EqualRatio.manuscript_equal_cover, LinIsing.UISDC.EqualRatio.manuscript_isotropic_budget, LinIsing.UISDC.EqualRatio.manuscript_low_onsite, LinIsing.UISDC.EqualRatio.normalized_angular_identity, LinIsing.UISDC.EqualRatio.normalized_diagonal_phase, LinIsing.UISDC.EqualRatio.onsite_analytic, LinIsing.UISDC.EqualRatio.onsite_real, LinIsing.UISDC.EqualRatio.origin_all_jets, LinIsing.UISDC.EqualRatio.origin_disk_envelope, LinIsing.UISDC.EqualRatio.origin_particle_taylor, LinIsing.UISDC.EqualRatio.outside_biholomorphism, LinIsing.UISDC.EqualRatio.particle_deck, LinIsing.UISDC.EqualRatio.particle_filter_uniform, LinIsing.UISDC.EqualRatio.physical_equal_forms, LinIsing.UISDC.EqualRatio.physical_equal_universal_cover, LinIsing.UISDC.EqualRatio.physical_high_origin, LinIsing.UISDC.EqualRatio.physical_scalar_analytic_identity, LinIsing.UISDC.EqualRatio.physical_sector_all_jets, LinIsing.UISDC.EqualRatio.physical_sector_disk_envelope, LinIsing.UISDC.EqualRatio.positive_square_modes, LinIsing.UISDC.EqualRatio.published_equal_seed, LinIsing.UISDC.EqualRatio.real_diagonal_origin, LinIsing.UISDC.EqualRatio.real_diagonal_particle, LinIsing.UISDC.EqualRatio.real_disk_extension_locally, LinIsing.UISDC.EqualRatio.real_graph_gaussian_cube_le, LinIsing.UISDC.EqualRatio.real_graph_gaussian_integral, LinIsing.UISDC.EqualRatio.real_reduced_identity, LinIsing.UISDC.EqualRatio.reciprocalLow, LinIsing.UISDC.EqualRatio.reciprocal_low_analytic, LinIsing.UISDC.EqualRatio.reciprocal_low_even, LinIsing.UISDC.EqualRatio.reciprocal_low_even_taylor, LinIsing.UISDC.EqualRatio.reciprocal_low_fourth_bound, LinIsing.UISDC.EqualRatio.reciprocal_low_leading, LinIsing.UISDC.EqualRatio.reciprocal_low_odd_derivative, LinIsing.UISDC.EqualRatio.reciprocal_low_sixth_factorization, LinIsing.UISDC.EqualRatio.reciprocal_low_sixth_from_even_taylor, LinIsing.UISDC.EqualRatio.reciprocal_parity_normal_taylor, LinIsing.UISDC.EqualRatio.reciprocal_two_particle_leading, LinIsing.UISDC.EqualRatio.reflected_energy_jet, LinIsing.UISDC.EqualRatio.shell_cauchy_preserving_height, LinIsing.UISDC.EqualRatio.signed_common_coefficient, LinIsing.UISDC.EqualRatio.signed_common_density, LinIsing.UISDC.EqualRatio.signed_exceptions_eq, LinIsing.UISDC.EqualRatio.signed_fourier_lattice, LinIsing.UISDC.EqualRatio.signed_one_particle, LinIsing.UISDC.EqualRatio.signed_regular_coefficient, LinIsing.UISDC.EqualRatio.sin_sq_full_circle_complex, LinIsing.UISDC.EqualRatio.sinh_fibers, LinIsing.UISDC.EqualRatio.site_eq_sector, LinIsing.UISDC.EqualRatio.squareSidePoint_inj, LinIsing.UISDC.EqualRatio.squareSidePoint_surj, LinIsing.UISDC.EqualRatio.sum_sinh, LinIsing.UISDC.EqualRatio.symmetric_integer_natAbs_sum, LinIsing.UISDC.EqualRatio.twoParticleFactor_second_error, LinIsing.UISDC.EqualRatio.twoParticleHaarMean, LinIsing.UISDC.EqualRatio.two_particle_haar_mean_bound, LinIsing.UISDC.EqualRatio.uniform_graph_filled, LinIsing.UISDC.Euler.clearing_identity, LinIsing.UISDC.Euler.coefficient_fractions_exist, LinIsing.UISDC.Euler.euler_iterate_holomorphic, LinIsing.UISDC.Euler.evaluate_normal_polynomial, LinIsing.UISDC.Euler.evaluate_ordinary_polynomial, LinIsing.UISDC.Euler.flattened_relation_nonzero, LinIsing.UISDC.Euler.fraction_value_independent, LinIsing.UISDC.Euler.line_cleared_of_rational, LinIsing.UISDC.Euler.manuscript_radial_derivation, LinIsing.UISDC.Euler.manuscript_radial_over_fraction_field, LinIsing.UISDC.Euler.normal_polynomial_ne_zero, LinIsing.UISDC.Euler.ordinary_polynomial_ne_zero, LinIsing.UISDC.Euler.ordinary_to_euler_over_rational_field, LinIsing.UISDC.Euler.physical_radial_transcendence, LinIsing.UISDC.Euler.physical_rational_radial, LinIsing.UISDC.Euler.physical_slice_euler, LinIsing.UISDC.Euler.physical_slice_euler_iterates, LinIsing.UISDC.Euler.polynomial_frequently_regular, LinIsing.UISDC.Euler.primitive_identity_on_domain, LinIsing.UISDC.Euler.primitive_identity_on_slice, LinIsing.UISDC.Euler.primitive_normal_polynomial, LinIsing.UISDC.Euler.propagate_radial_polynomial, LinIsing.UISDC.Euler.radial_transcendence_from_fixed_line, LinIsing.UISDC.Euler.rational_radial_from_fixed_line, LinIsing.UISDC.Euler.rational_radial_iff_cleared, LinIsing.UISDC.Euler.rational_radial_impossible, LinIsing.UISDC.Euler.restore_on_prescribed_line, LinIsing.UISDC.Euler.stirling_matrix_det, LinIsing.UISDC.Euler.stirling_matrix_unit, LinIsing.UISDC.Euler.stirling_sum_step, LinIsing.UISDC.Euler.temperature_iterates, LinIsing.UISDC.Euler.temperature_matrix_action, LinIsing.UISDC.Euler.weighted_jet_derivative, LinIsing.UISDC.Euler.weighted_jet_euler, LinIsing.UISDC.Exhaustion.compact_sublevel, LinIsing.UISDC.Exhaustion.coupling_domains, LinIsing.UISDC.Exhaustion.line_submean, LinIsing.UISDC.Exhaustion.physical_pseudoconvex, LinIsing.UISDC.External.ongp_origin, LinIsing.UISDC.External.ongp_plus_onsite, LinIsing.UISDC.External.published_oneBody, LinIsing.UISDC.External.published_pair, LinIsing.UISDC.External.published_root_is_angular, LinIsing.UISDC.External.realW_gt_one, LinIsing.UISDC.FixedJets.all_order_arc_congr, LinIsing.UISDC.FixedJets.all_order_chart_transport, LinIsing.UISDC.FixedJets.all_order_physical_normalization, LinIsing.UISDC.FixedJets.all_upper_jets_reflected, LinIsing.UISDC.FixedJets.arc_from_physical_normalization, LinIsing.UISDC.FixedJets.full_angular_jet_disk, LinIsing.UISDC.FixedJets.manuscript_boundary_derivatives, LinIsing.UISDC.FixedJets.manuscript_finite_physical_jets, LinIsing.UISDC.FixedJets.manuscript_negative_curve_all_orders, LinIsing.UISDC.FixedJets.manuscript_negative_temperature_all_orders, LinIsing.UISDC.FixedJets.manuscript_unequal_temperature_jets, LinIsing.UISDC.FixedJets.manuscript_unified_vi, LinIsing.UISDC.FixedJets.negative_odd_disk, LinIsing.UISDC.FixedJets.negative_upper_physical_data, LinIsing.UISDC.FixedJets.oriented_line_susceptibility, LinIsing.UISDC.FixedJets.physical_chart_transport, LinIsing.UISDC.FixedJets.prime_head_allowed, LinIsing.UISDC.FixedJets.reflect_frontier, LinIsing.UISDC.FixedJets.reflect_represents, LinIsing.UISDC.FixedJets.upper_prescribed_edge, LinIsing.UISDC.Fourth.angularMoment_surface, LinIsing.UISDC.Fourth.angular_test_normalization, LinIsing.UISDC.Fourth.ball_divergence_radial, LinIsing.UISDC.Fourth.binomial_series, LinIsing.UISDC.Fourth.cube_divergence, LinIsing.UISDC.Fourth.div_degree_identity, LinIsing.UISDC.Fourth.divergence_smul, LinIsing.UISDC.Fourth.every_positive_radial_law, LinIsing.UISDC.Fourth.exact_exponential_bound, LinIsing.UISDC.Fourth.exact_moment_recurrence, LinIsing.UISDC.Fourth.large_binomial_bound, LinIsing.UISDC.Fourth.manuscript_exponential_moment, LinIsing.UISDC.Fourth.manuscript_fourth_moment, LinIsing.UISDC.Fourth.moment_divergence_homogeneous, LinIsing.UISDC.Fourth.moment_rising, LinIsing.UISDC.Fourth.moment_surface_flux, LinIsing.UISDC.Fourth.moment_unit_ball_flux, LinIsing.UISDC.Fourth.radial_denominator, LinIsing.UISDC.Fourth.radial_mass_pos, LinIsing.UISDC.Fourth.separated_integral, LinIsing.UISDC.Fourth.simple_moment_recurrence, LinIsing.UISDC.Fourth.sphere_divergence_bound, LinIsing.UISDC.Fourth.surface_moment_inequality, LinIsing.UISDC.Fourth.uniform_exp_bound, LinIsing.UISDC.Fourth.unit_ball_weighted_divergence, LinIsing.UISDC.Fourth.vandermonde_tangent_exact, LinIsing.UISDC.Fourth.weighted_divergence, LinIsing.UISDC.Frontier.frontier_endpoint, LinIsing.UISDC.Frontier.rank_deficient_endpoint, LinIsing.UISDC.Frontier.rank_two_interior, LinIsing.UISDC.Frontier.spectrum_isClosed, LinIsing.UISDC.Gaussian.differential_vandermonde_self, LinIsing.UISDC.Gaussian.gaussian_derivative_determinant, LinIsing.UISDC.Gaussian.integral_mixed_derivative_determinant, LinIsing.UISDC.Gaussian.vandermonde_gaussian_original, LinIsing.UISDC.Gibbs.IntegerShift.centered_contraction, LinIsing.UISDC.Gibbs.IntegerShift.centered_tendsto, LinIsing.UISDC.Gibbs.IntegerShift.projection_test, LinIsing.UISDC.Gibbs.IntegerShift.square_projection, LinIsing.UISDC.Gibbs.all_dlr_same_local_law, LinIsing.UISDC.Gibbs.boundary_energy_decomposition, LinIsing.UISDC.Gibbs.box_as_average, LinIsing.UISDC.Gibbs.box_correlation, LinIsing.UISDC.Gibbs.box_moment_limit, LinIsing.UISDC.Gibbs.box_vector_ae, LinIsing.UISDC.Gibbs.conditional_flip, LinIsing.UISDC.Gibbs.conditional_integrable, LinIsing.UISDC.Gibbs.conditioned_gibbs, LinIsing.UISDC.Gibbs.conditioned_probability, LinIsing.UISDC.Gibbs.coordinate_mean_limit, LinIsing.UISDC.Gibbs.cylinder_limit_of_order, LinIsing.UISDC.Gibbs.cylinder_monotone_comparisons, LinIsing.UISDC.Gibbs.dlr_finite_comparison, LinIsing.UISDC.Gibbs.dlr_local_expectation, LinIsing.UISDC.Gibbs.dlr_local_limit, LinIsing.UISDC.Gibbs.dlr_sandwich, LinIsing.UISDC.Gibbs.eq_of_local_laws, LinIsing.UISDC.Gibbs.event_integral_bound, LinIsing.UISDC.Gibbs.finiteComparison, LinIsing.UISDC.Gibbs.finite_pair_test, LinIsing.UISDC.Gibbs.finite_spin_flip, LinIsing.UISDC.Gibbs.finite_spin_mean, LinIsing.UISDC.Gibbs.gibbs_local_expectation, LinIsing.UISDC.Gibbs.high_dlr_sites, LinIsing.UISDC.Gibbs.high_dlr_unique, LinIsing.UISDC.Gibbs.homogeneousGibbs_iff_zeroFieldDLR, LinIsing.UISDC.Gibbs.homogeneous_state_clustered, LinIsing.UISDC.Gibbs.homogeneous_susceptibility, LinIsing.UISDC.Gibbs.infinite_one_site_bound, LinIsing.UISDC.Gibbs.level_pair_limit, LinIsing.UISDC.Gibbs.monotone_expectation_of_updates, LinIsing.UISDC.Gibbs.moving_coordinate, LinIsing.UISDC.Gibbs.moving_weight, LinIsing.UISDC.Gibbs.nested_coordinate, LinIsing.UISDC.Gibbs.order_from_updates, LinIsing.UISDC.Gibbs.physical_boundary_order, LinIsing.UISDC.Gibbs.physical_conditional_spin, LinIsing.UISDC.Gibbs.physical_local_limit, LinIsing.UISDC.Gibbs.physical_plus_correlation, LinIsing.UISDC.Gibbs.physical_projection, LinIsing.UISDC.Gibbs.physical_series_prefix, LinIsing.UISDC.Gibbs.physical_single_update, LinIsing.UISDC.Gibbs.physical_tail_representative, LinIsing.UISDC.Gibbs.plus_boundaryMean, LinIsing.UISDC.Gibbs.published_box_limit, LinIsing.UISDC.Gibbs.real_site_majorant, LinIsing.UISDC.Gibbs.representative_subsequence, LinIsing.UISDC.Gibbs.represented_second_moment, LinIsing.UISDC.Gibbs.sandwich_local, LinIsing.UISDC.Gibbs.saturated_magnetization, LinIsing.UISDC.Gibbs.shell_error, LinIsing.UISDC.Gibbs.single_site_sandwich, LinIsing.UISDC.Gibbs.spinSplit, LinIsing.UISDC.Gibbs.tail_outside, LinIsing.UISDC.Gibbs.total_gap, LinIsing.UISDC.Gibbs.upper_bound_in_larger_volume, LinIsing.UISDC.Gibbs.zero_magnetization_unique, LinIsing.UISDC.Graph.finite_secant_of_graph_ghs, LinIsing.UISDC.Graph.pin_bond, LinIsing.UISDC.Graph.repeated_fields, LinIsing.UISDC.Graph.simpleGraph_iff_labelled, LinIsing.UISDC.Graph.squareBox_GHS, LinIsing.UISDC.ImplicitSupport.exists_analytic_scalar_root, LinIsing.UISDC.InteriorSite.bilateral_geometric, LinIsing.UISDC.InteriorSite.chosen_site_differentiable, LinIsing.UISDC.InteriorSite.chosen_site_summable, LinIsing.UISDC.InteriorSite.compact_chosen_site, LinIsing.UISDC.InteriorSite.compact_double_site, LinIsing.UISDC.InteriorSite.compact_full_site, LinIsing.UISDC.InteriorSite.compact_global_particle, LinIsing.UISDC.InteriorSite.compact_joint_majorant, LinIsing.UISDC.InteriorSite.compact_mixed_majorant, LinIsing.UISDC.InteriorSite.compact_series_differentiable, LinIsing.UISDC.InteriorSite.cube_measure_real, LinIsing.UISDC.InteriorSite.double_site_independent, LinIsing.UISDC.InteriorSite.double_site_safe_radii_ordered, LinIsing.UISDC.InteriorSite.double_site_swap, LinIsing.UISDC.InteriorSite.fixed_double_site, LinIsing.UISDC.InteriorSite.full_site_differentiable, LinIsing.UISDC.InteriorSite.global_particle_differentiable, LinIsing.UISDC.InteriorSite.mixed_disk_estimate, LinIsing.UISDC.InteriorSite.pair_order, LinIsing.UISDC.InteriorSite.physical_mixed_series, LinIsing.UISDC.InteriorSite.physical_site_clause, LinIsing.UISDC.InteriorSite.physical_zero_jet, LinIsing.UISDC.InteriorSite.safe_circle_gap, LinIsing.UISDC.InteriorSite.scalar_jet_series, LinIsing.UISDC.InteriorSite.second_jet_first_analytic, LinIsing.UISDC.InteriorSite.site_weight_bound, LinIsing.UISDC.InteriorSite.site_weight_differentiable, LinIsing.UISDC.InteriorSite.site_weight_swap, LinIsing.UISDC.InteriorSite.susceptibility_differentiable, LinIsing.UISDC.JointRoot.compact_complex_strip, LinIsing.UISDC.JointRoot.compact_modulus_gap, LinIsing.UISDC.JointRoot.complex_equation_near_real, LinIsing.UISDC.JointRoot.coupling_analytic, LinIsing.UISDC.JointRoot.joint_at_real, LinIsing.UISDC.JointRoot.on_real, LinIsing.UISDC.JointRoot.positive_physical_value, LinIsing.UISDC.Lines.actual_slice_factors, LinIsing.UISDC.Lines.critical_profile, LinIsing.UISDC.Lines.exceptional_locally_finite, LinIsing.UISDC.Lines.first_tip_not_contact, LinIsing.UISDC.Lines.high_interior_positive, LinIsing.UISDC.Lines.high_slice_frontier, LinIsing.UISDC.Lines.high_slice_star, LinIsing.UISDC.Lines.high_tips, LinIsing.UISDC.Lines.joukowski_on_line, LinIsing.UISDC.Lines.line_edge_derivative, LinIsing.UISDC.Lines.line_ratio_derivative, LinIsing.UISDC.Lines.line_transverse_bound, LinIsing.UISDC.Lines.locally_finite_contact_heights, LinIsing.UISDC.Lines.locally_isolated_contacts, LinIsing.UISDC.Lines.low_half_plane, LinIsing.UISDC.Lines.low_profile_bounds, LinIsing.UISDC.Lines.low_slice_frontier, LinIsing.UISDC.Lines.manuscript_prescribed_edges, LinIsing.UISDC.Lines.physical_line_strict, LinIsing.UISDC.Lines.physical_slice_frontier_chart, LinIsing.UISDC.Lines.prescribed_prime_boundary, LinIsing.UISDC.Lines.regular_line_dense, LinIsing.UISDC.Lines.regular_line_prime_chart, LinIsing.UISDC.Lines.regular_off_contacts, LinIsing.UISDC.Lines.same_line_prime_values, LinIsing.UISDC.Lines.signed_inverse_real, LinIsing.UISDC.Lines.signed_profiles_analytic, LinIsing.UISDC.Lines.slice_interior, LinIsing.UISDC.Lines.slice_topology, LinIsing.UISDC.Lines.tip_limits, LinIsing.UISDC.Lines.unit_angular_norm, LinIsing.UISDC.LocalPeriod.cutoff_representative, LinIsing.UISDC.LocalPeriod.exists_analytic_scalar_root, LinIsing.UISDC.LocalPeriod.expansion_axis, LinIsing.UISDC.LocalPeriod.factored_denominator, LinIsing.UISDC.LocalPeriod.implicit_quadratic_pole, LinIsing.UISDC.LocalPeriod.literal_gaussian_value, LinIsing.UISDC.LocalPeriod.literal_period_value, LinIsing.UISDC.LocalPeriod.manuscript_local_period, LinIsing.UISDC.LocalPeriod.quadratic_bound, LinIsing.UISDC.LocalPeriod.quadratic_real, LinIsing.UISDC.LocalPeriod.representative_periods, LinIsing.UISDC.Negative.Transport.all_jets_of_sided_equality, LinIsing.UISDC.Negative.Transport.analytic_coordinate_exact, LinIsing.UISDC.Negative.Transport.analytic_extension_test, LinIsing.UISDC.Negative.Transport.analytic_target_of_local_coordinate, LinIsing.UISDC.Negative.Transport.analytic_unit_exact, LinIsing.UISDC.Negative.Transport.cauchyProduct_analyticTaylorCoefficient, LinIsing.UISDC.Negative.Transport.cauchyProduct_analytic_inverse, LinIsing.UISDC.Negative.Transport.coefficient_initial_segment_envelope, LinIsing.UISDC.Negative.Transport.coefficient_on_shrinking_disk, LinIsing.UISDC.Negative.Transport.collar_half_limits, LinIsing.UISDC.Negative.Transport.composeCoefficients_analytic, LinIsing.UISDC.Negative.Transport.composeCoefficients_inverse, LinIsing.UISDC.Negative.Transport.coordinate_upper, LinIsing.UISDC.Negative.Transport.curve_family_admissible, LinIsing.UISDC.Negative.Transport.curve_produces_family, LinIsing.UISDC.Negative.Transport.edge_energy_coordinate, LinIsing.UISDC.Negative.Transport.energy_field_slice_indicator, LinIsing.UISDC.Negative.Transport.full_reduced_coupling_indicator, LinIsing.UISDC.Negative.Transport.global_odd_from_angular_site, LinIsing.UISDC.Negative.Transport.graph_of_physical_coordinate, LinIsing.UISDC.Negative.Transport.high_radicand_regular, LinIsing.UISDC.Negative.Transport.jetAt_add, LinIsing.UISDC.Negative.Transport.jetAt_comp, LinIsing.UISDC.Negative.Transport.jetAt_mul, LinIsing.UISDC.Negative.Transport.logarithm_in_angular_coefficient, LinIsing.UISDC.Negative.Transport.manuscript_analytic_transport, LinIsing.UISDC.Negative.Transport.manuscript_real_analytic_transport, LinIsing.UISDC.Negative.Transport.negative_family_side, LinIsing.UISDC.Negative.Transport.negative_particle_coupling_energy, LinIsing.UISDC.Negative.Transport.nonramified_coordinate, LinIsing.UISDC.Negative.Transport.odd_normalization_powers, LinIsing.UISDC.Negative.Transport.physical_coordinate_analytics, LinIsing.UISDC.Negative.Transport.physical_coupling_indicator, LinIsing.UISDC.Negative.Transport.physical_curve_obstruction, LinIsing.UISDC.Negative.Transport.physical_high_unit, LinIsing.UISDC.Negative.Transport.physical_negative_half_side, LinIsing.UISDC.Negative.Transport.physical_transport, LinIsing.UISDC.Negative.Transport.preimage_side_neBot, LinIsing.UISDC.Negative.Transport.product_upper, LinIsing.UISDC.Negative.Transport.real_limsup_eq_of_indicator_eq, LinIsing.UISDC.Negative.Transport.sided_analytic_composition, LinIsing.UISDC.Negative.Transport.sided_physical_normalization, LinIsing.UISDC.Negative.Transport.singleton_admissible, LinIsing.UISDC.Negative.Transport.singleton_odd_series, LinIsing.UISDC.Negative.Transport.sum_coupling_from_angular_sites, LinIsing.UISDC.Negative.Transport.transfer_sided_obstruction, LinIsing.UISDC.Negative.Transport.transport_indicator_combined, LinIsing.UISDC.Negative.Transport.truncation_disk_bound, LinIsing.UISDC.Negative.Transport.whole_side_jets_of_collar, LinIsing.UISDC.Negative.Transport.zero_radius_of_positive_indicator, LinIsing.UISDC.Negative.WindingSeries.actual_correction_series, LinIsing.UISDC.Negative.WindingSeries.physical_model_error_from_series, LinIsing.UISDC.Negative.actual_beta_tail_small, LinIsing.UISDC.Negative.actual_middle_winding_pair, LinIsing.UISDC.Negative.actual_nonresonant_kernel, LinIsing.UISDC.Negative.actual_odd_particle_jet_sum, LinIsing.UISDC.Negative.actual_odd_torus_term, LinIsing.UISDC.Negative.actual_pole_region_formula, LinIsing.UISDC.Negative.actual_shortest_winding, LinIsing.UISDC.Negative.actual_winding_reflection, LinIsing.UISDC.Negative.all_index_majorant_log, LinIsing.UISDC.Negative.all_index_physical_bound, LinIsing.UISDC.Negative.all_inward_angular_roots, LinIsing.UISDC.Negative.all_middle_models_upper, LinIsing.UISDC.Negative.all_middle_orders_eventually, LinIsing.UISDC.Negative.all_other_physical_model_mass, LinIsing.UISDC.Negative.all_other_physical_model_mass_window, LinIsing.UISDC.Negative.all_windings_partition, LinIsing.UISDC.Negative.analytic_phase_uniform_estimates, LinIsing.UISDC.Negative.analytic_remainder_discard, LinIsing.UISDC.Negative.analytic_selected_root, LinIsing.UISDC.Negative.angular_cube_volume, LinIsing.UISDC.Negative.angular_exp_perturbation, LinIsing.UISDC.Negative.angular_jet_disk_estimate, LinIsing.UISDC.Negative.angular_log_estimate, LinIsing.UISDC.Negative.angular_product_logs, LinIsing.UISDC.Negative.at_prescribed_coth, LinIsing.UISDC.Negative.auxiliary_cauchy, LinIsing.UISDC.Negative.auxiliary_differentiable, LinIsing.UISDC.Negative.auxiliary_particle_uniform_sum, LinIsing.UISDC.Negative.beta_branch_positive_scale, LinIsing.UISDC.Negative.beta_joint_factor, LinIsing.UISDC.Negative.beta_joint_one, LinIsing.UISDC.Negative.bounded_disk_coefficient, LinIsing.UISDC.Negative.canonical_rough_pole, LinIsing.UISDC.Negative.center_divided_weight, LinIsing.UISDC.Negative.center_gamma_jet, LinIsing.UISDC.Negative.centeredPhaseAverage_deriv_close, LinIsing.UISDC.Negative.centeredPhaseAverage_quadratic_bound, LinIsing.UISDC.Negative.chart_pole_torus_measurable, LinIsing.UISDC.Negative.common_averaged_phase_derivative, LinIsing.UISDC.Negative.common_box_calculus, LinIsing.UISDC.Negative.common_center_jets, LinIsing.UISDC.Negative.common_even_angular_jets, LinIsing.UISDC.Negative.common_even_phase_variation, LinIsing.UISDC.Negative.common_full_phase_expansion, LinIsing.UISDC.Negative.common_holomorphic_pole, LinIsing.UISDC.Negative.common_moving_pole, LinIsing.UISDC.Negative.common_phase_derivative_ratio, LinIsing.UISDC.Negative.common_phase_scalar_estimates, LinIsing.UISDC.Negative.common_physical_angular_log, LinIsing.UISDC.Negative.common_physical_anisotropy_log, LinIsing.UISDC.Negative.common_physical_center_residue, LinIsing.UISDC.Negative.common_physical_derivative_log, LinIsing.UISDC.Negative.common_physical_moving_density, LinIsing.UISDC.Negative.common_physical_phase_moment, LinIsing.UISDC.Negative.common_physical_residue_log, LinIsing.UISDC.Negative.common_sharp_moving_pole, LinIsing.UISDC.Negative.common_weighted_taylor, LinIsing.UISDC.Negative.compact_chart_imaginary_margin, LinIsing.UISDC.Negative.compact_neutral_model_upper, LinIsing.UISDC.Negative.compact_parameter_jet_upper, LinIsing.UISDC.Negative.compact_physical_jet_upper, LinIsing.UISDC.Negative.compact_winding_moduli, LinIsing.UISDC.Negative.complete_integrand_eq_weight, LinIsing.UISDC.Negative.complete_jet_on_prescribed_sequence, LinIsing.UISDC.Negative.component_forces_zero_type, LinIsing.UISDC.Negative.density_gaussian_log, LinIsing.UISDC.Negative.discard_exponents, LinIsing.UISDC.Negative.discarded_relative_to_selected, LinIsing.UISDC.Negative.discarded_sum_bound, LinIsing.UISDC.Negative.doubled_gaussian_scale, LinIsing.UISDC.Negative.doubled_physical_beta_model, LinIsing.UISDC.Negative.factorial_product_stirling, LinIsing.UISDC.Negative.first_two_winding_integrals, LinIsing.UISDC.Negative.fixed_free_integral_holomorphic, LinIsing.UISDC.Negative.free_integral_is_physical, LinIsing.UISDC.Negative.free_kernel_analytic_at_center, LinIsing.UISDC.Negative.free_kernel_is_physical, LinIsing.UISDC.Negative.full_model_amplitude, LinIsing.UISDC.Negative.full_prescribed_coefficient, LinIsing.UISDC.Negative.gamma_particle_model_midpoint, LinIsing.UISDC.Negative.gaussian_on_coefficient_range, LinIsing.UISDC.Negative.half_gaussian_maximum, LinIsing.UISDC.Negative.hessian_close_uniform, LinIsing.UISDC.Negative.hessian_real_bounds, LinIsing.UISDC.Negative.higher_winding_log_margin, LinIsing.UISDC.Negative.independentHalfTurn_preserving, LinIsing.UISDC.Negative.integer_gamma_cost, LinIsing.UISDC.Negative.integral_all_coefficients, LinIsing.UISDC.Negative.left_grid_chain, LinIsing.UISDC.Negative.left_midpoint_loss, LinIsing.UISDC.Negative.linear_rouche, LinIsing.UISDC.Negative.local_inward_angular_disk, LinIsing.UISDC.Negative.log_gamma_shift, LinIsing.UISDC.Negative.loss_moment_bounds, LinIsing.UISDC.Negative.matched_winding_densities, LinIsing.UISDC.Negative.middle_window_scales, LinIsing.UISDC.Negative.moving_pole_taylor_bound, LinIsing.UISDC.Negative.negative_real_ray_enters, LinIsing.UISDC.Negative.negative_winding_angles, LinIsing.UISDC.Negative.neutral_expansion_cost, LinIsing.UISDC.Negative.neutral_log_expansion, LinIsing.UISDC.Negative.neutral_model_log_cost, LinIsing.UISDC.Negative.neutral_winding_comparison, LinIsing.UISDC.Negative.nonresonant_integer_distance, LinIsing.UISDC.Negative.normalization_norm, LinIsing.UISDC.Negative.off_center_ratio_bound, LinIsing.UISDC.Negative.only_selected_winding, LinIsing.UISDC.Negative.oriented_pole_coefficient, LinIsing.UISDC.Negative.original_pole_windings, LinIsing.UISDC.Negative.other_models_on_grid, LinIsing.UISDC.Negative.paired_linear_cancellation, LinIsing.UISDC.Negative.paired_log_residual, LinIsing.UISDC.Negative.parameter_series_differentiable, LinIsing.UISDC.Negative.particle_parameter_jet_holomorphic, LinIsing.UISDC.Negative.phase_from_complex_loss, LinIsing.UISDC.Negative.physical_adjacent_model_midpoint, LinIsing.UISDC.Negative.physical_all_j_individual, LinIsing.UISDC.Negative.physical_angular_log, LinIsing.UISDC.Negative.physical_angular_pair_limit, LinIsing.UISDC.Negative.physical_anisotropy_log, LinIsing.UISDC.Negative.physical_auxiliary_particle_estimate, LinIsing.UISDC.Negative.physical_auxiliary_particle_series, LinIsing.UISDC.Negative.physical_beta_majorant_cost_uniform, LinIsing.UISDC.Negative.physical_beta_ratio, LinIsing.UISDC.Negative.physical_beta_value, LinIsing.UISDC.Negative.physical_borel_pole_kernel, LinIsing.UISDC.Negative.physical_boundary_jet_series, LinIsing.UISDC.Negative.physical_center_jets, LinIsing.UISDC.Negative.physical_center_residue, LinIsing.UISDC.Negative.physical_component_jet_bound, LinIsing.UISDC.Negative.physical_derivative_log, LinIsing.UISDC.Negative.physical_discarded_modes, LinIsing.UISDC.Negative.physical_far_kernel, LinIsing.UISDC.Negative.physical_first_winding_beta, LinIsing.UISDC.Negative.physical_first_winding_beta_cutoff, LinIsing.UISDC.Negative.physical_full_middle_estimate, LinIsing.UISDC.Negative.physical_full_pole_expansion, LinIsing.UISDC.Negative.physical_global_dispersion, LinIsing.UISDC.Negative.physical_higher_windings, LinIsing.UISDC.Negative.physical_holomorphic_pole, LinIsing.UISDC.Negative.physical_indicator_individual, LinIsing.UISDC.Negative.physical_integrated_pole, LinIsing.UISDC.Negative.physical_inward_damping, LinIsing.UISDC.Negative.physical_inward_disks, LinIsing.UISDC.Negative.physical_inward_holomorphy, LinIsing.UISDC.Negative.physical_log_model, LinIsing.UISDC.Negative.physical_model_eventually_ne_zero, LinIsing.UISDC.Negative.physical_model_integer_identification, LinIsing.UISDC.Negative.physical_model_real_part, LinIsing.UISDC.Negative.physical_moving_density, LinIsing.UISDC.Negative.physical_moving_pole, LinIsing.UISDC.Negative.physical_negative_gaussian, LinIsing.UISDC.Negative.physical_negative_indicator, LinIsing.UISDC.Negative.physical_no_component_extension, LinIsing.UISDC.Negative.physical_parameter_series, LinIsing.UISDC.Negative.physical_particle_angular_coefficients, LinIsing.UISDC.Negative.physical_particle_jet_estimate, LinIsing.UISDC.Negative.physical_phase_moment, LinIsing.UISDC.Negative.physical_pointwise_extraction, LinIsing.UISDC.Negative.physical_radial_angular_law, LinIsing.UISDC.Negative.physical_radial_error, LinIsing.UISDC.Negative.physical_radial_size, LinIsing.UISDC.Negative.physical_residue_log_at_root, LinIsing.UISDC.Negative.physical_resonant_kernel_split, LinIsing.UISDC.Negative.physical_resonant_reindex, LinIsing.UISDC.Negative.physical_resonant_winding_formula, LinIsing.UISDC.Negative.physical_rough_factor, LinIsing.UISDC.Negative.physical_rough_pole_size, LinIsing.UISDC.Negative.physical_rough_residue, LinIsing.UISDC.Negative.physical_rough_rouche_circle, LinIsing.UISDC.Negative.physical_same_sequence, LinIsing.UISDC.Negative.physical_scalar_origin, LinIsing.UISDC.Negative.physical_selected_kernel, LinIsing.UISDC.Negative.physical_sharp_moving_pole, LinIsing.UISDC.Negative.physical_short_rotated, LinIsing.UISDC.Negative.physical_taylor_center_jets, LinIsing.UISDC.Negative.physical_torus_measurable, LinIsing.UISDC.Negative.physical_uniform_rough_scalar, LinIsing.UISDC.Negative.physical_upper_root, LinIsing.UISDC.Negative.physical_weighted_taylor, LinIsing.UISDC.Negative.physical_winding_bounds, LinIsing.UISDC.Negative.physical_winding_pair_relative, LinIsing.UISDC.Negative.physical_winding_pair_relative_cutoff, LinIsing.UISDC.Negative.physical_winding_shape, LinIsing.UISDC.Negative.physical_winding_sum, LinIsing.UISDC.Negative.physical_zero_gap_continuation, LinIsing.UISDC.Negative.positive_beta_real_mass, LinIsing.UISDC.Negative.positive_winding_angles, LinIsing.UISDC.Negative.prefactor_integral_powers, LinIsing.UISDC.Negative.prescribed_actual_pole, LinIsing.UISDC.Negative.prescribed_order_on_every_odd_multiple, LinIsing.UISDC.Negative.prescribed_other_mass, LinIsing.UISDC.Negative.prescribed_pair_comparison, LinIsing.UISDC.Negative.prescribed_phase_exp, LinIsing.UISDC.Negative.prescribed_quadratic_loss, LinIsing.UISDC.Negative.prescribed_quadratic_loss_window, LinIsing.UISDC.Negative.prescribed_winding_laurent, LinIsing.UISDC.Negative.quantitative_linear_rouche, LinIsing.UISDC.Negative.radial_scale_bounds, LinIsing.UISDC.Negative.raw_weight_factor, LinIsing.UISDC.Negative.realSlope_hasDerivAt, LinIsing.UISDC.Negative.realSlope_interval, LinIsing.UISDC.Negative.real_density_error, LinIsing.UISDC.Negative.real_pole_separation, LinIsing.UISDC.Negative.real_winding_energy, LinIsing.UISDC.Negative.reflected_winding_field, LinIsing.UISDC.Negative.regular_coth_at_resonance, LinIsing.UISDC.Negative.regular_side_extension, LinIsing.UISDC.Negative.resonant_gap, LinIsing.UISDC.Negative.retained_and_discarded_bound, LinIsing.UISDC.Negative.right_grid_chain, LinIsing.UISDC.Negative.right_midpoint_loss, LinIsing.UISDC.Negative.rouche_zero_location, LinIsing.UISDC.Negative.rough_density_at_root, LinIsing.UISDC.Negative.rough_error_mass, LinIsing.UISDC.Negative.rough_field_tube, LinIsing.UISDC.Negative.rough_log_at_root, LinIsing.UISDC.Negative.rough_loss_pole, LinIsing.UISDC.Negative.rough_spectral_value, LinIsing.UISDC.Negative.saddle_middle_ratio, LinIsing.UISDC.Negative.scalar_family_angular_box, LinIsing.UISDC.Negative.scalar_family_rough_box, LinIsing.UISDC.Negative.schwarz_inner_derivative, LinIsing.UISDC.Negative.selected_log_model_attains, LinIsing.UISDC.Negative.selected_model_indicator, LinIsing.UISDC.Negative.separate_phase_remainder, LinIsing.UISDC.Negative.shape_gamma_stirling, LinIsing.UISDC.Negative.shape_remainder_reduction, LinIsing.UISDC.Negative.sharp_winding_in_any_disk, LinIsing.UISDC.Negative.simple_coth_pole, LinIsing.UISDC.Negative.sineHalfDiv_mul, LinIsing.UISDC.Negative.small_dispersion_norm, LinIsing.UISDC.Negative.small_field_uniform_disk, LinIsing.UISDC.Negative.split_moving_pole, LinIsing.UISDC.Negative.split_unit_windings, LinIsing.UISDC.Negative.summable_gaussian_half_growth, LinIsing.UISDC.Negative.summable_odd_jet_majorant, LinIsing.UISDC.Negative.summed_mode_error, LinIsing.UISDC.Negative.tail_exponential_decay, LinIsing.UISDC.Negative.telescope_grid_loss, LinIsing.UISDC.Negative.torus_winding_integrals, LinIsing.UISDC.Negative.uniform_all_index_bound, LinIsing.UISDC.Negative.uniform_canonical_rough_pole, LinIsing.UISDC.Negative.uniform_center_constants, LinIsing.UISDC.Negative.uniform_chart_log_two_point, LinIsing.UISDC.Negative.uniform_discarded_modes, LinIsing.UISDC.Negative.uniform_full_pole_expansion, LinIsing.UISDC.Negative.uniform_integrated_pole, LinIsing.UISDC.Negative.uniform_nonresonant_kernel, LinIsing.UISDC.Negative.uniform_particle_gradient, LinIsing.UISDC.Negative.uniform_physical_rough_pole_size, LinIsing.UISDC.Negative.uniform_pointwise_extraction, LinIsing.UISDC.Negative.uniform_quotient_difference, LinIsing.UISDC.Negative.uniform_resonant_kernel_split, LinIsing.UISDC.Negative.uniform_resonant_winding_formula, LinIsing.UISDC.Negative.uniform_rough_density_at_root, LinIsing.UISDC.Negative.uniform_rough_error_mass, LinIsing.UISDC.Negative.uniform_rough_field_tube, LinIsing.UISDC.Negative.uniform_rough_log_at_root, LinIsing.UISDC.Negative.uniform_rough_loss_pole, LinIsing.UISDC.Negative.uniform_rough_residue, LinIsing.UISDC.Negative.uniform_rough_rouche_circle, LinIsing.UISDC.Negative.uniform_rough_slope_size, LinIsing.UISDC.Negative.uniform_selected_kernel, LinIsing.UISDC.Negative.uniform_signed_model_cost, LinIsing.UISDC.Negative.uniform_winding_bounds, LinIsing.UISDC.Negative.unit_windings_of_true_coefficient, LinIsing.UISDC.Negative.unwrapped_angle_analytic, LinIsing.UISDC.Negative.unwrapped_real_angles, LinIsing.UISDC.Negative.whole_jet_comparison, LinIsing.UISDC.Negative.winding_ball_moment, LinIsing.UISDC.Negative.winding_beta_moment, LinIsing.UISDC.Negative.winding_count, LinIsing.UISDC.Negative.winding_pole_analytic_at_root, LinIsing.UISDC.Negative.winding_value_eq_zero, LinIsing.UISDC.Negative.zero_section_continuous, LinIsing.UISDC.Noncollinear.actual_positive_cutoff_split, LinIsing.UISDC.Noncollinear.actual_power_is_physical, LinIsing.UISDC.Noncollinear.actual_transfer_source, LinIsing.UISDC.Noncollinear.admissible_head_germ, LinIsing.UISDC.Noncollinear.anisotropy_square_root, LinIsing.UISDC.Noncollinear.beta_square_root_rotation, LinIsing.UISDC.Noncollinear.boundary_pole_forces_resonance, LinIsing.UISDC.Noncollinear.chart_filled_differentiable, LinIsing.UISDC.Noncollinear.closed_coefficient_jets, LinIsing.UISDC.Noncollinear.closed_family_margin, LinIsing.UISDC.Noncollinear.collar_mixed_physical_powers, LinIsing.UISDC.Noncollinear.common_thermal_rectangle, LinIsing.UISDC.Noncollinear.compact_physical_period_limit, LinIsing.UISDC.Noncollinear.compact_root_neighborhood, LinIsing.UISDC.Noncollinear.complete_negative_even, LinIsing.UISDC.Noncollinear.complete_negative_odd_trace, LinIsing.UISDC.Noncollinear.complete_power_identity, LinIsing.UISDC.Noncollinear.complete_scaled_parity_limit, LinIsing.UISDC.Noncollinear.cos_quartic_estimate, LinIsing.UISDC.Noncollinear.directional_cauchy_holomorphic, LinIsing.UISDC.Noncollinear.edge_increment_estimate, LinIsing.UISDC.Noncollinear.eqOn_mixed_jet, LinIsing.UISDC.Noncollinear.eventual_angular_gap, LinIsing.UISDC.Noncollinear.exponential_linear_cost, LinIsing.UISDC.Noncollinear.extended_head_analytic, LinIsing.UISDC.Noncollinear.extended_head_physical, LinIsing.UISDC.Noncollinear.family_branch_region, LinIsing.UISDC.Noncollinear.finite_kernel_regular, LinIsing.UISDC.Noncollinear.finite_trace_sum, LinIsing.UISDC.Noncollinear.folded_jet_majorant, LinIsing.UISDC.Noncollinear.gamma_center, LinIsing.UISDC.Noncollinear.gaussian_radial_scalar, LinIsing.UISDC.Noncollinear.holomorphic_partial, LinIsing.UISDC.Noncollinear.interior_physical_analytic, LinIsing.UISDC.Noncollinear.jets_holomorphic, LinIsing.UISDC.Noncollinear.leading_period_ne_zero, LinIsing.UISDC.Noncollinear.line_derivative_circle, LinIsing.UISDC.Noncollinear.manuscript_noncollinear_budget, LinIsing.UISDC.Noncollinear.manuscript_positive_even_periods, LinIsing.UISDC.Noncollinear.manuscript_retained_block, LinIsing.UISDC.Noncollinear.measured_zero_momentum, LinIsing.UISDC.Noncollinear.mixed_cauchy_holomorphic, LinIsing.UISDC.Noncollinear.mixed_jet_holomorphic, LinIsing.UISDC.Noncollinear.negative_even_particle_limit, LinIsing.UISDC.Noncollinear.noncollinear_budget_all_cutoffs, LinIsing.UISDC.Noncollinear.norm_fderiv_cauchy, LinIsing.UISDC.Noncollinear.normal_physical_powers, LinIsing.UISDC.Noncollinear.numerator_factorization, LinIsing.UISDC.Noncollinear.odd_gamma_disks, LinIsing.UISDC.Noncollinear.odd_particle_disks, LinIsing.UISDC.Noncollinear.original_particle_density, LinIsing.UISDC.Noncollinear.parity_tail_bounded, LinIsing.UISDC.Noncollinear.phaseUnit_analytic, LinIsing.UISDC.Noncollinear.physical_even_power, LinIsing.UISDC.Noncollinear.physical_finite_gap, LinIsing.UISDC.Noncollinear.physical_finite_head_germ, LinIsing.UISDC.Noncollinear.physical_full_head_trace, LinIsing.UISDC.Noncollinear.physical_head_regular_region, LinIsing.UISDC.Noncollinear.physical_interior_jets, LinIsing.UISDC.Noncollinear.physical_kernel_normalization, LinIsing.UISDC.Noncollinear.physical_pair_limit, LinIsing.UISDC.Noncollinear.physical_positive_cutoff, LinIsing.UISDC.Noncollinear.physical_positive_cutoff_jets, LinIsing.UISDC.Noncollinear.physical_positive_cutoff_limit, LinIsing.UISDC.Noncollinear.physical_positive_density, LinIsing.UISDC.Noncollinear.physical_power_budget, LinIsing.UISDC.Noncollinear.physical_rate_laplace, LinIsing.UISDC.Noncollinear.physical_ray_head_tail, LinIsing.UISDC.Noncollinear.physical_scaled_mixed_bound, LinIsing.UISDC.Noncollinear.physical_scaled_uniform_bound, LinIsing.UISDC.Noncollinear.physical_selected_member, LinIsing.UISDC.Noncollinear.physical_shorter_moduli, LinIsing.UISDC.Noncollinear.physical_tail_series, LinIsing.UISDC.Noncollinear.physical_transfer_family, LinIsing.UISDC.Noncollinear.positiveAmplitude_analytic, LinIsing.UISDC.Noncollinear.positiveDenominator_remainder, LinIsing.UISDC.Noncollinear.positive_center_coefficient, LinIsing.UISDC.Noncollinear.positive_center_raw, LinIsing.UISDC.Noncollinear.positive_common_half_plane, LinIsing.UISDC.Noncollinear.positive_cutoff_lower_orders, LinIsing.UISDC.Noncollinear.positive_dispersion_taylor, LinIsing.UISDC.Noncollinear.positive_even_leading_period_rotated, LinIsing.UISDC.Noncollinear.positive_particle_lower_orders, LinIsing.UISDC.Noncollinear.positive_radial_log_scale, LinIsing.UISDC.Noncollinear.positive_ray_half_power, LinIsing.UISDC.Noncollinear.positive_regular_complement, LinIsing.UISDC.Noncollinear.positive_unrestricted_particle_limit, LinIsing.UISDC.Noncollinear.power_identity_on_regular_sheet, LinIsing.UISDC.Noncollinear.power_sum_physical, LinIsing.UISDC.Noncollinear.primary_transfer_exponent, LinIsing.UISDC.Noncollinear.promote_selected_period, LinIsing.UISDC.Noncollinear.radial_cpow_factor, LinIsing.UISDC.Noncollinear.regular_upper_term_vanish, LinIsing.UISDC.Noncollinear.scaled_leibniz, LinIsing.UISDC.Noncollinear.scaled_two_sided, LinIsing.UISDC.Noncollinear.selected_lower_coefficients, LinIsing.UISDC.Noncollinear.selected_positive_lower_scale, LinIsing.UISDC.Noncollinear.signed_inward_damping, LinIsing.UISDC.Noncollinear.sine_pair, LinIsing.UISDC.Noncollinear.true_noncollinear_integral, LinIsing.UISDC.Noncollinear.uniform_compact_holomorphic_family, LinIsing.UISDC.Noncollinear.uniform_filled_block, LinIsing.UISDC.Noncollinear.upper_real_W, LinIsing.UISDC.Orientation.actual_noncollinear_conjugation, LinIsing.UISDC.Orientation.angular_root_conj_upper, LinIsing.UISDC.Orientation.both_physical_orientations, LinIsing.UISDC.Orientation.coefficient_upper_conjugated, LinIsing.UISDC.Orientation.collar_comparison_region, LinIsing.UISDC.Orientation.collar_physical_side, LinIsing.UISDC.Orientation.conjugate_modulus, LinIsing.UISDC.Orientation.conjugate_uniform_limit, LinIsing.UISDC.Orientation.conjugate_uniform_series, LinIsing.UISDC.Orientation.every_negative_regular_face, LinIsing.UISDC.Orientation.lower_actual_jets, LinIsing.UISDC.Orientation.lower_budget, LinIsing.UISDC.Orientation.lower_budget_all_cutoffs, LinIsing.UISDC.Orientation.lower_chart_at, LinIsing.UISDC.Orientation.lower_coeff_mixed, LinIsing.UISDC.Orientation.lower_compact_indicator, LinIsing.UISDC.Orientation.lower_coordinate_transport, LinIsing.UISDC.Orientation.lower_head, LinIsing.UISDC.Orientation.lower_inward_germ, LinIsing.UISDC.Orientation.lower_inward_reflect, LinIsing.UISDC.Orientation.lower_mixed_eq, LinIsing.UISDC.Orientation.lower_negative_domain, LinIsing.UISDC.Orientation.lower_negative_domain_open, LinIsing.UISDC.Orientation.lower_negative_family, LinIsing.UISDC.Orientation.lower_periods, LinIsing.UISDC.Orientation.lower_prescribed_family, LinIsing.UISDC.Orientation.lower_tail_mixed, LinIsing.UISDC.Orientation.manuscript_joint_boundary, LinIsing.UISDC.Orientation.manuscript_sharp_asymptotics, LinIsing.UISDC.Orientation.mirror_collar_admissible, LinIsing.UISDC.Orientation.negative_line_indicators, LinIsing.UISDC.Orientation.negative_physical_indicator, LinIsing.UISDC.Orientation.negative_physical_side, LinIsing.UISDC.Orientation.original_coeff_reflect, LinIsing.UISDC.Orientation.original_tail_reflect, LinIsing.UISDC.Orientation.raw_coefficient_reflect, LinIsing.UISDC.Orientation.raw_full_reflect, LinIsing.UISDC.Orientation.reflected_admissible, LinIsing.UISDC.Orientation.reflected_center_constant, LinIsing.UISDC.Orientation.reflected_collar_parameter, LinIsing.UISDC.Orientation.reflected_log, LinIsing.UISDC.Orientation.reflected_mixed_derivative, LinIsing.UISDC.Orientation.reflected_parameter, LinIsing.UISDC.Orientation.scaled_parameter_reflection, LinIsing.UISDC.Orientation.scaled_reflection, LinIsing.UISDC.Orientation.selected_line_reduced_and_energy, LinIsing.UISDC.Orientation.upper_mixed_jets, LinIsing.UISDC.Periods.affine_beta_integrable, LinIsing.UISDC.Periods.affine_beta_period, LinIsing.UISDC.Periods.affine_radial_density, LinIsing.UISDC.Periods.betaBranchPower_compatible_logs, LinIsing.UISDC.Periods.independent_affine_integral, LinIsing.UISDC.Periods.manuscript_beta_period, LinIsing.UISDC.Periods.manuscript_gaussian_period, LinIsing.UISDC.PhysicalBoundary.actual_coupling_full_sum, LinIsing.UISDC.PhysicalBoundary.angular_factor_unit, LinIsing.UISDC.PhysicalBoundary.full_joint_obstruction, LinIsing.UISDC.PhysicalBoundary.global_even_from_angular_site, LinIsing.UISDC.PhysicalBoundary.manuscript_fixed_ratios, LinIsing.UISDC.PhysicalBoundary.manuscript_joint_boundary, LinIsing.UISDC.PhysicalBoundary.oriented_curve_family, LinIsing.UISDC.PhysicalBoundary.oriented_singleton_admissible, LinIsing.UISDC.PhysicalBoundary.physical_chart_obstruction, LinIsing.UISDC.PhysicalBoundary.positive_physical_chart_limit, LinIsing.UISDC.PhysicalBoundary.positive_transverse_leading, LinIsing.UISDC.PhysicalBoundary.pullback_upper_extension, LinIsing.UISDC.PhysicalBoundary.regular_normal_section, LinIsing.UISDC.PhysicalBoundary.selected_curve_obstruction, LinIsing.UISDC.PhysicalBoundary.selected_face_dense, LinIsing.UISDC.PhysicalBoundary.selected_line_obstructions, LinIsing.UISDC.PhysicalBoundary.upper_transverse_obstruction, LinIsing.UISDC.PhysicalDifferential.all_cleared_germs_of_fixed_boundaries, LinIsing.UISDC.PhysicalDifferential.all_rational_germs_of_fixed_boundaries, LinIsing.UISDC.PhysicalDifferential.manuscript_differential_over_rational_fields, LinIsing.UISDC.PhysicalDifferential.manuscript_differential_transcendence, LinIsing.UISDC.PhysicalDifferential.prescribed_germs_of_fixed_boundaries, LinIsing.UISDC.PhysicalResidues.annulus_root_inside, LinIsing.UISDC.PhysicalResidues.even_fourier_cosine, LinIsing.UISDC.PhysicalResidues.filled_pair_analytic, LinIsing.UISDC.PhysicalResidues.outer_density_site, LinIsing.UISDC.PhysicalResidues.physical_inner_residues, LinIsing.UISDC.PhysicalResidues.physical_real_site, LinIsing.UISDC.PhysicalResidues.power_normalization, LinIsing.UISDC.PhysicalResidues.real_site_unit_contour, LinIsing.UISDC.PhysicalResidues.weighted_pair_factor, LinIsing.UISDC.Profiles.exact_pullbacks, LinIsing.UISDC.Profiles.profileP_bijection, LinIsing.UISDC.Profiles.profileQ_bijection, LinIsing.UISDC.Profiles.profile_deriv_pos, LinIsing.UISDC.Profiles.profile_hasDerivAt, LinIsing.UISDC.Profiles.profile_surjective, LinIsing.UISDC.Quantitative.physical_sharp_asymptotics, LinIsing.UISDC.Radial.Arithmetic.adjacent_prime_family_every_interval, LinIsing.UISDC.Radial.Arithmetic.angle_endpoint_exclusion, LinIsing.UISDC.Radial.Arithmetic.conjugate_endpoint, LinIsing.UISDC.Radial.Arithmetic.crt_excludes_grid, LinIsing.UISDC.Radial.Arithmetic.dense_prime_arc, LinIsing.UISDC.Radial.Arithmetic.first_grid_pair, LinIsing.UISDC.Radial.Arithmetic.four_distinct_angles, LinIsing.UISDC.Radial.Arithmetic.half_trace_independence, LinIsing.UISDC.Radial.Arithmetic.matching_two_traces, LinIsing.UISDC.Radial.Arithmetic.normalizedTrace_primitive_root, LinIsing.UISDC.Radial.Arithmetic.positive_first_resonances, LinIsing.UISDC.Radial.Arithmetic.prime_all_endpoints_excluded, LinIsing.UISDC.Radial.Arithmetic.prime_pair_excludes_nonmultiples, LinIsing.UISDC.Radial.Arithmetic.prime_pair_has_opposite_conjugates, LinIsing.UISDC.Radial.Arithmetic.prime_polynomial_zero, LinIsing.UISDC.Radial.Arithmetic.primitive_real_trace, LinIsing.UISDC.Radial.Arithmetic.smaller_plus_exceptions, LinIsing.UISDC.Radial.Arithmetic.smaller_sums_excluded, LinIsing.UISDC.Radial.Arithmetic.trace_minus_two_both_signs, LinIsing.UISDC.Radial.Arithmetic.twice_p_grid_representative, LinIsing.UISDC.Radial.Chart.actual_full_radial_top, LinIsing.UISDC.Radial.Chart.actual_higher_energy_jets, LinIsing.UISDC.Radial.Chart.actual_higher_radial_jets, LinIsing.UISDC.Radial.Chart.actual_particle_center_sum, LinIsing.UISDC.Radial.Chart.all_four_to_physical, LinIsing.UISDC.Radial.Chart.all_smaller_jets, LinIsing.UISDC.Radial.Chart.analytic_chart_image_open, LinIsing.UISDC.Radial.Chart.avoid_head_events, LinIsing.UISDC.Radial.Chart.blocked_upper_circle, LinIsing.UISDC.Radial.Chart.central_physical_point, LinIsing.UISDC.Radial.Chart.central_sinh_side, LinIsing.UISDC.Radial.Chart.chart_at_regular_temperature, LinIsing.UISDC.Radial.Chart.chart_deformation_on_axis, LinIsing.UISDC.Radial.Chart.chart_permutation, LinIsing.UISDC.Radial.Chart.closed_collar_lipschitz, LinIsing.UISDC.Radial.Chart.compact_real_head_glue, LinIsing.UISDC.Radial.Chart.complex_radial_denominator, LinIsing.UISDC.Radial.Chart.complex_radial_remainder_separated, LinIsing.UISDC.Radial.Chart.complex_tangent_taylor, LinIsing.UISDC.Radial.Chart.core_slices_physical, LinIsing.UISDC.Radial.Chart.disk_in_closed_energy_strip, LinIsing.UISDC.Radial.Chart.energy_amplitude_phase, LinIsing.UISDC.Radial.Chart.energy_chart_transport, LinIsing.UISDC.Radial.Chart.energy_chart_transport_into, LinIsing.UISDC.Radial.Chart.equal_physical_jets, LinIsing.UISDC.Radial.Chart.exterior_particle_germ, LinIsing.UISDC.Radial.Chart.finite_unrotated_periods, LinIsing.UISDC.Radial.Chart.first_to_full_raw, LinIsing.UISDC.Radial.Chart.fixed_sides_box_stokes, LinIsing.UISDC.Radial.Chart.frontier_in_coordinate, LinIsing.UISDC.Radial.Chart.genuine_annular_correction, LinIsing.UISDC.Radial.Chart.genuine_straightened_box, LinIsing.UISDC.Radial.Chart.horizontal_jet_derivative, LinIsing.UISDC.Radial.Chart.horizontal_segment_trace, LinIsing.UISDC.Radial.Chart.isolate_highest_increment, LinIsing.UISDC.Radial.Chart.joint_chart_remainder, LinIsing.UISDC.Radial.Chart.lift_central_sinh, LinIsing.UISDC.Radial.Chart.literal_real_chart, LinIsing.UISDC.Radial.Chart.literal_vertical_chart, LinIsing.UISDC.Radial.Chart.manuscript_complete_energy_jets, LinIsing.UISDC.Radial.Chart.manuscript_equal_s_jets, LinIsing.UISDC.Radial.Chart.manuscript_equal_scalar_boundary, LinIsing.UISDC.Radial.Chart.manuscript_equal_temperature_boundary, LinIsing.UISDC.Radial.Chart.manuscript_equal_temperature_jets, LinIsing.UISDC.Radial.Chart.manuscript_interval_traces, LinIsing.UISDC.Radial.Chart.manuscript_physical_interval, LinIsing.UISDC.Radial.Chart.manuscript_prime_no_real_extension, LinIsing.UISDC.Radial.Chart.manuscript_prime_scalar_obstruction, LinIsing.UISDC.Radial.Chart.manuscript_radial_remainder, LinIsing.UISDC.Radial.Chart.manuscript_regular_energy_disk, LinIsing.UISDC.Radial.Chart.manuscript_resonant_tail_moduli, LinIsing.UISDC.Radial.Chart.manuscript_sharp_radial, LinIsing.UISDC.Radial.Chart.next_cutoff_budget, LinIsing.UISDC.Radial.Chart.nonzero_top_excludes_Ck, LinIsing.UISDC.Radial.Chart.normalized_prime_increment, LinIsing.UISDC.Radial.Chart.odd_first_zeta_logarithm, LinIsing.UISDC.Radial.Chart.on_physical_collar, LinIsing.UISDC.Radial.Chart.original_compatible_leading, LinIsing.UISDC.Radial.Chart.original_radial_point_top, LinIsing.UISDC.Radial.Chart.original_vertical_point_top, LinIsing.UISDC.Radial.Chart.outward_composed_jet, LinIsing.UISDC.Radial.Chart.outward_derivative, LinIsing.UISDC.Radial.Chart.parity_tail_exact, LinIsing.UISDC.Radial.Chart.physical_closed_arc, LinIsing.UISDC.Radial.Chart.physical_energy_coordinate, LinIsing.UISDC.Radial.Chart.physical_finite_head_disk, LinIsing.UISDC.Radial.Chart.physical_head_selected_disk, LinIsing.UISDC.Radial.Chart.physical_prime_particle, LinIsing.UISDC.Radial.Chart.physical_quarter_conj, LinIsing.UISDC.Radial.Chart.plus_exterior_sum_jet, LinIsing.UISDC.Radial.Chart.positive_four_constants, LinIsing.UISDC.Radial.Chart.prime_ray_zero, LinIsing.UISDC.Radial.Chart.prime_scalar_boundary, LinIsing.UISDC.Radial.Chart.prime_scalar_ray_analytic, LinIsing.UISDC.Radial.Chart.prime_scalar_ray_inside, LinIsing.UISDC.Radial.Chart.prime_zeta_first, LinIsing.UISDC.Radial.Chart.punctured_constant_phase, LinIsing.UISDC.Radial.Chart.quadratic_coordinate_symmetry, LinIsing.UISDC.Radial.Chart.quadratic_zero_sum_separation, LinIsing.UISDC.Radial.Chart.radial_beta_branch, LinIsing.UISDC.Radial.Chart.radial_center_mass, LinIsing.UISDC.Radial.Chart.radial_linear_bounds, LinIsing.UISDC.Radial.Chart.radial_literal_gaussian, LinIsing.UISDC.Radial.Chart.radial_point_top, LinIsing.UISDC.Radial.Chart.radial_scaled_limit, LinIsing.UISDC.Radial.Chart.reflected_amplitude_phase, LinIsing.UISDC.Radial.Chart.reflected_first_centers, LinIsing.UISDC.Radial.Chart.reflected_four_constants, LinIsing.UISDC.Radial.Chart.regular_equal_dense, LinIsing.UISDC.Radial.Chart.regular_temperature_obstruction, LinIsing.UISDC.Radial.Chart.regular_unit_product_top, LinIsing.UISDC.Radial.Chart.resonant_budget_traces, LinIsing.UISDC.Radial.Chart.resonant_chain_formula, LinIsing.UISDC.Radial.Chart.resonant_increment_before_scaling, LinIsing.UISDC.Radial.Chart.resonant_tail_eq, LinIsing.UISDC.Radial.Chart.right_germ_top_bounded, LinIsing.UISDC.Radial.Chart.rotated_annulus_denominator, LinIsing.UISDC.Radial.Chart.same_parity_number, LinIsing.UISDC.Radial.Chart.scalar_blocked_closed, LinIsing.UISDC.Radial.Chart.scalar_frontier, LinIsing.UISDC.Radial.Chart.scalar_inward_component, LinIsing.UISDC.Radial.Chart.scalar_low_even, LinIsing.UISDC.Radial.Chart.scalar_observable_conj, LinIsing.UISDC.Radial.Chart.scaled_error_weight, LinIsing.UISDC.Radial.Chart.selected_regular_head, LinIsing.UISDC.Radial.Chart.selected_signed_head_term, LinIsing.UISDC.Radial.Chart.signed_prime_angle_dense, LinIsing.UISDC.Radial.Chart.signed_prime_obstruction, LinIsing.UISDC.Radial.Chart.signed_scalar_observable, LinIsing.UISDC.Radial.Chart.signed_scalar_smooth, LinIsing.UISDC.Radial.Chart.smaller_particle_radial, LinIsing.UISDC.Radial.Chart.smaller_zeta_bounded, LinIsing.UISDC.Radial.Chart.smooth_box_analytic, LinIsing.UISDC.Radial.Chart.source_weight_to_appendix, LinIsing.UISDC.Radial.Chart.strictly_concave_phase, LinIsing.UISDC.Radial.Chart.true_annulus_sheet, LinIsing.UISDC.Radial.Chart.uniformly_to_real_trace, LinIsing.UISDC.Radial.Chart.unrotated_core_upper, LinIsing.UISDC.Radial.Chart.verticalDenominator, LinIsing.UISDC.Radial.Diagonal.admissible_trace_not_small, LinIsing.UISDC.Radial.Diagonal.algebraic_cosine_trichotomy, LinIsing.UISDC.Radial.Diagonal.all_parity_three_blocks, LinIsing.UISDC.Radial.Diagonal.all_primitive_scaled_jets, LinIsing.UISDC.Radial.Diagonal.diagonal_amplitude_ne_zero, LinIsing.UISDC.Radial.Diagonal.diagonal_first_cos, LinIsing.UISDC.Radial.Diagonal.diagonal_lower_grid, LinIsing.UISDC.Radial.Diagonal.diagonal_lower_regular, LinIsing.UISDC.Radial.Diagonal.diagonal_no_endpoint, LinIsing.UISDC.Radial.Diagonal.diagonal_raw_full, LinIsing.UISDC.Radial.Diagonal.diagonal_reflected_centers, LinIsing.UISDC.Radial.Diagonal.diagonal_signed_reflection, LinIsing.UISDC.Radial.Diagonal.diagonal_vertical_limit, LinIsing.UISDC.Radial.Diagonal.equal_trace_two_roots, LinIsing.UISDC.Radial.Diagonal.every_arc_high_prime_power, LinIsing.UISDC.Radial.Diagonal.every_arc_low_prime_power, LinIsing.UISDC.Radial.Diagonal.every_short_arc_high_admissible, LinIsing.UISDC.Radial.Diagonal.every_short_arc_low_admissible, LinIsing.UISDC.Radial.Diagonal.exists_asymptotic_congruence_budget, LinIsing.UISDC.Radial.Diagonal.exists_high_prime_power_budget, LinIsing.UISDC.Radial.Diagonal.exists_low_prime_power_budget, LinIsing.UISDC.Radial.Diagonal.exterior_reflected_paths, LinIsing.UISDC.Radial.Diagonal.fixed_prime_diagonal_arc, LinIsing.UISDC.Radial.Diagonal.integral_excludes_endpoint, LinIsing.UISDC.Radial.Diagonal.manuscript_asymptotic_arc_orders, LinIsing.UISDC.Radial.Diagonal.manuscript_dyadic_vertical, LinIsing.UISDC.Radial.Diagonal.manuscript_explicit_arc_orders, LinIsing.UISDC.Radial.Diagonal.odd_extremal_primitive_trace, LinIsing.UISDC.Radial.Diagonal.physical_diagonal_full, LinIsing.UISDC.Radial.Diagonal.physical_diagonal_particle, LinIsing.UISDC.Radial.Diagonal.physical_prime_power_HT, LinIsing.UISDC.Radial.Diagonal.physical_prime_power_LT, LinIsing.UISDC.Radial.Diagonal.physical_vertical_germ, LinIsing.UISDC.Radial.Diagonal.primitive_diagonal_center_iff, LinIsing.UISDC.Radial.Diagonal.primitive_diagonal_even_center_iff, LinIsing.UISDC.Radial.Diagonal.primitive_diagonal_first_even_grid, LinIsing.UISDC.Radial.Diagonal.primitive_diagonal_first_grid, LinIsing.UISDC.Radial.Diagonal.primitive_diagonal_first_lcm_grid, LinIsing.UISDC.Radial.Diagonal.primitive_diagonal_lower_even_grid_empty, LinIsing.UISDC.Radial.Diagonal.primitive_diagonal_lower_grid_empty, LinIsing.UISDC.Radial.Diagonal.primitive_pair_trace_transport, LinIsing.UISDC.Radial.Diagonal.primitive_physical_obstruction, LinIsing.UISDC.Radial.Diagonal.primitive_upper_polar, LinIsing.UISDC.Radial.Diagonal.reduced_diagonal_centers, LinIsing.UISDC.Radial.Diagonal.two_complex_constants, LinIsing.UISDC.Radial.Diagonal.upper_particle_real_limit, LinIsing.UISDC.Radial.Diagonal.vertical_higher_energy, LinIsing.UISDC.Radial.FixedPrime.cos_sqrt_convex, LinIsing.UISDC.Radial.FixedPrime.every_quadrant_point_near, LinIsing.UISDC.Radial.FixedPrime.manuscript_fixed_unequal_prime_arc, LinIsing.UISDC.Radial.FixedPrime.mesh_end_gaps, LinIsing.UISDC.Radial.FixedPrime.unequal_first_blocked, LinIsing.UISDC.Radial.larger_modulus_excluded, LinIsing.UISDC.Radial.log_two_point_modulus, LinIsing.UISDC.Radial.manuscript_high_from_top, LinIsing.UISDC.Radial.manuscript_low_from_top, LinIsing.UISDC.Radial.selected_amplitudes_ne_zero, LinIsing.UISDC.Radial.sqrt_two_point_modulus, LinIsing.UISDC.RealLattice.angular_log_scalar, LinIsing.UISDC.RealLattice.axis_entire_extension, LinIsing.UISDC.RealLattice.axis_higher_particles, LinIsing.UISDC.RealLattice.bidisk_propagation, LinIsing.UISDC.RealLattice.bulk_prefactor, LinIsing.UISDC.RealLattice.compatible_angular_normalizations, LinIsing.UISDC.RealLattice.complete_real_angular, LinIsing.UISDC.RealLattice.complex_angular_site, LinIsing.UISDC.RealLattice.complex_scaled_site, LinIsing.UISDC.RealLattice.cylinder_anisotropy_ratio, LinIsing.UISDC.RealLattice.independent_chain_sum, LinIsing.UISDC.RealLattice.physical_first_lattice, LinIsing.UISDC.RealLattice.physical_kernel_eq, LinIsing.UISDC.RealLattice.physical_local_compatible_roots, LinIsing.UISDC.RealLattice.physical_rectangle_identity, LinIsing.UISDC.RealLattice.physical_site_zero_angle, LinIsing.UISDC.RealLattice.physical_x_axis, LinIsing.UISDC.RealLattice.positive_angular_scaling, LinIsing.UISDC.RealLattice.real_disk_identity, LinIsing.UISDC.RealLattice.real_scaled_site, LinIsing.UISDC.RealLattice.regular_physical_kernel, LinIsing.UISDC.RealLattice.section_eq, LinIsing.UISDC.RealLattice.sum_horizontal, LinIsing.UISDC.RealLattice.summable_modes_at_zero, LinIsing.UISDC.RealLattice.unscaled_angular_differentiable, LinIsing.UISDC.RealPlane.equal_even_moments, LinIsing.UISDC.RealPlane.manuscript_from_sources, LinIsing.UISDC.RealPlane.periodic_is_plus, LinIsing.UISDC.RealPlane.plane_axis_limit, LinIsing.UISDC.RealPlane.real_spin_identification, LinIsing.UISDC.RealPlane.state_and_order_parameter, LinIsing.UISDC.RealPlane.unordered_plane_series, LinIsing.UISDC.RealRadialCalculus.half_sharp_taylor_expansion, LinIsing.UISDC.RealRadialCalculus.jet_chain_weighted_taylor, LinIsing.UISDC.RealRadialCalculus.log_sharp_taylor_expansion, LinIsing.UISDC.RegularFace.component_on_side, LinIsing.UISDC.RegularFace.continue_kernel_line, LinIsing.UISDC.RegularFace.double_analytic, LinIsing.UISDC.RegularFace.doubled_jacobian, LinIsing.UISDC.RegularFace.edge_frontier_on_ball, LinIsing.UISDC.RegularFace.locally_flat_spectrum, LinIsing.UISDC.RegularFace.manuscript_regular_faces, LinIsing.UISDC.RegularFace.no_corner_product, LinIsing.UISDC.RegularFace.noncollinear_on_first, LinIsing.UISDC.RegularFace.opposite_impossible, LinIsing.UISDC.RegularFace.other_factor_of_corner, LinIsing.UISDC.RegularFace.physical_area, LinIsing.UISDC.RegularFace.physical_edge_chart, LinIsing.UISDC.RegularFace.physical_edge_coordinates, LinIsing.UISDC.RegularFace.physical_edge_side, LinIsing.UISDC.RegularFace.physical_regular_density, LinIsing.UISDC.RegularFace.prime_phase_mesh, LinIsing.UISDC.RegularFace.prime_points_first_face, LinIsing.UISDC.RegularFace.regular_first_face, LinIsing.UISDC.RegularFace.representation_unique, LinIsing.UISDC.RegularFace.strict_free, LinIsing.UISDC.RegularFace.structure_of_regular, LinIsing.UISDC.ResolventAverage.joint_angular_square_average, LinIsing.UISDC.ResolventAverage.joint_cauchy_symmetric, LinIsing.UISDC.SeparantProof.ODE.exists_normalized_primitive, LinIsing.UISDC.SeparantProof.ODE.exists_solution_on_disk, LinIsing.UISDC.SeparantProof.arc_zero, LinIsing.UISDC.SeparantProof.chart_germ_extends, LinIsing.UISDC.SeparantProof.corridor_connected, LinIsing.UISDC.SeparantProof.corridor_field_collars, LinIsing.UISDC.SeparantProof.differential_at_of_physical_arcs, LinIsing.UISDC.SeparantProof.equal_temperature_holomorphic, LinIsing.UISDC.SeparantProof.extension_of_open_restriction, LinIsing.UISDC.SeparantProof.finiteJet_comp_hasDerivAt, LinIsing.UISDC.SeparantProof.holomorphic_ode_local_uniqueness, LinIsing.UISDC.SeparantProof.manuscript_equal_scalar_germs, LinIsing.UISDC.SeparantProof.manuscript_equal_temperature_germs, LinIsing.UISDC.SeparantProof.manuscript_positive_s_energy_germ, LinIsing.UISDC.SeparantProof.manuscript_separant, LinIsing.UISDC.SeparantProof.manuscript_separant_rational, LinIsing.UISDC.SeparantProof.nonzero_separant_germ, LinIsing.UISDC.SeparantProof.obstruction_collar_of_jets, LinIsing.UISDC.SeparantProof.ode_continuation_across_collar, LinIsing.UISDC.SeparantProof.topPolynomial_partial, LinIsing.UISDC.SeparantProof.top_implicit, LinIsing.UISDC.SeparantProof.uniform_holomorphic_ode_existence, LinIsing.UISDC.SiteAnnulus.chosen_radius_safe, LinIsing.UISDC.SiteAnnulus.common_annular_gap, LinIsing.UISDC.SiteAnnulus.unit_nonvanishing, LinIsing.UISDC.SiteAnnulus.unit_value, LinIsing.UISDC.SliceSpectrum.ImaginarySpectralPeriod.eq_int_pi, LinIsing.UISDC.SliceSpectrum.analytic_comp_cosine_quartic, LinIsing.UISDC.SliceSpectrum.analytic_comp_neg_cosine_quartic, LinIsing.UISDC.SliceSpectrum.anisotropic_opening_coefficient_pos, LinIsing.UISDC.SliceSpectrum.band, LinIsing.UISDC.SliceSpectrum.collinear_both_edges, LinIsing.UISDC.SliceSpectrum.collinear_fixed_ratio_criterion, LinIsing.UISDC.SliceSpectrum.collinear_spectral_line, LinIsing.UISDC.SliceSpectrum.collinear_spectral_line_locally_finite, LinIsing.UISDC.SliceSpectrum.collinear_unit_norm_spectral, LinIsing.UISDC.SliceSpectrum.cos_residue, LinIsing.UISDC.SliceSpectrum.critical_first_edge_quartic, LinIsing.UISDC.SliceSpectrum.critical_inverse_profile_derivatives, LinIsing.UISDC.SliceSpectrum.critical_profile_derivatives, LinIsing.UISDC.SliceSpectrum.critical_second_edge_quartic, LinIsing.UISDC.SliceSpectrum.critical_spectral_width_quartic, LinIsing.UISDC.SliceSpectrum.critical_width_coefficient_identity, LinIsing.UISDC.SliceSpectrum.double_edge_unit_norm, LinIsing.UISDC.SliceSpectrum.equal_ratio_rightBand, LinIsing.UISDC.SliceSpectrum.equation_locally_uniform, LinIsing.UISDC.SliceSpectrum.finiteVolumeZeros_near, LinIsing.UISDC.SliceSpectrum.grid_equations_approximate, LinIsing.UISDC.SliceSpectrum.imaginary, LinIsing.UISDC.SliceSpectrum.irrational_imaginary_spectral_period_eq_zero, LinIsing.UISDC.SliceSpectrum.irrational_spectrum_no_nonzero_period, LinIsing.UISDC.SliceSpectrum.literal_grid_dense, LinIsing.UISDC.SliceSpectrum.negative_face_displacement, LinIsing.UISDC.SliceSpectrum.no_isolated_spectral_points, LinIsing.UISDC.SliceSpectrum.odd_even_prime_volume_closures, LinIsing.UISDC.SliceSpectrum.openingScaledCoth_strictMonoOn, LinIsing.UISDC.SliceSpectrum.physical_rouche_persistence, LinIsing.UISDC.SliceSpectrum.physical_width_quartic, LinIsing.UISDC.SliceSpectrum.primeRationalGrid_dense, LinIsing.UISDC.SliceSpectrum.prime_volume_closure, LinIsing.UISDC.SliceSpectrum.rational_period, LinIsing.UISDC.SliceSpectrum.real_edge_equation_deriv, LinIsing.UISDC.SliceSpectrum.reciprocal, LinIsing.UISDC.SliceSpectrum.rightBand_endpoints, LinIsing.UISDC.SliceSpectrum.rightBand_eq_Icc, LinIsing.UISDC.SliceSpectrum.rouche_persistence, LinIsing.UISDC.SliceSpectrum.rouche_zero_in_ball, LinIsing.UISDC.SliceSpectrum.safe_to_finite, LinIsing.UISDC.SliceSpectrum.selected_endpoint_on_line, LinIsing.UISDC.SliceSpectrum.selected_negative_grid, LinIsing.UISDC.SliceSpectrum.selected_phase_negative_grid, LinIsing.UISDC.SliceSpectrum.simultaneous_cosine_classification, LinIsing.UISDC.SliceSpectrum.simultaneous_cosine_reduced_ratio, LinIsing.UISDC.SliceSpectrum.slab, LinIsing.UISDC.SliceSpectrum.spectral_period_re_zero, LinIsing.UISDC.SliceSpectrum.square_subset_closure_deletedPrimeCosineGrid, LinIsing.UISDC.SliceSpectrum.square_subset_closure_primeCosineGrid, LinIsing.UISDC.SliceSpectrum.square_subset_closure_safeCosineParameters, LinIsing.UISDC.SliceSpectrum.symmetries, LinIsing.UISDC.SpectralCollinear.polar_square, LinIsing.UISDC.SpectralDisplacement.affine_negative_inverse, LinIsing.UISDC.SpectralDisplacement.negative_face_derivative, LinIsing.UISDC.SpectralDisplacement.odd_adjacent_index, LinIsing.UISDC.SpectralDisplacement.odd_multiples_frequent, LinIsing.UISDC.SpectralDisplacement.rational_index_at_multiple, LinIsing.UISDC.SpectralDisplacement.sampled_negative_inverse, LinIsing.UISDC.SpectralLens.div_real_pos, LinIsing.UISDC.SpectralLens.global_axis_root, LinIsing.UISDC.SpectralLens.high_closure_preconnected, LinIsing.UISDC.SpectralLens.high_closure_strips, LinIsing.UISDC.SpectralLens.negative_regular_physical_sheet, LinIsing.UISDC.SpectralLens.negative_regular_principal_root, LinIsing.UISDC.SpectralLens.physical_principal_root, LinIsing.UISDC.SpectralLens.product_real_pos_on_lens, LinIsing.UISDC.SpectralLens.ratio_normalization, LinIsing.UISDC.SpectralLens.sinh_product_real, LinIsing.UISDC.SpectralLens.sinh_product_real_pos, LinIsing.UISDC.Transfer.SourceData.manuscript_transfer, LinIsing.UISDC.Transfer.SourceData.normal_jet_majorant, LinIsing.UISDC.Transfer.SourceData.particle_estimate, LinIsing.UISDC.Transfer.power_eq_aggregate, LinIsing.UISDC.Transfer.sine_weight_physical, LinIsing.UISDC.Transfer.total_momentum_lift, LinIsing.UISDC.Transfer.transfer_power_derivative_estimate, LinIsing.UISDC.WholeSpectrum.approach_both_nonpositive, LinIsing.UISDC.WholeSpectrum.approach_zero_positive, LinIsing.UISDC.WholeSpectrum.connected_no_frontier, LinIsing.UISDC.WholeSpectrum.endpoint_representation, LinIsing.UISDC.WholeSpectrum.exact_frontier, LinIsing.UISDC.WholeSpectrum.factor_neg, LinIsing.UISDC.WholeSpectrum.factor_pos, LinIsing.UISDC.WholeSpectrum.first_zero_approach, LinIsing.UISDC.WholeSpectrum.high_component_labels, LinIsing.UISDC.WholeSpectrum.low_component_labels, LinIsing.UISDC.WholeSpectrum.manuscript_whole_spectrum, LinIsing.UISDC.WholeSpectrum.mixed_sign_spectral, LinIsing.UISDC.WholeSpectrum.normalized_high, LinIsing.UISDC.WholeSpectrum.normalized_low, LinIsing.UISDC.WholeSpectrum.peak_monotone, LinIsing.UISDC.WholeSpectrum.phase_component_at, LinIsing.UISDC.WholeSpectrum.positive_negative_mem, LinIsing.UISDC.WholeSpectrum.reflected_spectrum, LinIsing.UISDC.WholeSpectrum.shifted_component, LinIsing.UISDC.WholeSpectrum.signed_component, LinIsing.UISDC.WholeSpectrum.spectrum_iff_nonpositive, LinIsing.UISDC.WholeSpectrum.translated_spectrum, LinIsing.UISDC.WholeSpectrum.zero_monotone, LinIsing.UISDC.Winding.shifted_gaussian_sum, LinIsing.UISDC.Winding.windingDistance_isLeast, LinIsing.UISDC.angularEnergy_offSegment, LinIsing.UISDC.complete_physical_main, LinIsing.UISDC.corner_identity, LinIsing.UISDC.diagonal_spectrum_iff, LinIsing.UISDC.endpoint_factors_neg_of_low, LinIsing.UISDC.endpoint_factors_pos_of_high, LinIsing.UISDC.high_real_iff, LinIsing.UISDC.joukowski_unit_iff, LinIsing.UISDC.low_real_iff, LinIsing.UISDC.magnetization_square_nonneg, LinIsing.UISDC.norm_p_sq, LinIsing.UISDC.norm_sinh_sq, LinIsing.UISDC.numerator_ne_zero_on_axis, LinIsing.UISDC.offSpectrum_root_eq_diskRoot, LinIsing.UISDC.one_lt_norm_p_of_factors, LinIsing.UISDC.onsite_subtraction, LinIsing.UISDC.physicalRoot_simple, LinIsing.UISDC.physicalRoot_spec, LinIsing.UISDC.physicalRoot_unique, LinIsing.UISDC.physical_functions, LinIsing.UISDC.physical_main, LinIsing.UISDC.physical_moduli, LinIsing.UISDC.physical_real_identification, LinIsing.UISDC.realTwoSpin_origin, LinIsing.UISDC.real_profile_identity, ODE_solution_unique_of_eventually]
+
+/-! Additional source-closed roots, types, axioms and selected full proofs. -/
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Action"
+#check @LinIsing.UISDC.RealSpin.CAR.Action
+#print axioms LinIsing.UISDC.RealSpin.CAR.Action
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Action"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Action.commuting"
+#check @LinIsing.UISDC.RealSpin.CAR.Action.commuting
+#print axioms LinIsing.UISDC.RealSpin.CAR.Action.commuting
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Action.commuting"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Action.eigen"
+#check @LinIsing.UISDC.RealSpin.CAR.Action.eigen
+#print axioms LinIsing.UISDC.RealSpin.CAR.Action.eigen
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Action.eigen"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Action.inv"
+#check @LinIsing.UISDC.RealSpin.CAR.Action.inv
+#print axioms LinIsing.UISDC.RealSpin.CAR.Action.inv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Action.inv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Action.normalize"
+#check @LinIsing.UISDC.RealSpin.CAR.Action.normalize
+#print axioms LinIsing.UISDC.RealSpin.CAR.Action.normalize
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Action.normalize"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Action.product"
+#check @LinIsing.UISDC.RealSpin.CAR.Action.product
+#print axioms LinIsing.UISDC.RealSpin.CAR.Action.product
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Action.product"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Action.raise"
+#check @LinIsing.UISDC.RealSpin.CAR.Action.raise
+#print axioms LinIsing.UISDC.RealSpin.CAR.Action.raise
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Action.raise"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Action.raise_word"
+#check @LinIsing.UISDC.RealSpin.CAR.Action.raise_word
+#print axioms LinIsing.UISDC.RealSpin.CAR.Action.raise_word
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Action.raise_word"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Action.read_eigen"
+#check @LinIsing.UISDC.RealSpin.CAR.Action.read_eigen
+#print axioms LinIsing.UISDC.RealSpin.CAR.Action.read_eigen
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Action.read_eigen"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Action.reference"
+#check @LinIsing.UISDC.RealSpin.CAR.Action.reference
+#print axioms LinIsing.UISDC.RealSpin.CAR.Action.reference
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Action.reference"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Action.scale"
+#check @LinIsing.UISDC.RealSpin.CAR.Action.scale
+#print axioms LinIsing.UISDC.RealSpin.CAR.Action.scale
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Action.scale"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Action.spectral_sum"
+#check @LinIsing.UISDC.RealSpin.CAR.Action.spectral_sum
+#print axioms LinIsing.UISDC.RealSpin.CAR.Action.spectral_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Action.spectral_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Action.trace"
+#check @LinIsing.UISDC.RealSpin.CAR.Action.trace
+#print axioms LinIsing.UISDC.RealSpin.CAR.Action.trace
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Action.trace"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Action.vacuum_eq"
+#check @LinIsing.UISDC.RealSpin.CAR.Action.vacuum_eq
+#print axioms LinIsing.UISDC.RealSpin.CAR.Action.vacuum_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Action.vacuum_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Op"
+#check @LinIsing.UISDC.RealSpin.CAR.Op
+#print axioms LinIsing.UISDC.RealSpin.CAR.Op
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Op"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Reverser"
+#check @LinIsing.UISDC.RealSpin.CAR.Reverser
+#print axioms LinIsing.UISDC.RealSpin.CAR.Reverser
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Reverser"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Reverser.adj"
+#check @LinIsing.UISDC.RealSpin.CAR.Reverser.adj
+#print axioms LinIsing.UISDC.RealSpin.CAR.Reverser.adj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Reverser.adj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Reverser.blocks"
+#check @LinIsing.UISDC.RealSpin.CAR.Reverser.blocks
+#print axioms LinIsing.UISDC.RealSpin.CAR.Reverser.blocks
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Reverser.blocks"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Reverser.trans"
+#check @LinIsing.UISDC.RealSpin.CAR.Reverser.trans
+#print axioms LinIsing.UISDC.RealSpin.CAR.Reverser.trans
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Reverser.trans"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.Reverser.vac"
+#check @LinIsing.UISDC.RealSpin.CAR.Reverser.vac
+#print axioms LinIsing.UISDC.RealSpin.CAR.Reverser.vac
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.Reverser.vac"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System"
+#check @LinIsing.UISDC.RealSpin.CAR.System
+#print axioms LinIsing.UISDC.RealSpin.CAR.System
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.adj"
+#check @LinIsing.UISDC.RealSpin.CAR.System.adj
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.adj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.adj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.adj_vac_comm"
+#check @LinIsing.UISDC.RealSpin.CAR.System.adj_vac_comm
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.adj_vac_comm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.adj_vac_comm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.block_act"
+#check @LinIsing.UISDC.RealSpin.CAR.System.block_act
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.block_act
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.block_act"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.block_comm"
+#check @LinIsing.UISDC.RealSpin.CAR.System.block_comm
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.block_comm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.block_comm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.block_idem"
+#check @LinIsing.UISDC.RealSpin.CAR.System.block_idem
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.block_idem
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.block_idem"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.block_vac"
+#check @LinIsing.UISDC.RealSpin.CAR.System.block_vac
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.block_vac
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.block_vac"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.first_full"
+#check @LinIsing.UISDC.RealSpin.CAR.System.first_full
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.first_full
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.first_full"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.first_vac"
+#check @LinIsing.UISDC.RealSpin.CAR.System.first_vac
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.first_vac
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.first_vac"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.fixes"
+#check @LinIsing.UISDC.RealSpin.CAR.System.fixes
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.fixes
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.fixes"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.kill"
+#check @LinIsing.UISDC.RealSpin.CAR.System.kill
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.kill
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.kill"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.kill_adj"
+#check @LinIsing.UISDC.RealSpin.CAR.System.kill_adj
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.kill_adj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.kill_adj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.last_full"
+#check @LinIsing.UISDC.RealSpin.CAR.System.last_full
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.last_full
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.last_full"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.localCAR"
+#check @LinIsing.UISDC.RealSpin.CAR.System.localCAR
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.localCAR
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.localCAR"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.localδ"
+#check @LinIsing.UISDC.RealSpin.CAR.System.localδ
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.localδ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.localδ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.mixed"
+#check @LinIsing.UISDC.RealSpin.CAR.System.mixed
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.mixed
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.mixed"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.nilp"
+#check @LinIsing.UISDC.RealSpin.CAR.System.nilp
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.nilp
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.nilp"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.resolution"
+#check @LinIsing.UISDC.RealSpin.CAR.System.resolution
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.resolution
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.resolution"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.skew"
+#check @LinIsing.UISDC.RealSpin.CAR.System.skew
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.skew
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.skew"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.split"
+#check @LinIsing.UISDC.RealSpin.CAR.System.split
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.split
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.split"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.sub_vac"
+#check @LinIsing.UISDC.RealSpin.CAR.System.sub_vac
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.sub_vac
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.sub_vac"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.tr_cons"
+#check @LinIsing.UISDC.RealSpin.CAR.System.tr_cons
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.tr_cons
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.tr_cons"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.tr_sector"
+#check @LinIsing.UISDC.RealSpin.CAR.System.tr_sector
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.tr_sector
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.tr_sector"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.tr_vac"
+#check @LinIsing.UISDC.RealSpin.CAR.System.tr_vac
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.tr_vac
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.tr_vac"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.unit_tr"
+#check @LinIsing.UISDC.RealSpin.CAR.System.unit_tr
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.unit_tr
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.unit_tr"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.vac_comm"
+#check @LinIsing.UISDC.RealSpin.CAR.System.vac_comm
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.vac_comm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.vac_comm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.vac_idem"
+#check @LinIsing.UISDC.RealSpin.CAR.System.vac_idem
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.vac_idem
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.vac_idem"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.System.vac_self"
+#check @LinIsing.UISDC.RealSpin.CAR.System.vac_self
+#print axioms LinIsing.UISDC.RealSpin.CAR.System.vac_self
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.System.vac_self"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.action_mk"
+#check @LinIsing.UISDC.RealSpin.CAR.action_mk
+#print axioms LinIsing.UISDC.RealSpin.CAR.action_mk
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.action_mk"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.adjoint"
+#check @LinIsing.UISDC.RealSpin.CAR.adjoint
+#print axioms LinIsing.UISDC.RealSpin.CAR.adjoint
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.adjoint"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.back"
+#check @LinIsing.UISDC.RealSpin.CAR.back
+#print axioms LinIsing.UISDC.RealSpin.CAR.back
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.back"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.back_adjoint"
+#check @LinIsing.UISDC.RealSpin.CAR.back_adjoint
+#print axioms LinIsing.UISDC.RealSpin.CAR.back_adjoint
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.back_adjoint"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.back_succ"
+#check @LinIsing.UISDC.RealSpin.CAR.back_succ
+#print axioms LinIsing.UISDC.RealSpin.CAR.back_succ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.back_succ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.block"
+#check @LinIsing.UISDC.RealSpin.CAR.block
+#print axioms LinIsing.UISDC.RealSpin.CAR.block
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.block"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.block_self"
+#check @LinIsing.UISDC.RealSpin.CAR.block_self
+#print axioms LinIsing.UISDC.RealSpin.CAR.block_self
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.block_self"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.bogoliubov"
+#check @LinIsing.UISDC.RealSpin.CAR.bogoliubov
+#print axioms LinIsing.UISDC.RealSpin.CAR.bogoliubov
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.bogoliubov"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.coeff"
+#check @LinIsing.UISDC.RealSpin.CAR.coeff
+#print axioms LinIsing.UISDC.RealSpin.CAR.coeff
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.coeff"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.coeff_modes"
+#check @LinIsing.UISDC.RealSpin.CAR.coeff_modes
+#print axioms LinIsing.UISDC.RealSpin.CAR.coeff_modes
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.coeff_modes"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.coeff_norm"
+#check @LinIsing.UISDC.RealSpin.CAR.coeff_norm
+#print axioms LinIsing.UISDC.RealSpin.CAR.coeff_norm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.coeff_norm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.expansion"
+#check @LinIsing.UISDC.RealSpin.CAR.expansion
+#print axioms LinIsing.UISDC.RealSpin.CAR.expansion
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.expansion"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.fixed_by_vac"
+#check @LinIsing.UISDC.RealSpin.CAR.fixed_by_vac
+#print axioms LinIsing.UISDC.RealSpin.CAR.fixed_by_vac
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.fixed_by_vac"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.front"
+#check @LinIsing.UISDC.RealSpin.CAR.front
+#print axioms LinIsing.UISDC.RealSpin.CAR.front
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.front"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.front_succ"
+#check @LinIsing.UISDC.RealSpin.CAR.front_succ
+#print axioms LinIsing.UISDC.RealSpin.CAR.front_succ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.front_succ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.mixed_rank_one"
+#check @LinIsing.UISDC.RealSpin.CAR.mixed_rank_one
+#print axioms LinIsing.UISDC.RealSpin.CAR.mixed_rank_one
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.mixed_rank_one"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.move_back"
+#check @LinIsing.UISDC.RealSpin.CAR.move_back
+#print axioms LinIsing.UISDC.RealSpin.CAR.move_back
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.move_back"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.move_left"
+#check @LinIsing.UISDC.RealSpin.CAR.move_left
+#print axioms LinIsing.UISDC.RealSpin.CAR.move_left
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.move_left"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.overlap"
+#check @LinIsing.UISDC.RealSpin.CAR.overlap
+#print axioms LinIsing.UISDC.RealSpin.CAR.overlap
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.overlap"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.overlap_det"
+#check @LinIsing.UISDC.RealSpin.CAR.overlap_det
+#print axioms LinIsing.UISDC.RealSpin.CAR.overlap_det
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.overlap_det"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.parity_trace"
+#check @LinIsing.UISDC.RealSpin.CAR.parity_trace
+#print axioms LinIsing.UISDC.RealSpin.CAR.parity_trace
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.parity_trace"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.parity_vacuum"
+#check @LinIsing.UISDC.RealSpin.CAR.parity_vacuum
+#print axioms LinIsing.UISDC.RealSpin.CAR.parity_vacuum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.parity_vacuum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.rank_one_sandwich"
+#check @LinIsing.UISDC.RealSpin.CAR.rank_one_sandwich
+#print axioms LinIsing.UISDC.RealSpin.CAR.rank_one_sandwich
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.rank_one_sandwich"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.replace_on_left"
+#check @LinIsing.UISDC.RealSpin.CAR.replace_on_left
+#print axioms LinIsing.UISDC.RealSpin.CAR.replace_on_left
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.replace_on_left"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.rotate"
+#check @LinIsing.UISDC.RealSpin.CAR.rotate
+#print axioms LinIsing.UISDC.RealSpin.CAR.rotate
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.rotate"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.rotate_adjoint"
+#check @LinIsing.UISDC.RealSpin.CAR.rotate_adjoint
+#print axioms LinIsing.UISDC.RealSpin.CAR.rotate_adjoint
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.rotate_adjoint"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.rotate_cross"
+#check @LinIsing.UISDC.RealSpin.CAR.rotate_cross
+#print axioms LinIsing.UISDC.RealSpin.CAR.rotate_cross
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.rotate_cross"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.rotate_odd"
+#check @LinIsing.UISDC.RealSpin.CAR.rotate_odd
+#print axioms LinIsing.UISDC.RealSpin.CAR.rotate_odd
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.rotate_odd"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.sector"
+#check @LinIsing.UISDC.RealSpin.CAR.sector
+#print axioms LinIsing.UISDC.RealSpin.CAR.sector
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.sector"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.selfadjoint_action"
+#check @LinIsing.UISDC.RealSpin.CAR.selfadjoint_action
+#print axioms LinIsing.UISDC.RealSpin.CAR.selfadjoint_action
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.selfadjoint_action"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.skip_succ"
+#check @LinIsing.UISDC.RealSpin.CAR.skip_succ
+#print axioms LinIsing.UISDC.RealSpin.CAR.skip_succ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.skip_succ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.solve_cross"
+#check @LinIsing.UISDC.RealSpin.CAR.solve_cross
+#print axioms LinIsing.UISDC.RealSpin.CAR.solve_cross
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.solve_cross"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.tr_complement"
+#check @LinIsing.UISDC.RealSpin.CAR.tr_complement
+#print axioms LinIsing.UISDC.RealSpin.CAR.tr_complement
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.tr_complement"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.trace_contract"
+#check @LinIsing.UISDC.RealSpin.CAR.trace_contract
+#print axioms LinIsing.UISDC.RealSpin.CAR.trace_contract
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.trace_contract"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.trace_contract_exact"
+#check @LinIsing.UISDC.RealSpin.CAR.trace_contract_exact
+#print axioms LinIsing.UISDC.RealSpin.CAR.trace_contract_exact
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.trace_contract_exact"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.trace_product"
+#check @LinIsing.UISDC.RealSpin.CAR.trace_product
+#print axioms LinIsing.UISDC.RealSpin.CAR.trace_product
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.trace_product"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.trace_square"
+#check @LinIsing.UISDC.RealSpin.CAR.trace_square
+#print axioms LinIsing.UISDC.RealSpin.CAR.trace_square
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.trace_square"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.trace_step"
+#check @LinIsing.UISDC.RealSpin.CAR.trace_step
+#print axioms LinIsing.UISDC.RealSpin.CAR.trace_step
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.trace_step"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.vacuum"
+#check @LinIsing.UISDC.RealSpin.CAR.vacuum
+#print axioms LinIsing.UISDC.RealSpin.CAR.vacuum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.vacuum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.vacuum_cons"
+#check @LinIsing.UISDC.RealSpin.CAR.vacuum_cons
+#print axioms LinIsing.UISDC.RealSpin.CAR.vacuum_cons
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.vacuum_cons"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.vacuum_nil"
+#check @LinIsing.UISDC.RealSpin.CAR.vacuum_nil
+#print axioms LinIsing.UISDC.RealSpin.CAR.vacuum_nil
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.vacuum_nil"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.weights"
+#check @LinIsing.UISDC.RealSpin.CAR.weights
+#print axioms LinIsing.UISDC.RealSpin.CAR.weights
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.weights"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.word"
+#check @LinIsing.UISDC.RealSpin.CAR.word
+#print axioms LinIsing.UISDC.RealSpin.CAR.word
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.word"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.word_adjoint_commute"
+#check @LinIsing.UISDC.RealSpin.CAR.word_adjoint_commute
+#print axioms LinIsing.UISDC.RealSpin.CAR.word_adjoint_commute
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.word_adjoint_commute"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.word_commute"
+#check @LinIsing.UISDC.RealSpin.CAR.word_commute
+#print axioms LinIsing.UISDC.RealSpin.CAR.word_commute
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.word_commute"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.word_cons"
+#check @LinIsing.UISDC.RealSpin.CAR.word_cons
+#print axioms LinIsing.UISDC.RealSpin.CAR.word_cons
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.word_cons"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.CAR.word_nil"
+#check @LinIsing.UISDC.RealSpin.CAR.word_nil
+#print axioms LinIsing.UISDC.RealSpin.CAR.word_nil
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.CAR.word_nil"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.coeff"
+#check @LinIsing.UISDC.RealSpin.Cauchy.coeff
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.coeff
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.coeff"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.coeff_row"
+#check @LinIsing.UISDC.RealSpin.Cauchy.coeff_row
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.coeff_row
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.coeff_row"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.cross"
+#check @LinIsing.UISDC.RealSpin.Cauchy.cross
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.cross
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.cross"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.crossRev"
+#check @LinIsing.UISDC.RealSpin.Cauchy.crossRev
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.crossRev
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.crossRev"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.crossRev_step"
+#check @LinIsing.UISDC.RealSpin.Cauchy.crossRev_step
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.crossRev_step
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.crossRev_step"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.cross_nonzero"
+#check @LinIsing.UISDC.RealSpin.Cauchy.cross_nonzero
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.cross_nonzero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.cross_nonzero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.cross_self"
+#check @LinIsing.UISDC.RealSpin.Cauchy.cross_self
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.cross_self
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.cross_self"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.cross_step"
+#check @LinIsing.UISDC.RealSpin.Cauchy.cross_step
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.cross_step
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.cross_step"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.cross_swap"
+#check @LinIsing.UISDC.RealSpin.Cauchy.cross_swap
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.cross_swap
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.cross_swap"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.den"
+#check @LinIsing.UISDC.RealSpin.Cauchy.den
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.den
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.den"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.diag"
+#check @LinIsing.UISDC.RealSpin.Cauchy.diag
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.diag
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.diag"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.down"
+#check @LinIsing.UISDC.RealSpin.Cauchy.down
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.down
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.down"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.formula"
+#check @LinIsing.UISDC.RealSpin.Cauchy.formula
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.formula
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.formula"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.interp"
+#check @LinIsing.UISDC.RealSpin.Cauchy.interp
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.interp
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.interp"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.inv_pivot"
+#check @LinIsing.UISDC.RealSpin.Cauchy.inv_pivot
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.inv_pivot
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.inv_pivot"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.inverse_row"
+#check @LinIsing.UISDC.RealSpin.Cauchy.inverse_row
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.inverse_row
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.inverse_row"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.mat"
+#check @LinIsing.UISDC.RealSpin.Cauchy.mat
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.mat
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.mat"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.node"
+#check @LinIsing.UISDC.RealSpin.Cauchy.node
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.node
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.node"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.node_ne"
+#check @LinIsing.UISDC.RealSpin.Cauchy.node_ne
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.node_ne
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.node_ne"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.node_ratio"
+#check @LinIsing.UISDC.RealSpin.Cauchy.node_ratio
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.node_ratio
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.node_ratio"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.node_slope"
+#check @LinIsing.UISDC.RealSpin.Cauchy.node_slope
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.node_slope
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.node_slope"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.node_test"
+#check @LinIsing.UISDC.RealSpin.Cauchy.node_test
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.node_test
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.node_test"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.node_unique"
+#check @LinIsing.UISDC.RealSpin.Cauchy.node_unique
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.node_unique
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.node_unique"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.nonsingular"
+#check @LinIsing.UISDC.RealSpin.Cauchy.nonsingular
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.nonsingular
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.nonsingular"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.paired_pivot"
+#check @LinIsing.UISDC.RealSpin.Cauchy.paired_pivot
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.paired_pivot
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.paired_pivot"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.pairs"
+#check @LinIsing.UISDC.RealSpin.Cauchy.pairs
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.pairs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.pairs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.pairs_ne"
+#check @LinIsing.UISDC.RealSpin.Cauchy.pairs_ne
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.pairs_ne
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.pairs_ne"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.polarize"
+#check @LinIsing.UISDC.RealSpin.Cauchy.polarize
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.polarize
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.polarize"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.ratio"
+#check @LinIsing.UISDC.RealSpin.Cauchy.ratio
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.ratio
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.ratio"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.reciprocal"
+#check @LinIsing.UISDC.RealSpin.Cauchy.reciprocal
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.reciprocal
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.reciprocal"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.rev"
+#check @LinIsing.UISDC.RealSpin.Cauchy.rev
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.rev
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.rev"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.scaled"
+#check @LinIsing.UISDC.RealSpin.Cauchy.scaled
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.scaled
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.scaled"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.slope"
+#check @LinIsing.UISDC.RealSpin.Cauchy.slope
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.slope
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.slope"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.step"
+#check @LinIsing.UISDC.RealSpin.Cauchy.step
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.step
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.step"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.step'"
+#check @LinIsing.UISDC.RealSpin.Cauchy.step'
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.step'
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.step'"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.up"
+#check @LinIsing.UISDC.RealSpin.Cauchy.up
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.up
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.up"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.value"
+#check @LinIsing.UISDC.RealSpin.Cauchy.value
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.value
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.value"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Cauchy.value_slope"
+#check @LinIsing.UISDC.RealSpin.Cauchy.value_slope
+#print axioms LinIsing.UISDC.RealSpin.Cauchy.value_slope
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Cauchy.value_slope"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.A"
+#check @LinIsing.UISDC.RealSpin.Curve.A
+#print axioms LinIsing.UISDC.RealSpin.Curve.A
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.A"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.AB"
+#check @LinIsing.UISDC.RealSpin.Curve.AB
+#print axioms LinIsing.UISDC.RealSpin.Curve.AB
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.AB"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.A_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.A_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.A_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.A_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.B"
+#check @LinIsing.UISDC.RealSpin.Curve.B
+#print axioms LinIsing.UISDC.RealSpin.Curve.B
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.B"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.B_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.B_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.B_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.B_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.C"
+#check @LinIsing.UISDC.RealSpin.Curve.C
+#print axioms LinIsing.UISDC.RealSpin.Curve.C
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.C"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.CD"
+#check @LinIsing.UISDC.RealSpin.Curve.CD
+#print axioms LinIsing.UISDC.RealSpin.Curve.CD
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.CD"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.C_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.C_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.C_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.C_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.D"
+#check @LinIsing.UISDC.RealSpin.Curve.D
+#print axioms LinIsing.UISDC.RealSpin.Curve.D
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.D"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.D_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.D_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.D_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.D_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.E"
+#check @LinIsing.UISDC.RealSpin.Curve.E
+#print axioms LinIsing.UISDC.RealSpin.Curve.E
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.E"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.E_align"
+#check @LinIsing.UISDC.RealSpin.Curve.E_align
+#print axioms LinIsing.UISDC.RealSpin.Curve.E_align
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.E_align"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.E_conj_align"
+#check @LinIsing.UISDC.RealSpin.Curve.E_conj_align
+#print axioms LinIsing.UISDC.RealSpin.Curve.E_conj_align
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.E_conj_align"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.E_exp"
+#check @LinIsing.UISDC.RealSpin.Curve.E_exp
+#print axioms LinIsing.UISDC.RealSpin.Curve.E_exp
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.E_exp"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.E_sq"
+#check @LinIsing.UISDC.RealSpin.Curve.E_sq
+#print axioms LinIsing.UISDC.RealSpin.Curve.E_sq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.E_sq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.E_star"
+#check @LinIsing.UISDC.RealSpin.Curve.E_star
+#print axioms LinIsing.UISDC.RealSpin.Curve.E_star
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.E_star"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.E_unit"
+#check @LinIsing.UISDC.RealSpin.Curve.E_unit
+#print axioms LinIsing.UISDC.RealSpin.Curve.E_unit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.E_unit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.F"
+#check @LinIsing.UISDC.RealSpin.Curve.F
+#print axioms LinIsing.UISDC.RealSpin.Curve.F
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.F"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.A"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.A
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.A
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.A"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.AA_prod"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.AA_prod
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.AA_prod
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.AA_prod"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.AB"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.AB
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.AB
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.AB"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.A_split"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.A_split
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.A_split
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.A_split"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.B"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.B
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.B
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.B"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.CC"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.CC
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.CC
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.CC"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.DC"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.DC
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.DC
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.DC"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.K_rest"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.K_rest
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.K_rest
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.K_rest"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.K_switch"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.K_switch
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.K_switch
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.K_switch"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.Kcancel"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.Kcancel
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.Kcancel
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.Kcancel"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.Kp"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.Kp
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.Kp
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.Kp"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.Kp_zero"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.Kp_zero
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.Kp_zero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.Kp_zero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.Kt"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.Kt
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.Kt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.Kt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.Kt_zero"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.Kt_zero
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.Kt_zero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.Kt_zero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.Ktail"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.Ktail
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.Ktail
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.Ktail"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.PA_prod"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.PA_prod
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.PA_prod
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.PA_prod"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.PP"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.PP
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.PP
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.PP"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.PP_cross"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.PP_cross
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.PP_cross
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.PP_cross"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.PP_diag"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.PP_diag
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.PP_diag
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.PP_diag"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.PP_ne"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.PP_ne
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.PP_ne
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.PP_ne"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.PP_prod"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.PP_prod
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.PP_prod
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.PP_prod"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.PP_split"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.PP_split
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.PP_split
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.PP_split"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.PQ"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.PQ
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.PQ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.PQ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.PQ_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.PQ_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.PQ_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.PQ_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.P_split"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.P_split
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.P_split
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.P_split"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.QQ"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.QQ
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.QQ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.QQ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.QQ_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.QQ_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.QQ_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.QQ_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.Rs"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.Rs
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.Rs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.Rs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.Rt"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.Rt
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.Rt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.Rt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.W"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.W
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.W
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.W"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.W_eq"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.W_eq
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.W_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.W_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.W_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.W_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.W_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.W_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.W_sqrt"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.W_sqrt
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.W_sqrt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.W_sqrt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.W_switch"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.W_switch
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.W_switch
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.W_switch"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.Ws"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.Ws
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.Ws
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.Ws"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.Ws_eq"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.Ws_eq
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.Ws_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.Ws_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.Wt"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.Wt
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.Wt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.Wt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.Wt_eq"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.Wt_eq
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.Wt_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.Wt_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.Wtail"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.Wtail
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.Wtail
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.Wtail"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.X"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.X
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.X
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.X"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.X_0"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.X_0
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.X_0
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.X_0"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.X_E"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.X_E
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.X_E
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.X_E"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.X_ne"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.X_ne
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.X_ne
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.X_ne"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.X_nonzero"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.X_nonzero
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.X_nonzero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.X_nonzero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.X_prod"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.X_prod
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.X_prod
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.X_prod"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.X_sum"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.X_sum
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.X_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.X_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.Y"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.Y
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.Y
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.Y"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.Y_nonzero"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.Y_nonzero
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.Y_nonzero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.Y_nonzero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.Y_prod"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.Y_prod
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.Y_prod
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.Y_prod"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.ai"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.ai
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.ai
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.ai"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.ainj"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.ainj
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.ainj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.ainj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.amp"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.amp
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.amp
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.amp"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.amp_mul"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.amp_mul
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.amp_mul
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.amp_mul"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.amp_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.amp_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.amp_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.amp_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.amplitude_neg"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.amplitude_neg
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.amplitude_neg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.amplitude_neg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.aneg"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.aneg
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.aneg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.aneg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.angleA_ne"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.angleA_ne
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.angleA_ne
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.angleA_ne"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.angle_zero"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.angle_zero
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.angle_zero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.angle_zero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.anti"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.anti
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.anti
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.anti"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.anti_mul"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.anti_mul
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.anti_mul
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.anti_mul"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.baseWeight"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.baseWeight
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.baseWeight
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.baseWeight"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.binj"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.binj
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.binj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.binj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.block"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.block
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.block
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.block"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.block_entry"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.block_entry
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.block_entry
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.block_entry"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.block_ratio"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.block_ratio
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.block_ratio
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.block_ratio"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.both_ratio"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.both_ratio
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.both_ratio
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.both_ratio"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.c_exact"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.c_exact
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.c_exact
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.c_exact"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.col"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.col
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.col
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.col"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.col_support"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.col_support
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.col_support
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.col_support"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.collective"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.collective
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.collective
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.collective"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.collective_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.collective_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.collective_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.collective_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.common"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.common
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.common
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.common"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.corr_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.corr_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.corr_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.corr_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.correct_parity"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.correct_parity
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.correct_parity
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.correct_parity"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.corrected_row"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.corrected_row
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.corrected_row
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.corrected_row"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.cosA"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.cosA
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.cosA
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.cosA"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.cosP"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.cosP
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.cosP
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.cosP"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.cos_l"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.cos_l
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.cos_l
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.cos_l"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.cos_r"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.cos_r
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.cos_r
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.cos_r"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.cos_ratio"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.cos_ratio
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.cos_ratio
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.cos_ratio"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.dMat"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.dMat
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.dMat
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.dMat"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.dMat_ratio"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.dMat_ratio
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.dMat_ratio
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.dMat_ratio"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.d_exact"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.d_exact
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.d_exact
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.d_exact"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.det_eq"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.det_eq
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.det_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.det_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.diag_prod"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.diag_prod
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.diag_prod
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.diag_prod"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.diag_side"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.diag_side
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.diag_side
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.diag_side"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.diagonalI"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.diagonalI
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.diagonalI
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.diagonalI"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.diagonalP"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.diagonalP
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.diagonalP
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.diagonalP"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.dispersion"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.dispersion
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.dispersion
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.dispersion"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.eta_eq"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.eta_eq
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.eta_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.eta_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.even_sum"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.even_sum
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.even_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.even_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.extend"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.extend
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.extend
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.extend"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.fourth_ratio"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.fourth_ratio
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.fourth_ratio
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.fourth_ratio"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.fs"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.fs
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.fs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.fs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.fs_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.fs_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.fs_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.fs_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.fs_sq"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.fs_sq
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.fs_sq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.fs_sq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.ft"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.ft
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.ft
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.ft"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.ft_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.ft_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.ft_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.ft_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.ft_sq"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.ft_sq
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.ft_sq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.ft_sq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.ha"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.ha
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.ha
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.ha"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.half"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.half
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.half
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.half"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.hp"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.hp
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.hp
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.hp"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.imag"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.imag
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.imag
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.imag"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.interior"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.interior
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.interior
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.interior"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.inv_cos_sum"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.inv_cos_sum
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.inv_cos_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.inv_cos_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.kernel_eq"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.kernel_eq
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.kernel_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.kernel_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.l"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.l
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.l
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.l"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.leg"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.leg
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.leg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.leg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.linj"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.linj
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.linj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.linj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.lneg"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.lneg
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.lneg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.lneg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.log_corr_formula"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.log_corr_formula
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.log_corr_formula
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.log_corr_formula"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.lr_ne"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.lr_ne
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.lr_ne
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.lr_ne"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.lzero"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.lzero
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.lzero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.lzero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.mix_coeff"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.mix_coeff
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.mix_coeff
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.mix_coeff"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.mix_half_sum"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.mix_half_sum
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.mix_half_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.mix_half_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.mixedRest"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.mixedRest
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.mixedRest
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.mixedRest"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.mixed_extract"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.mixed_extract
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.mixed_extract
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.mixed_extract"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.mixing_identity"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.mixing_identity
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.mixing_identity
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.mixing_identity"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.mixing_sum"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.mixing_sum
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.mixing_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.mixing_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.neg"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.neg
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.neg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.neg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.node_formula"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.node_formula
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.node_formula
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.node_formula"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.node_transformed"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.node_transformed
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.node_transformed
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.node_transformed"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.nonsingular"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.nonsingular
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.nonsingular
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.nonsingular"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.normalized_det"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.normalized_det
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.normalized_det
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.normalized_det"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.odd_sum"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.odd_sum
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.odd_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.odd_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.pX"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.pX
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.pX
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.pX"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.pair_cross"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.pair_cross
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.pair_cross
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.pair_cross"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.physB"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.physB
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.physB
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.physB"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.physB_det"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.physB_det
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.physB_det
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.physB_det"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.pi"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.pi
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.pi
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.pi"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.point_pref"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.point_pref
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.point_pref
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.point_pref"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.points"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.points
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.points
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.points"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.positiveTerm"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.positiveTerm
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.positiveTerm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.positiveTerm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.pref_zero"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.pref_zero
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.pref_zero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.pref_zero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.prefactor"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.prefactor
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.prefactor
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.prefactor"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.prod_ratio"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.prod_ratio
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.prod_ratio
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.prod_ratio"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.prod_rx"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.prod_rx
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.prod_rx
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.prod_rx"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.r"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.r
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.r
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.r"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.ra"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.ra
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.ra
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.ra"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.raProd_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.raProd_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.raProd_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.raProd_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.ra_eq"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.ra_eq
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.ra_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.ra_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.ra_function"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.ra_function
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.ra_function
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.ra_function"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.ra_mem"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.ra_mem
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.ra_mem
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.ra_mem"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.ra_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.ra_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.ra_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.ra_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.ra_prod"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.ra_prod
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.ra_prod
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.ra_prod"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.ra_rev"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.ra_rev
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.ra_rev
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.ra_rev"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.ra_small"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.ra_small
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.ra_small
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.ra_small"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.ratio"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.ratio
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.ratio
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.ratio"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.ratio_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.ratio_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.ratio_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.ratio_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.reduced"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.reduced
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.reduced
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.reduced"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.reduced_mul"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.reduced_mul
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.reduced_mul
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.reduced_mul"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.reduced_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.reduced_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.reduced_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.reduced_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.reduced_small"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.reduced_small
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.reduced_small
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.reduced_small"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.refB"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.refB
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.refB
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.refB"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.refB_det"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.refB_det
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.refB_det
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.refB_det"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.reference"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.reference
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.reference
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.reference"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rest"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rest
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rest
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rest"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.restProd"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.restProd
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.restProd
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.restProd"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rest_card"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rest_card
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rest_card
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rest_card"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rest_even"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rest_even
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rest_even
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rest_even"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rest_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rest_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rest_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rest_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rest_rt"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rest_rt
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rest_rt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rest_rt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.revQ_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.revQ_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.revQ_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.revQ_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rev_ratio"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rev_ratio
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rev_ratio
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rev_ratio"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rev_rx"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rev_rx
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rev_rx
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rev_rx"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rev_signed"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rev_signed
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rev_signed
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rev_signed"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rev_true"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rev_true
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rev_true
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rev_true"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rinj"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rinj
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rinj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rinj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rneg"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rneg
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rneg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rneg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rotL"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rotL
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rotL
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rotL"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rotR"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rotR
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rotR
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rotR"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rotateBlocks"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rotateBlocks
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rotateBlocks
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rotateBlocks"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rotate_det"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rotate_det
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rotate_det
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rotate_det"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rotate_expand"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rotate_expand
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rotate_expand
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rotate_expand"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rotationDet"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rotationDet
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rotationDet
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rotationDet"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.row"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.row
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.row
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.row"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.row_mul"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.row_mul
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.row_mul
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.row_mul"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.row_support"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.row_support
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.row_support
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.row_support"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rp"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rp
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rp
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rp"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rp_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rp_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rp_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rp_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rp_prod"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rp_prod
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rp_prod
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rp_prod"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rp_rev"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rp_rev
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rp_rev
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rp_rev"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rp_zero"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rp_zero
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rp_zero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rp_zero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rpr"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rpr
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rpr
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rpr"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rt"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rt
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rt_function"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rt_function
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rt_function
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rt_function"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rt_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rt_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rt_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rt_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rt_rp"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rt_rp
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rt_rp
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rt_rp"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rt_small"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rt_small
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rt_small
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rt_small"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rt_zero"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rt_zero
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rt_zero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rt_zero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rx"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rx
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rx
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rx"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rx_common"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rx_common
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rx_common
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rx_common"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rx_inj"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rx_inj
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rx_inj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rx_inj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rx_ry_ne"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rx_ry_ne
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rx_ry_ne
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rx_ry_ne"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rx_zero"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rx_zero
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rx_zero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rx_zero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.ry"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.ry
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.ry
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.ry"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.ry_inj"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.ry_inj
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.ry_inj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.ry_inj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.rzero"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.rzero
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.rzero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.rzero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.scale_eq"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.scale_eq
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.scale_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.scale_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.scale_mul"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.scale_mul
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.scale_mul
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.scale_mul"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.scale_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.scale_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.scale_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.scale_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.scale_switch"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.scale_switch
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.scale_switch
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.scale_switch"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.selfRest"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.selfRest
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.selfRest
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.selfRest"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.self_extract"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.self_extract
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.self_extract
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.self_extract"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.side_pair"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.side_pair
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.side_pair
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.side_pair"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.side_sum"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.side_sum
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.side_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.side_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.signedTerm"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.signedTerm
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.signedTerm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.signedTerm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.signed_low"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.signed_low
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.signed_low
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.signed_low"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.skew"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.skew
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.skew
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.skew"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.skew_eq"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.skew_eq
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.skew_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.skew_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.split_prod"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.split_prod
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.split_prod
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.split_prod"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.split_sum"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.split_sum
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.split_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.split_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.summand"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.summand
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.summand
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.summand"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.summand_neg"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.summand_neg
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.summand_neg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.summand_neg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.theta_ne"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.theta_ne
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.theta_ne
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.theta_ne"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.two_pref"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.two_pref
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.two_pref
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.two_pref"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.vacuumScale"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.vacuumScale
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.vacuumScale
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.vacuumScale"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.vacuum_switch"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.vacuum_switch
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.vacuum_switch
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.vacuum_switch"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.wave_off"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.wave_off
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.wave_off
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.wave_off"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.wave_on"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.wave_on
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.wave_on
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.wave_on"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.weight_off"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.weight_off
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.weight_off
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.weight_off"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.weight_on"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.weight_on
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.weight_on
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.weight_on"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.weighted_scale"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.weighted_scale
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.weighted_scale
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.weighted_scale"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.wt_positive"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.wt_positive
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.wt_positive
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.wt_positive"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.z"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.z
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.z
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.z"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.z_inv"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.z_inv
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.z_inv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.z_inv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.zero"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.zero
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.zero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.zero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Fan.zero_product"
+#check @LinIsing.UISDC.RealSpin.Curve.Fan.zero_product
+#print axioms LinIsing.UISDC.RealSpin.Curve.Fan.zero_product
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Fan.zero_product"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.G"
+#check @LinIsing.UISDC.RealSpin.Curve.G
+#print axioms LinIsing.UISDC.RealSpin.Curve.G
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.G"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.H"
+#check @LinIsing.UISDC.RealSpin.Curve.H
+#print axioms LinIsing.UISDC.RealSpin.Curve.H
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.H"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.J"
+#check @LinIsing.UISDC.RealSpin.Curve.J
+#print axioms LinIsing.UISDC.RealSpin.Curve.J
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.J"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.L"
+#check @LinIsing.UISDC.RealSpin.Curve.L
+#print axioms LinIsing.UISDC.RealSpin.Curve.L
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.L"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.LR"
+#check @LinIsing.UISDC.RealSpin.Curve.LR
+#print axioms LinIsing.UISDC.RealSpin.Curve.LR
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.LR"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.L_factor"
+#check @LinIsing.UISDC.RealSpin.Curve.L_factor
+#print axioms LinIsing.UISDC.RealSpin.Curve.L_factor
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.L_factor"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Ldiff"
+#check @LinIsing.UISDC.RealSpin.Curve.Ldiff
+#print axioms LinIsing.UISDC.RealSpin.Curve.Ldiff
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Ldiff"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.R"
+#check @LinIsing.UISDC.RealSpin.Curve.R
+#print axioms LinIsing.UISDC.RealSpin.Curve.R
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.R"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.R_cont"
+#check @LinIsing.UISDC.RealSpin.Curve.R_cont
+#print axioms LinIsing.UISDC.RealSpin.Curve.R_cont
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.R_cont"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.R_deriv"
+#check @LinIsing.UISDC.RealSpin.Curve.R_deriv
+#print axioms LinIsing.UISDC.RealSpin.Curve.R_deriv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.R_deriv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.R_ends"
+#check @LinIsing.UISDC.RealSpin.Curve.R_ends
+#print axioms LinIsing.UISDC.RealSpin.Curve.R_ends
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.R_ends"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.R_factor"
+#check @LinIsing.UISDC.RealSpin.Curve.R_factor
+#print axioms LinIsing.UISDC.RealSpin.Curve.R_factor
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.R_factor"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Rdiff"
+#check @LinIsing.UISDC.RealSpin.Curve.Rdiff
+#print axioms LinIsing.UISDC.RealSpin.Curve.Rdiff
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Rdiff"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.U"
+#check @LinIsing.UISDC.RealSpin.Curve.U
+#print axioms LinIsing.UISDC.RealSpin.Curve.U
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.U"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.UV_unit"
+#check @LinIsing.UISDC.RealSpin.Curve.UV_unit
+#print axioms LinIsing.UISDC.RealSpin.Curve.UV_unit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.UV_unit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.U_congr"
+#check @LinIsing.UISDC.RealSpin.Curve.U_congr
+#print axioms LinIsing.UISDC.RealSpin.Curve.U_congr
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.U_congr"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.U_endpoint"
+#check @LinIsing.UISDC.RealSpin.Curve.U_endpoint
+#print axioms LinIsing.UISDC.RealSpin.Curve.U_endpoint
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.U_endpoint"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.U_neg"
+#check @LinIsing.UISDC.RealSpin.Curve.U_neg
+#print axioms LinIsing.UISDC.RealSpin.Curve.U_neg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.U_neg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.U_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.U_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.U_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.U_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.U_sq"
+#check @LinIsing.UISDC.RealSpin.Curve.U_sq
+#print axioms LinIsing.UISDC.RealSpin.Curve.U_sq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.U_sq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.V"
+#check @LinIsing.UISDC.RealSpin.Curve.V
+#print axioms LinIsing.UISDC.RealSpin.Curve.V
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.V"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.V_sq"
+#check @LinIsing.UISDC.RealSpin.Curve.V_sq
+#print axioms LinIsing.UISDC.RealSpin.Curve.V_sq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.V_sq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Vc"
+#check @LinIsing.UISDC.RealSpin.Curve.Vc
+#print axioms LinIsing.UISDC.RealSpin.Curve.Vc
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Vc"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.Vs"
+#check @LinIsing.UISDC.RealSpin.Curve.Vs
+#print axioms LinIsing.UISDC.RealSpin.Curve.Vs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.Vs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.W_cont"
+#check @LinIsing.UISDC.RealSpin.Curve.W_cont
+#print axioms LinIsing.UISDC.RealSpin.Curve.W_cont
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.W_cont"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.W_eq"
+#check @LinIsing.UISDC.RealSpin.Curve.W_eq
+#print axioms LinIsing.UISDC.RealSpin.Curve.W_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.W_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.aAngle"
+#check @LinIsing.UISDC.RealSpin.Curve.aAngle
+#print axioms LinIsing.UISDC.RealSpin.Curve.aAngle
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.aAngle"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.a_inj"
+#check @LinIsing.UISDC.RealSpin.Curve.a_inj
+#print axioms LinIsing.UISDC.RealSpin.Curve.a_inj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.a_inj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.a_pair"
+#check @LinIsing.UISDC.RealSpin.Curve.a_pair
+#print axioms LinIsing.UISDC.RealSpin.Curve.a_pair
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.a_pair"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.a_pow"
+#check @LinIsing.UISDC.RealSpin.Curve.a_pow
+#print axioms LinIsing.UISDC.RealSpin.Curve.a_pow
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.a_pow"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.all_widths"
+#check @LinIsing.UISDC.RealSpin.Curve.all_widths
+#print axioms LinIsing.UISDC.RealSpin.Curve.all_widths
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.all_widths"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.alpha"
+#check @LinIsing.UISDC.RealSpin.Curve.alpha
+#print axioms LinIsing.UISDC.RealSpin.Curve.alpha
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.alpha"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.alpha_nonreal"
+#check @LinIsing.UISDC.RealSpin.Curve.alpha_nonreal
+#print axioms LinIsing.UISDC.RealSpin.Curve.alpha_nonreal
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.alpha_nonreal"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.alpha_unit"
+#check @LinIsing.UISDC.RealSpin.Curve.alpha_unit
+#print axioms LinIsing.UISDC.RealSpin.Curve.alpha_unit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.alpha_unit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.angle"
+#check @LinIsing.UISDC.RealSpin.Curve.angle
+#print axioms LinIsing.UISDC.RealSpin.Curve.angle
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.angle"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.angle_inj"
+#check @LinIsing.UISDC.RealSpin.Curve.angle_inj
+#print axioms LinIsing.UISDC.RealSpin.Curve.angle_inj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.angle_inj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.angle_pow"
+#check @LinIsing.UISDC.RealSpin.Curve.angle_pow
+#print axioms LinIsing.UISDC.RealSpin.Curve.angle_pow
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.angle_pow"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.antiGrid"
+#check @LinIsing.UISDC.RealSpin.Curve.antiGrid
+#print axioms LinIsing.UISDC.RealSpin.Curve.antiGrid
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.antiGrid"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.antiIndex"
+#check @LinIsing.UISDC.RealSpin.Curve.antiIndex
+#print axioms LinIsing.UISDC.RealSpin.Curve.antiIndex
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.antiIndex"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.anti_grid"
+#check @LinIsing.UISDC.RealSpin.Curve.anti_grid
+#print axioms LinIsing.UISDC.RealSpin.Curve.anti_grid
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.anti_grid"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.anti_small"
+#check @LinIsing.UISDC.RealSpin.Curve.anti_small
+#print axioms LinIsing.UISDC.RealSpin.Curve.anti_small
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.anti_small"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.axes_mass"
+#check @LinIsing.UISDC.RealSpin.Curve.axes_mass
+#print axioms LinIsing.UISDC.RealSpin.Curve.axes_mass
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.axes_mass"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.axis_high"
+#check @LinIsing.UISDC.RealSpin.Curve.axis_high
+#print axioms LinIsing.UISDC.RealSpin.Curve.axis_high
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.axis_high"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.axis_low"
+#check @LinIsing.UISDC.RealSpin.Curve.axis_low
+#print axioms LinIsing.UISDC.RealSpin.Curve.axis_low
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.axis_low"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.basis_entry"
+#check @LinIsing.UISDC.RealSpin.Curve.basis_entry
+#print axioms LinIsing.UISDC.RealSpin.Curve.basis_entry
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.basis_entry"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.beta_eq"
+#check @LinIsing.UISDC.RealSpin.Curve.beta_eq
+#print axioms LinIsing.UISDC.RealSpin.Curve.beta_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.beta_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.beta_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.beta_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.beta_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.beta_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.bottom"
+#check @LinIsing.UISDC.RealSpin.Curve.bottom
+#print axioms LinIsing.UISDC.RealSpin.Curve.bottom
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.bottom"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.bottom_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.bottom_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.bottom_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.bottom_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.c"
+#check @LinIsing.UISDC.RealSpin.Curve.c
+#print axioms LinIsing.UISDC.RealSpin.Curve.c
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.c"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.cReal"
+#check @LinIsing.UISDC.RealSpin.Curve.cReal
+#print axioms LinIsing.UISDC.RealSpin.Curve.cReal
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.cReal"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.c_pi"
+#check @LinIsing.UISDC.RealSpin.Curve.c_pi
+#print axioms LinIsing.UISDC.RealSpin.Curve.c_pi
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.c_pi"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.c_real"
+#check @LinIsing.UISDC.RealSpin.Curve.c_real
+#print axioms LinIsing.UISDC.RealSpin.Curve.c_real
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.c_real"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.c_sq"
+#check @LinIsing.UISDC.RealSpin.Curve.c_sq
+#print axioms LinIsing.UISDC.RealSpin.Curve.c_sq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.c_sq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.c_zero"
+#check @LinIsing.UISDC.RealSpin.Curve.c_zero
+#print axioms LinIsing.UISDC.RealSpin.Curve.c_zero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.c_zero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.cblock"
+#check @LinIsing.UISDC.RealSpin.Curve.cblock
+#print axioms LinIsing.UISDC.RealSpin.Curve.cblock
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.cblock"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.corr"
+#check @LinIsing.UISDC.RealSpin.Curve.corr
+#print axioms LinIsing.UISDC.RealSpin.Curve.corr
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.corr"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.corr_fourth"
+#check @LinIsing.UISDC.RealSpin.Curve.corr_fourth
+#print axioms LinIsing.UISDC.RealSpin.Curve.corr_fourth
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.corr_fourth"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.corr_limit"
+#check @LinIsing.UISDC.RealSpin.Curve.corr_limit
+#print axioms LinIsing.UISDC.RealSpin.Curve.corr_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.corr_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.cos_collision"
+#check @LinIsing.UISDC.RealSpin.Curve.cos_collision
+#print axioms LinIsing.UISDC.RealSpin.Curve.cos_collision
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.cos_collision"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.cos_opposite"
+#check @LinIsing.UISDC.RealSpin.Curve.cos_opposite
+#print axioms LinIsing.UISDC.RealSpin.Curve.cos_opposite
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.cos_opposite"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.creal_eq"
+#check @LinIsing.UISDC.RealSpin.Curve.creal_eq
+#print axioms LinIsing.UISDC.RealSpin.Curve.creal_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.creal_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.cross_base"
+#check @LinIsing.UISDC.RealSpin.Curve.cross_base
+#print axioms LinIsing.UISDC.RealSpin.Curve.cross_base
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.cross_base"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.cross_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.cross_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.cross_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.cross_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.ctermF"
+#check @LinIsing.UISDC.RealSpin.Curve.ctermF
+#print axioms LinIsing.UISDC.RealSpin.Curve.ctermF
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.ctermF"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.ctermJ"
+#check @LinIsing.UISDC.RealSpin.Curve.ctermJ
+#print axioms LinIsing.UISDC.RealSpin.Curve.ctermJ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.ctermJ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.cylinder_readout"
+#check @LinIsing.UISDC.RealSpin.Curve.cylinder_readout
+#print axioms LinIsing.UISDC.RealSpin.Curve.cylinder_readout
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.cylinder_readout"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.cylinder_spectrum"
+#check @LinIsing.UISDC.RealSpin.Curve.cylinder_spectrum
+#print axioms LinIsing.UISDC.RealSpin.Curve.cylinder_spectrum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.cylinder_spectrum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.dReal"
+#check @LinIsing.UISDC.RealSpin.Curve.dReal
+#print axioms LinIsing.UISDC.RealSpin.Curve.dReal
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.dReal"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.d_real"
+#check @LinIsing.UISDC.RealSpin.Curve.d_real
+#print axioms LinIsing.UISDC.RealSpin.Curve.d_real
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.d_real"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.d_ref"
+#check @LinIsing.UISDC.RealSpin.Curve.d_ref
+#print axioms LinIsing.UISDC.RealSpin.Curve.d_ref
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.d_ref"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.dblock"
+#check @LinIsing.UISDC.RealSpin.Curve.dblock
+#print axioms LinIsing.UISDC.RealSpin.Curve.dblock
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.dblock"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.density"
+#check @LinIsing.UISDC.RealSpin.Curve.density
+#print axioms LinIsing.UISDC.RealSpin.Curve.density
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.density"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.diag_ne"
+#check @LinIsing.UISDC.RealSpin.Curve.diag_ne
+#print axioms LinIsing.UISDC.RealSpin.Curve.diag_ne
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.diag_ne"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.diagonal_term"
+#check @LinIsing.UISDC.RealSpin.Curve.diagonal_term
+#print axioms LinIsing.UISDC.RealSpin.Curve.diagonal_term
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.diagonal_term"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.difference"
+#check @LinIsing.UISDC.RealSpin.Curve.difference
+#print axioms LinIsing.UISDC.RealSpin.Curve.difference
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.difference"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.dreal_eq"
+#check @LinIsing.UISDC.RealSpin.Curve.dreal_eq
+#print axioms LinIsing.UISDC.RealSpin.Curve.dreal_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.dreal_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.dterm"
+#check @LinIsing.UISDC.RealSpin.Curve.dterm
+#print axioms LinIsing.UISDC.RealSpin.Curve.dterm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.dterm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.ell"
+#check @LinIsing.UISDC.RealSpin.Curve.ell
+#print axioms LinIsing.UISDC.RealSpin.Curve.ell
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.ell"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.ell_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.ell_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.ell_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.ell_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.endFactor"
+#check @LinIsing.UISDC.RealSpin.Curve.endFactor
+#print axioms LinIsing.UISDC.RealSpin.Curve.endFactor
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.endFactor"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.endFactor_neg"
+#check @LinIsing.UISDC.RealSpin.Curve.endFactor_neg
+#print axioms LinIsing.UISDC.RealSpin.Curve.endFactor_neg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.endFactor_neg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.endRad"
+#check @LinIsing.UISDC.RealSpin.Curve.endRad
+#print axioms LinIsing.UISDC.RealSpin.Curve.endRad
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.endRad"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.endSign"
+#check @LinIsing.UISDC.RealSpin.Curve.endSign
+#print axioms LinIsing.UISDC.RealSpin.Curve.endSign
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.endSign"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.end_congr"
+#check @LinIsing.UISDC.RealSpin.Curve.end_congr
+#print axioms LinIsing.UISDC.RealSpin.Curve.end_congr
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.end_congr"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.end_mul"
+#check @LinIsing.UISDC.RealSpin.Curve.end_mul
+#print axioms LinIsing.UISDC.RealSpin.Curve.end_mul
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.end_mul"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.end_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.end_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.end_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.end_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.end_pref"
+#check @LinIsing.UISDC.RealSpin.Curve.end_pref
+#print axioms LinIsing.UISDC.RealSpin.Curve.end_pref
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.end_pref"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.endpoint_mul"
+#check @LinIsing.UISDC.RealSpin.Curve.endpoint_mul
+#print axioms LinIsing.UISDC.RealSpin.Curve.endpoint_mul
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.endpoint_mul"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.endpoints"
+#check @LinIsing.UISDC.RealSpin.Curve.endpoints
+#print axioms LinIsing.UISDC.RealSpin.Curve.endpoints
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.endpoints"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.endpoints_ne"
+#check @LinIsing.UISDC.RealSpin.Curve.endpoints_ne
+#print axioms LinIsing.UISDC.RealSpin.Curve.endpoints_ne
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.endpoints_ne"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.endpoints_prefix"
+#check @LinIsing.UISDC.RealSpin.Curve.endpoints_prefix
+#print axioms LinIsing.UISDC.RealSpin.Curve.endpoints_prefix
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.endpoints_prefix"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.eta"
+#check @LinIsing.UISDC.RealSpin.Curve.eta
+#print axioms LinIsing.UISDC.RealSpin.Curve.eta
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.eta"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.eta_exp"
+#check @LinIsing.UISDC.RealSpin.Curve.eta_exp
+#print axioms LinIsing.UISDC.RealSpin.Curve.eta_exp
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.eta_exp"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.eta_limit"
+#check @LinIsing.UISDC.RealSpin.Curve.eta_limit
+#print axioms LinIsing.UISDC.RealSpin.Curve.eta_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.eta_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.evenFan"
+#check @LinIsing.UISDC.RealSpin.Curve.evenFan
+#print axioms LinIsing.UISDC.RealSpin.Curve.evenFan
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.evenFan"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.f"
+#check @LinIsing.UISDC.RealSpin.Curve.f
+#print axioms LinIsing.UISDC.RealSpin.Curve.f
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.f"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.factor_end"
+#check @LinIsing.UISDC.RealSpin.Curve.factor_end
+#print axioms LinIsing.UISDC.RealSpin.Curve.factor_end
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.factor_end"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.fan"
+#check @LinIsing.UISDC.RealSpin.Curve.fan
+#print axioms LinIsing.UISDC.RealSpin.Curve.fan
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.fan"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.first_limit"
+#check @LinIsing.UISDC.RealSpin.Curve.first_limit
+#print axioms LinIsing.UISDC.RealSpin.Curve.first_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.first_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.fourier"
+#check @LinIsing.UISDC.RealSpin.Curve.fourier
+#print axioms LinIsing.UISDC.RealSpin.Curve.fourier
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.fourier"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.frame"
+#check @LinIsing.UISDC.RealSpin.Curve.frame
+#print axioms LinIsing.UISDC.RealSpin.Curve.frame
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.frame"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.g"
+#check @LinIsing.UISDC.RealSpin.Curve.g
+#print axioms LinIsing.UISDC.RealSpin.Curve.g
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.g"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.gPrime"
+#check @LinIsing.UISDC.RealSpin.Curve.gPrime
+#print axioms LinIsing.UISDC.RealSpin.Curve.gPrime
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.gPrime"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.gPrime_cont"
+#check @LinIsing.UISDC.RealSpin.Curve.gPrime_cont
+#print axioms LinIsing.UISDC.RealSpin.Curve.gPrime_cont
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.gPrime_cont"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.gamma_cont"
+#check @LinIsing.UISDC.RealSpin.Curve.gamma_cont
+#print axioms LinIsing.UISDC.RealSpin.Curve.gamma_cont
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.gamma_cont"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.gamma_delta"
+#check @LinIsing.UISDC.RealSpin.Curve.gamma_delta
+#print axioms LinIsing.UISDC.RealSpin.Curve.gamma_delta
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.gamma_delta"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.gamma_deriv"
+#check @LinIsing.UISDC.RealSpin.Curve.gamma_deriv
+#print axioms LinIsing.UISDC.RealSpin.Curve.gamma_deriv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.gamma_deriv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.gamma_ends"
+#check @LinIsing.UISDC.RealSpin.Curve.gamma_ends
+#print axioms LinIsing.UISDC.RealSpin.Curve.gamma_ends
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.gamma_ends"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.gap"
+#check @LinIsing.UISDC.RealSpin.Curve.gap
+#print axioms LinIsing.UISDC.RealSpin.Curve.gap
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.gap"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.gap_eq"
+#check @LinIsing.UISDC.RealSpin.Curve.gap_eq
+#print axioms LinIsing.UISDC.RealSpin.Curve.gap_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.gap_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.gap_mass"
+#check @LinIsing.UISDC.RealSpin.Curve.gap_mass
+#print axioms LinIsing.UISDC.RealSpin.Curve.gap_mass
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.gap_mass"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.gap_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.gap_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.gap_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.gap_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.halfBasis"
+#check @LinIsing.UISDC.RealSpin.Curve.halfBasis
+#print axioms LinIsing.UISDC.RealSpin.Curve.halfBasis
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.halfBasis"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.halfBasis_sq"
+#check @LinIsing.UISDC.RealSpin.Curve.halfBasis_sq
+#print axioms LinIsing.UISDC.RealSpin.Curve.halfBasis_sq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.halfBasis_sq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.half_cos"
+#check @LinIsing.UISDC.RealSpin.Curve.half_cos
+#print axioms LinIsing.UISDC.RealSpin.Curve.half_cos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.half_cos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.hb_neg"
+#check @LinIsing.UISDC.RealSpin.Curve.hb_neg
+#print axioms LinIsing.UISDC.RealSpin.Curve.hb_neg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.hb_neg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.kappa"
+#check @LinIsing.UISDC.RealSpin.Curve.kappa
+#print axioms LinIsing.UISDC.RealSpin.Curve.kappa
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.kappa"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.kappa_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.kappa_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.kappa_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.kappa_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.lambda_ratio"
+#check @LinIsing.UISDC.RealSpin.Curve.lambda_ratio
+#print axioms LinIsing.UISDC.RealSpin.Curve.lambda_ratio
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.lambda_ratio"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.leg_cont"
+#check @LinIsing.UISDC.RealSpin.Curve.leg_cont
+#print axioms LinIsing.UISDC.RealSpin.Curve.leg_cont
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.leg_cont"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.leg_delta"
+#check @LinIsing.UISDC.RealSpin.Curve.leg_delta
+#print axioms LinIsing.UISDC.RealSpin.Curve.leg_delta
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.leg_delta"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.leg_sq"
+#check @LinIsing.UISDC.RealSpin.Curve.leg_sq
+#print axioms LinIsing.UISDC.RealSpin.Curve.leg_sq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.leg_sq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.len_even"
+#check @LinIsing.UISDC.RealSpin.Curve.len_even
+#print axioms LinIsing.UISDC.RealSpin.Curve.len_even
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.len_even"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.logLeg"
+#check @LinIsing.UISDC.RealSpin.Curve.logLeg
+#print axioms LinIsing.UISDC.RealSpin.Curve.logLeg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.logLeg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.logLegD"
+#check @LinIsing.UISDC.RealSpin.Curve.logLegD
+#print axioms LinIsing.UISDC.RealSpin.Curve.logLegD
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.logLegD"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.logPair"
+#check @LinIsing.UISDC.RealSpin.Curve.logPair
+#print axioms LinIsing.UISDC.RealSpin.Curve.logPair
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.logPair"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.logPairD"
+#check @LinIsing.UISDC.RealSpin.Curve.logPairD
+#print axioms LinIsing.UISDC.RealSpin.Curve.logPairD
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.logPairD"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.logPairM"
+#check @LinIsing.UISDC.RealSpin.Curve.logPairM
+#print axioms LinIsing.UISDC.RealSpin.Curve.logPairM
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.logPairM"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.log_corr"
+#check @LinIsing.UISDC.RealSpin.Curve.log_corr
+#print axioms LinIsing.UISDC.RealSpin.Curve.log_corr
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.log_corr"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.log_cross"
+#check @LinIsing.UISDC.RealSpin.Curve.log_cross
+#print axioms LinIsing.UISDC.RealSpin.Curve.log_cross
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.log_cross"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.log_leg_deriv"
+#check @LinIsing.UISDC.RealSpin.Curve.log_leg_deriv
+#print axioms LinIsing.UISDC.RealSpin.Curve.log_leg_deriv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.log_leg_deriv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.log_pair_deriv"
+#check @LinIsing.UISDC.RealSpin.Curve.log_pair_deriv
+#print axioms LinIsing.UISDC.RealSpin.Curve.log_pair_deriv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.log_pair_deriv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.log_radii"
+#check @LinIsing.UISDC.RealSpin.Curve.log_radii
+#print axioms LinIsing.UISDC.RealSpin.Curve.log_radii
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.log_radii"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.log_reverse"
+#check @LinIsing.UISDC.RealSpin.Curve.log_reverse
+#print axioms LinIsing.UISDC.RealSpin.Curve.log_reverse
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.log_reverse"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.log_transfer"
+#check @LinIsing.UISDC.RealSpin.Curve.log_transfer
+#print axioms LinIsing.UISDC.RealSpin.Curve.log_transfer
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.log_transfer"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.low_rad"
+#check @LinIsing.UISDC.RealSpin.Curve.low_rad
+#print axioms LinIsing.UISDC.RealSpin.Curve.low_rad
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.low_rad"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.mass"
+#check @LinIsing.UISDC.RealSpin.Curve.mass
+#print axioms LinIsing.UISDC.RealSpin.Curve.mass
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.mass"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.mass_formula"
+#check @LinIsing.UISDC.RealSpin.Curve.mass_formula
+#print axioms LinIsing.UISDC.RealSpin.Curve.mass_formula
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.mass_formula"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.mass_ne"
+#check @LinIsing.UISDC.RealSpin.Curve.mass_ne
+#print axioms LinIsing.UISDC.RealSpin.Curve.mass_ne
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.mass_ne"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.mass_sq"
+#check @LinIsing.UISDC.RealSpin.Curve.mass_sq
+#print axioms LinIsing.UISDC.RealSpin.Curve.mass_sq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.mass_sq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.mass_u"
+#check @LinIsing.UISDC.RealSpin.Curve.mass_u
+#print axioms LinIsing.UISDC.RealSpin.Curve.mass_u
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.mass_u"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.matrixPair"
+#check @LinIsing.UISDC.RealSpin.Curve.matrixPair
+#print axioms LinIsing.UISDC.RealSpin.Curve.matrixPair
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.matrixPair"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.minus"
+#check @LinIsing.UISDC.RealSpin.Curve.minus
+#print axioms LinIsing.UISDC.RealSpin.Curve.minus
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.minus"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.minus_cross"
+#check @LinIsing.UISDC.RealSpin.Curve.minus_cross
+#print axioms LinIsing.UISDC.RealSpin.Curve.minus_cross
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.minus_cross"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.mixed_cont"
+#check @LinIsing.UISDC.RealSpin.Curve.mixed_cont
+#print axioms LinIsing.UISDC.RealSpin.Curve.mixed_cont
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.mixed_cont"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.mixed_deriv"
+#check @LinIsing.UISDC.RealSpin.Curve.mixed_deriv
+#print axioms LinIsing.UISDC.RealSpin.Curve.mixed_deriv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.mixed_deriv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.mult"
+#check @LinIsing.UISDC.RealSpin.Curve.mult
+#print axioms LinIsing.UISDC.RealSpin.Curve.mult
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.mult"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.no_pole"
+#check @LinIsing.UISDC.RealSpin.Curve.no_pole
+#print axioms LinIsing.UISDC.RealSpin.Curve.no_pole
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.no_pole"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.pAngle"
+#check @LinIsing.UISDC.RealSpin.Curve.pAngle
+#print axioms LinIsing.UISDC.RealSpin.Curve.pAngle
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.pAngle"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.p_inj"
+#check @LinIsing.UISDC.RealSpin.Curve.p_inj
+#print axioms LinIsing.UISDC.RealSpin.Curve.p_inj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.p_inj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.p_left"
+#check @LinIsing.UISDC.RealSpin.Curve.p_left
+#print axioms LinIsing.UISDC.RealSpin.Curve.p_left
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.p_left"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.p_pow"
+#check @LinIsing.UISDC.RealSpin.Curve.p_pow
+#print axioms LinIsing.UISDC.RealSpin.Curve.p_pow
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.p_pow"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.p_right"
+#check @LinIsing.UISDC.RealSpin.Curve.p_right
+#print axioms LinIsing.UISDC.RealSpin.Curve.p_right
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.p_right"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.pair"
+#check @LinIsing.UISDC.RealSpin.Curve.pair
+#print axioms LinIsing.UISDC.RealSpin.Curve.pair
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.pair"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.pair_delta"
+#check @LinIsing.UISDC.RealSpin.Curve.pair_delta
+#print axioms LinIsing.UISDC.RealSpin.Curve.pair_delta
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.pair_delta"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.pair_kernel"
+#check @LinIsing.UISDC.RealSpin.Curve.pair_kernel
+#print axioms LinIsing.UISDC.RealSpin.Curve.pair_kernel
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.pair_kernel"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.pair_zero"
+#check @LinIsing.UISDC.RealSpin.Curve.pair_zero
+#print axioms LinIsing.UISDC.RealSpin.Curve.pair_zero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.pair_zero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.parity"
+#check @LinIsing.UISDC.RealSpin.Curve.parity
+#print axioms LinIsing.UISDC.RealSpin.Curve.parity
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.parity"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.perGrid"
+#check @LinIsing.UISDC.RealSpin.Curve.perGrid
+#print axioms LinIsing.UISDC.RealSpin.Curve.perGrid
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.perGrid"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.periodic_grid"
+#check @LinIsing.UISDC.RealSpin.Curve.periodic_grid
+#print axioms LinIsing.UISDC.RealSpin.Curve.periodic_grid
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.periodic_grid"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.phase"
+#check @LinIsing.UISDC.RealSpin.Curve.phase
+#print axioms LinIsing.UISDC.RealSpin.Curve.phase
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.phase"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.phase_as_exp"
+#check @LinIsing.UISDC.RealSpin.Curve.phase_as_exp
+#print axioms LinIsing.UISDC.RealSpin.Curve.phase_as_exp
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.phase_as_exp"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.phase_congr"
+#check @LinIsing.UISDC.RealSpin.Curve.phase_congr
+#print axioms LinIsing.UISDC.RealSpin.Curve.phase_congr
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.phase_congr"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.phase_neg_pi"
+#check @LinIsing.UISDC.RealSpin.Curve.phase_neg_pi
+#print axioms LinIsing.UISDC.RealSpin.Curve.phase_neg_pi
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.phase_neg_pi"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.phase_one"
+#check @LinIsing.UISDC.RealSpin.Curve.phase_one
+#print axioms LinIsing.UISDC.RealSpin.Curve.phase_one
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.phase_one"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.phase_sep"
+#check @LinIsing.UISDC.RealSpin.Curve.phase_sep
+#print axioms LinIsing.UISDC.RealSpin.Curve.phase_sep
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.phase_sep"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.phase_star"
+#check @LinIsing.UISDC.RealSpin.Curve.phase_star
+#print axioms LinIsing.UISDC.RealSpin.Curve.phase_star
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.phase_star"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.phase_term"
+#check @LinIsing.UISDC.RealSpin.Curve.phase_term
+#print axioms LinIsing.UISDC.RealSpin.Curve.phase_term
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.phase_term"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.phase_unit"
+#check @LinIsing.UISDC.RealSpin.Curve.phase_unit
+#print axioms LinIsing.UISDC.RealSpin.Curve.phase_unit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.phase_unit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.physBlock"
+#check @LinIsing.UISDC.RealSpin.Curve.physBlock
+#print axioms LinIsing.UISDC.RealSpin.Curve.physBlock
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.physBlock"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.physBlock_left"
+#check @LinIsing.UISDC.RealSpin.Curve.physBlock_left
+#print axioms LinIsing.UISDC.RealSpin.Curve.physBlock_left
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.physBlock_left"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.physBlock_right"
+#check @LinIsing.UISDC.RealSpin.Curve.physBlock_right
+#print axioms LinIsing.UISDC.RealSpin.Curve.physBlock_right
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.physBlock_right"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.plus"
+#check @LinIsing.UISDC.RealSpin.Curve.plus
+#print axioms LinIsing.UISDC.RealSpin.Curve.plus
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.plus"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.plus_cross"
+#check @LinIsing.UISDC.RealSpin.Curve.plus_cross
+#print axioms LinIsing.UISDC.RealSpin.Curve.plus_cross
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.plus_cross"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.plus_minus"
+#check @LinIsing.UISDC.RealSpin.Curve.plus_minus
+#print axioms LinIsing.UISDC.RealSpin.Curve.plus_minus
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.plus_minus"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.point"
+#check @LinIsing.UISDC.RealSpin.Curve.point
+#print axioms LinIsing.UISDC.RealSpin.Curve.point
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.point"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.point_law"
+#check @LinIsing.UISDC.RealSpin.Curve.point_law
+#print axioms LinIsing.UISDC.RealSpin.Curve.point_law
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.point_law"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.point_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.point_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.point_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.point_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.pole"
+#check @LinIsing.UISDC.RealSpin.Curve.pole
+#print axioms LinIsing.UISDC.RealSpin.Curve.pole
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.pole"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.pole_bottom"
+#check @LinIsing.UISDC.RealSpin.Curve.pole_bottom
+#print axioms LinIsing.UISDC.RealSpin.Curve.pole_bottom
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.pole_bottom"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.pole_end"
+#check @LinIsing.UISDC.RealSpin.Curve.pole_end
+#print axioms LinIsing.UISDC.RealSpin.Curve.pole_end
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.pole_end"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.pole_positive"
+#check @LinIsing.UISDC.RealSpin.Curve.pole_positive
+#print axioms LinIsing.UISDC.RealSpin.Curve.pole_positive
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.pole_positive"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.pole_small"
+#check @LinIsing.UISDC.RealSpin.Curve.pole_small
+#print axioms LinIsing.UISDC.RealSpin.Curve.pole_small
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.pole_small"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.pole_top"
+#check @LinIsing.UISDC.RealSpin.Curve.pole_top
+#print axioms LinIsing.UISDC.RealSpin.Curve.pole_top
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.pole_top"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.posIndex"
+#check @LinIsing.UISDC.RealSpin.Curve.posIndex
+#print axioms LinIsing.UISDC.RealSpin.Curve.posIndex
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.posIndex"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.pref"
+#check @LinIsing.UISDC.RealSpin.Curve.pref
+#print axioms LinIsing.UISDC.RealSpin.Curve.pref
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.pref"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.pref_pair"
+#check @LinIsing.UISDC.RealSpin.Curve.pref_pair
+#print axioms LinIsing.UISDC.RealSpin.Curve.pref_pair
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.pref_pair"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.prefix_fourth"
+#check @LinIsing.UISDC.RealSpin.Curve.prefix_fourth
+#print axioms LinIsing.UISDC.RealSpin.Curve.prefix_fourth
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.prefix_fourth"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.prefix_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.prefix_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.prefix_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.prefix_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.rPrime"
+#check @LinIsing.UISDC.RealSpin.Curve.rPrime
+#print axioms LinIsing.UISDC.RealSpin.Curve.rPrime
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.rPrime"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.rPrime_cont"
+#check @LinIsing.UISDC.RealSpin.Curve.rPrime_cont
+#print axioms LinIsing.UISDC.RealSpin.Curve.rPrime_cont
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.rPrime_cont"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.rad"
+#check @LinIsing.UISDC.RealSpin.Curve.rad
+#print axioms LinIsing.UISDC.RealSpin.Curve.rad
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.rad"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.rad_cross"
+#check @LinIsing.UISDC.RealSpin.Curve.rad_cross
+#print axioms LinIsing.UISDC.RealSpin.Curve.rad_cross
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.rad_cross"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.rad_eq_of_cos_eq"
+#check @LinIsing.UISDC.RealSpin.Curve.rad_eq_of_cos_eq
+#print axioms LinIsing.UISDC.RealSpin.Curve.rad_eq_of_cos_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.rad_eq_of_cos_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.rad_neg"
+#check @LinIsing.UISDC.RealSpin.Curve.rad_neg
+#print axioms LinIsing.UISDC.RealSpin.Curve.rad_neg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.rad_neg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.rad_pi"
+#check @LinIsing.UISDC.RealSpin.Curve.rad_pi
+#print axioms LinIsing.UISDC.RealSpin.Curve.rad_pi
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.rad_pi"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.rad_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.rad_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.rad_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.rad_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.rad_sep"
+#check @LinIsing.UISDC.RealSpin.Curve.rad_sep
+#print axioms LinIsing.UISDC.RealSpin.Curve.rad_sep
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.rad_sep"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.rad_small"
+#check @LinIsing.UISDC.RealSpin.Curve.rad_small
+#print axioms LinIsing.UISDC.RealSpin.Curve.rad_small
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.rad_small"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.rad_zero"
+#check @LinIsing.UISDC.RealSpin.Curve.rad_zero
+#print axioms LinIsing.UISDC.RealSpin.Curve.rad_zero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.rad_zero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.radialSet"
+#check @LinIsing.UISDC.RealSpin.Curve.radialSet
+#print axioms LinIsing.UISDC.RealSpin.Curve.radialSet
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.radialSet"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.radial_H"
+#check @LinIsing.UISDC.RealSpin.Curve.radial_H
+#print axioms LinIsing.UISDC.RealSpin.Curve.radial_H
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.radial_H"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.radial_W"
+#check @LinIsing.UISDC.RealSpin.Curve.radial_W
+#print axioms LinIsing.UISDC.RealSpin.Curve.radial_W
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.radial_W"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.radial_mem"
+#check @LinIsing.UISDC.RealSpin.Curve.radial_mem
+#print axioms LinIsing.UISDC.RealSpin.Curve.radial_mem
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.radial_mem"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.radial_pole"
+#check @LinIsing.UISDC.RealSpin.Curve.radial_pole
+#print axioms LinIsing.UISDC.RealSpin.Curve.radial_pole
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.radial_pole"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.ratio_gt"
+#check @LinIsing.UISDC.RealSpin.Curve.ratio_gt
+#print axioms LinIsing.UISDC.RealSpin.Curve.ratio_gt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.ratio_gt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.reciprocal_amplitude"
+#check @LinIsing.UISDC.RealSpin.Curve.reciprocal_amplitude
+#print axioms LinIsing.UISDC.RealSpin.Curve.reciprocal_amplitude
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.reciprocal_amplitude"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.refBlock"
+#check @LinIsing.UISDC.RealSpin.Curve.refBlock
+#print axioms LinIsing.UISDC.RealSpin.Curve.refBlock
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.refBlock"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.refMat"
+#check @LinIsing.UISDC.RealSpin.Curve.refMat
+#print axioms LinIsing.UISDC.RealSpin.Curve.refMat
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.refMat"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.refReal"
+#check @LinIsing.UISDC.RealSpin.Curve.refReal
+#print axioms LinIsing.UISDC.RealSpin.Curve.refReal
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.refReal"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.ref_abs_det"
+#check @LinIsing.UISDC.RealSpin.Curve.ref_abs_det
+#print axioms LinIsing.UISDC.RealSpin.Curve.ref_abs_det
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.ref_abs_det"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.ref_entry"
+#check @LinIsing.UISDC.RealSpin.Curve.ref_entry
+#print axioms LinIsing.UISDC.RealSpin.Curve.ref_entry
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.ref_entry"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.ref_nonzero"
+#check @LinIsing.UISDC.RealSpin.Curve.ref_nonzero
+#print axioms LinIsing.UISDC.RealSpin.Curve.ref_nonzero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.ref_nonzero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.ref_opposite"
+#check @LinIsing.UISDC.RealSpin.Curve.ref_opposite
+#print axioms LinIsing.UISDC.RealSpin.Curve.ref_opposite
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.ref_opposite"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.ref_orthogonal"
+#check @LinIsing.UISDC.RealSpin.Curve.ref_orthogonal
+#print axioms LinIsing.UISDC.RealSpin.Curve.ref_orthogonal
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.ref_orthogonal"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.reflect_alpha"
+#check @LinIsing.UISDC.RealSpin.Curve.reflect_alpha
+#print axioms LinIsing.UISDC.RealSpin.Curve.reflect_alpha
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.reflect_alpha"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.reva_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.reva_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.reva_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.reva_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.rotate"
+#check @LinIsing.UISDC.RealSpin.Curve.rotate
+#print axioms LinIsing.UISDC.RealSpin.Curve.rotate
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.rotate"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.rotate_star"
+#check @LinIsing.UISDC.RealSpin.Curve.rotate_star
+#print axioms LinIsing.UISDC.RealSpin.Curve.rotate_star
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.rotate_star"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.s"
+#check @LinIsing.UISDC.RealSpin.Curve.s
+#print axioms LinIsing.UISDC.RealSpin.Curve.s
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.s"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.s_pi"
+#check @LinIsing.UISDC.RealSpin.Curve.s_pi
+#print axioms LinIsing.UISDC.RealSpin.Curve.s_pi
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.s_pi"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.s_sq"
+#check @LinIsing.UISDC.RealSpin.Curve.s_sq
+#print axioms LinIsing.UISDC.RealSpin.Curve.s_sq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.s_sq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.s_zero"
+#check @LinIsing.UISDC.RealSpin.Curve.s_zero
+#print axioms LinIsing.UISDC.RealSpin.Curve.s_zero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.s_zero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.sc"
+#check @LinIsing.UISDC.RealSpin.Curve.sc
+#print axioms LinIsing.UISDC.RealSpin.Curve.sc
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.sc"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.scaleRatio"
+#check @LinIsing.UISDC.RealSpin.Curve.scaleRatio
+#print axioms LinIsing.UISDC.RealSpin.Curve.scaleRatio
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.scaleRatio"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.shell"
+#check @LinIsing.UISDC.RealSpin.Curve.shell
+#print axioms LinIsing.UISDC.RealSpin.Curve.shell
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.shell"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.sign_axis"
+#check @LinIsing.UISDC.RealSpin.Curve.sign_axis
+#print axioms LinIsing.UISDC.RealSpin.Curve.sign_axis
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.sign_axis"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.signedWave"
+#check @LinIsing.UISDC.RealSpin.Curve.signedWave
+#print axioms LinIsing.UISDC.RealSpin.Curve.signedWave
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.signedWave"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.signed_spectrum"
+#check @LinIsing.UISDC.RealSpin.Curve.signed_spectrum
+#print axioms LinIsing.UISDC.RealSpin.Curve.signed_spectrum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.signed_spectrum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.slope"
+#check @LinIsing.UISDC.RealSpin.Curve.slope
+#print axioms LinIsing.UISDC.RealSpin.Curve.slope
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.slope"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.splitEquiv"
+#check @LinIsing.UISDC.RealSpin.Curve.splitEquiv
+#print axioms LinIsing.UISDC.RealSpin.Curve.splitEquiv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.splitEquiv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.split_delta"
+#check @LinIsing.UISDC.RealSpin.Curve.split_delta
+#print axioms LinIsing.UISDC.RealSpin.Curve.split_delta
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.split_delta"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.split_left"
+#check @LinIsing.UISDC.RealSpin.Curve.split_left
+#print axioms LinIsing.UISDC.RealSpin.Curve.split_left
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.split_left"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.split_right"
+#check @LinIsing.UISDC.RealSpin.Curve.split_right
+#print axioms LinIsing.UISDC.RealSpin.Curve.split_right
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.split_right"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.toggle_sum"
+#check @LinIsing.UISDC.RealSpin.Curve.toggle_sum
+#print axioms LinIsing.UISDC.RealSpin.Curve.toggle_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.toggle_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.top"
+#check @LinIsing.UISDC.RealSpin.Curve.top
+#print axioms LinIsing.UISDC.RealSpin.Curve.top
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.top"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.top_inv"
+#check @LinIsing.UISDC.RealSpin.Curve.top_inv
+#print axioms LinIsing.UISDC.RealSpin.Curve.top_inv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.top_inv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.top_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.top_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.top_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.top_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.transfer_limit"
+#check @LinIsing.UISDC.RealSpin.Curve.transfer_limit
+#print axioms LinIsing.UISDC.RealSpin.Curve.transfer_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.transfer_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.trueH"
+#check @LinIsing.UISDC.RealSpin.Curve.trueH
+#print axioms LinIsing.UISDC.RealSpin.Curve.trueH
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.trueH"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.trueH_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.trueH_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.trueH_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.trueH_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.trueMass"
+#check @LinIsing.UISDC.RealSpin.Curve.trueMass
+#print axioms LinIsing.UISDC.RealSpin.Curve.trueMass
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.trueMass"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.trueR"
+#check @LinIsing.UISDC.RealSpin.Curve.trueR
+#print axioms LinIsing.UISDC.RealSpin.Curve.trueR
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.trueR"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.trueR_lt"
+#check @LinIsing.UISDC.RealSpin.Curve.trueR_lt
+#print axioms LinIsing.UISDC.RealSpin.Curve.trueR_lt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.trueR_lt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.trueR_pos"
+#check @LinIsing.UISDC.RealSpin.Curve.trueR_pos
+#print axioms LinIsing.UISDC.RealSpin.Curve.trueR_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.trueR_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.trueW"
+#check @LinIsing.UISDC.RealSpin.Curve.trueW
+#print axioms LinIsing.UISDC.RealSpin.Curve.trueW
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.trueW"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.turn"
+#check @LinIsing.UISDC.RealSpin.Curve.turn
+#print axioms LinIsing.UISDC.RealSpin.Curve.turn
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.turn"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.turn_square"
+#check @LinIsing.UISDC.RealSpin.Curve.turn_square
+#print axioms LinIsing.UISDC.RealSpin.Curve.turn_square
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.turn_square"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.turn_star"
+#check @LinIsing.UISDC.RealSpin.Curve.turn_star
+#print axioms LinIsing.UISDC.RealSpin.Curve.turn_star
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.turn_star"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.turn_unit"
+#check @LinIsing.UISDC.RealSpin.Curve.turn_unit
+#print axioms LinIsing.UISDC.RealSpin.Curve.turn_unit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.turn_unit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.u_factor"
+#check @LinIsing.UISDC.RealSpin.Curve.u_factor
+#print axioms LinIsing.UISDC.RealSpin.Curve.u_factor
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.u_factor"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.unitary"
+#check @LinIsing.UISDC.RealSpin.Curve.unitary
+#print axioms LinIsing.UISDC.RealSpin.Curve.unitary
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.unitary"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.vacuum_cancel"
+#check @LinIsing.UISDC.RealSpin.Curve.vacuum_cancel
+#print axioms LinIsing.UISDC.RealSpin.Curve.vacuum_cancel
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.vacuum_cancel"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.waveTerm"
+#check @LinIsing.UISDC.RealSpin.Curve.waveTerm
+#print axioms LinIsing.UISDC.RealSpin.Curve.waveTerm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.waveTerm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.weightTerm"
+#check @LinIsing.UISDC.RealSpin.Curve.weightTerm
+#print axioms LinIsing.UISDC.RealSpin.Curve.weightTerm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.weightTerm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Curve.wick_grid"
+#check @LinIsing.UISDC.RealSpin.Curve.wick_grid
+#print axioms LinIsing.UISDC.RealSpin.Curve.wick_grid
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Curve.wick_grid"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.all_pairs"
+#check @LinIsing.UISDC.RealSpin.Edges.all_pairs
+#print axioms LinIsing.UISDC.RealSpin.Edges.all_pairs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.all_pairs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.anchors"
+#check @LinIsing.UISDC.RealSpin.Edges.anchors
+#print axioms LinIsing.UISDC.RealSpin.Edges.anchors
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.anchors"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.atPlus"
+#check @LinIsing.UISDC.RealSpin.Edges.atPlus
+#print axioms LinIsing.UISDC.RealSpin.Edges.atPlus
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.atPlus"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.atPlus_anti"
+#check @LinIsing.UISDC.RealSpin.Edges.atPlus_anti
+#print axioms LinIsing.UISDC.RealSpin.Edges.atPlus_anti
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.atPlus_anti"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.atPlus_eq"
+#check @LinIsing.UISDC.RealSpin.Edges.atPlus_eq
+#print axioms LinIsing.UISDC.RealSpin.Edges.atPlus_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.atPlus_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.atPlus_tendsto"
+#check @LinIsing.UISDC.RealSpin.Edges.atPlus_tendsto
+#print axioms LinIsing.UISDC.RealSpin.Edges.atPlus_tendsto
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.atPlus_tendsto"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.avg_dir"
+#check @LinIsing.UISDC.RealSpin.Edges.avg_dir
+#print axioms LinIsing.UISDC.RealSpin.Edges.avg_dir
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.avg_dir"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.avg_twoAt"
+#check @LinIsing.UISDC.RealSpin.Edges.avg_twoAt
+#print axioms LinIsing.UISDC.RealSpin.Edges.avg_twoAt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.avg_twoAt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.bond"
+#check @LinIsing.UISDC.RealSpin.Edges.bond
+#print axioms LinIsing.UISDC.RealSpin.Edges.bond
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.bond"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.bond_pos"
+#check @LinIsing.UISDC.RealSpin.Edges.bond_pos
+#print axioms LinIsing.UISDC.RealSpin.Edges.bond_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.bond_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.cast_eq_small"
+#check @LinIsing.UISDC.RealSpin.Edges.cast_eq_small
+#print axioms LinIsing.UISDC.RealSpin.Edges.cast_eq_small
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.cast_eq_small"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.collar"
+#check @LinIsing.UISDC.RealSpin.Edges.collar
+#print axioms LinIsing.UISDC.RealSpin.Edges.collar
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.collar"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.collar_in_window"
+#check @LinIsing.UISDC.RealSpin.Edges.collar_in_window
+#print axioms LinIsing.UISDC.RealSpin.Edges.collar_in_window
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.collar_in_window"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.collar_next"
+#check @LinIsing.UISDC.RealSpin.Edges.collar_next
+#print axioms LinIsing.UISDC.RealSpin.Edges.collar_next
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.collar_next"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.comparison_at_increased"
+#check @LinIsing.UISDC.RealSpin.Edges.comparison_at_increased
+#print axioms LinIsing.UISDC.RealSpin.Edges.comparison_at_increased
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.comparison_at_increased"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.cutIneq"
+#check @LinIsing.UISDC.RealSpin.Edges.cutIneq
+#print axioms LinIsing.UISDC.RealSpin.Edges.cutIneq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.cutIneq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.cut_bound"
+#check @LinIsing.UISDC.RealSpin.Edges.cut_bound
+#print axioms LinIsing.UISDC.RealSpin.Edges.cut_bound
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.cut_bound"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.cut_limit"
+#check @LinIsing.UISDC.RealSpin.Edges.cut_limit
+#print axioms LinIsing.UISDC.RealSpin.Edges.cut_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.cut_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.deleted_pos"
+#check @LinIsing.UISDC.RealSpin.Edges.deleted_pos
+#print axioms LinIsing.UISDC.RealSpin.Edges.deleted_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.deleted_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.density"
+#check @LinIsing.UISDC.RealSpin.Edges.density
+#print axioms LinIsing.UISDC.RealSpin.Edges.density
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.density"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.density_limit"
+#check @LinIsing.UISDC.RealSpin.Edges.density_limit
+#print axioms LinIsing.UISDC.RealSpin.Edges.density_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.density_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.density_window"
+#check @LinIsing.UISDC.RealSpin.Edges.density_window
+#print axioms LinIsing.UISDC.RealSpin.Edges.density_window
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.density_window"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.dir"
+#check @LinIsing.UISDC.RealSpin.Edges.dir
+#print axioms LinIsing.UISDC.RealSpin.Edges.dir
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.dir"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.dir_pos"
+#check @LinIsing.UISDC.RealSpin.Edges.dir_pos
+#print axioms LinIsing.UISDC.RealSpin.Edges.dir_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.dir_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.direction"
+#check @LinIsing.UISDC.RealSpin.Edges.direction
+#print axioms LinIsing.UISDC.RealSpin.Edges.direction
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.direction"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.east"
+#check @LinIsing.UISDC.RealSpin.Edges.east
+#print axioms LinIsing.UISDC.RealSpin.Edges.east
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.east"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.east_anchors"
+#check @LinIsing.UISDC.RealSpin.Edges.east_anchors
+#print axioms LinIsing.UISDC.RealSpin.Edges.east_anchors
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.east_anchors"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.edge_eq"
+#check @LinIsing.UISDC.RealSpin.Edges.edge_eq
+#print axioms LinIsing.UISDC.RealSpin.Edges.edge_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.edge_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.erase_bond"
+#check @LinIsing.UISDC.RealSpin.Edges.erase_bond
+#print axioms LinIsing.UISDC.RealSpin.Edges.erase_bond
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.erase_bond"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.eventual_collar"
+#check @LinIsing.UISDC.RealSpin.Edges.eventual_collar
+#print axioms LinIsing.UISDC.RealSpin.Edges.eventual_collar
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.eventual_collar"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.extra_pos"
+#check @LinIsing.UISDC.RealSpin.Edges.extra_pos
+#print axioms LinIsing.UISDC.RealSpin.Edges.extra_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.extra_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.fee"
+#check @LinIsing.UISDC.RealSpin.Edges.fee
+#print axioms LinIsing.UISDC.RealSpin.Edges.fee
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.fee"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.finite_comparison"
+#check @LinIsing.UISDC.RealSpin.Edges.finite_comparison
+#print axioms LinIsing.UISDC.RealSpin.Edges.finite_comparison
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.finite_comparison"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.fixed"
+#check @LinIsing.UISDC.RealSpin.Edges.fixed
+#print axioms LinIsing.UISDC.RealSpin.Edges.fixed
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.fixed"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.fixed_eq"
+#check @LinIsing.UISDC.RealSpin.Edges.fixed_eq
+#print axioms LinIsing.UISDC.RealSpin.Edges.fixed_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.fixed_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.free"
+#check @LinIsing.UISDC.RealSpin.Edges.free
+#print axioms LinIsing.UISDC.RealSpin.Edges.free
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.free"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.freePart"
+#check @LinIsing.UISDC.RealSpin.Edges.freePart
+#print axioms LinIsing.UISDC.RealSpin.Edges.freePart
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.freePart"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.freePart_pos"
+#check @LinIsing.UISDC.RealSpin.Edges.freePart_pos
+#print axioms LinIsing.UISDC.RealSpin.Edges.freePart_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.freePart_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.freePart_pull"
+#check @LinIsing.UISDC.RealSpin.Edges.freePart_pull
+#print axioms LinIsing.UISDC.RealSpin.Edges.freePart_pull
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.freePart_pull"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.free_eq"
+#check @LinIsing.UISDC.RealSpin.Edges.free_eq
+#print axioms LinIsing.UISDC.RealSpin.Edges.free_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.free_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.free_pos"
+#check @LinIsing.UISDC.RealSpin.Edges.free_pos
+#print axioms LinIsing.UISDC.RealSpin.Edges.free_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.free_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.free_weight"
+#check @LinIsing.UISDC.RealSpin.Edges.free_weight
+#print axioms LinIsing.UISDC.RealSpin.Edges.free_weight
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.free_weight"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.incl"
+#check @LinIsing.UISDC.RealSpin.Edges.incl
+#print axioms LinIsing.UISDC.RealSpin.Edges.incl
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.incl"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.increased"
+#check @LinIsing.UISDC.RealSpin.Edges.increased
+#print axioms LinIsing.UISDC.RealSpin.Edges.increased
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.increased"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.increased_periodic"
+#check @LinIsing.UISDC.RealSpin.Edges.increased_periodic
+#print axioms LinIsing.UISDC.RealSpin.Edges.increased_periodic
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.increased_periodic"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.inj_window"
+#check @LinIsing.UISDC.RealSpin.Edges.inj_window
+#print axioms LinIsing.UISDC.RealSpin.Edges.inj_window
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.inj_window"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.inner"
+#check @LinIsing.UISDC.RealSpin.Edges.inner
+#print axioms LinIsing.UISDC.RealSpin.Edges.inner
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.inner"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.inside"
+#check @LinIsing.UISDC.RealSpin.Edges.inside
+#print axioms LinIsing.UISDC.RealSpin.Edges.inside
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.inside"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.inside_collar"
+#check @LinIsing.UISDC.RealSpin.Edges.inside_collar
+#print axioms LinIsing.UISDC.RealSpin.Edges.inside_collar
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.inside_collar"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.mem_anchors"
+#check @LinIsing.UISDC.RealSpin.Edges.mem_anchors
+#print axioms LinIsing.UISDC.RealSpin.Edges.mem_anchors
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.mem_anchors"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.multiply_twoAt"
+#check @LinIsing.UISDC.RealSpin.Edges.multiply_twoAt
+#print axioms LinIsing.UISDC.RealSpin.Edges.multiply_twoAt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.multiply_twoAt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.north"
+#check @LinIsing.UISDC.RealSpin.Edges.north
+#print axioms LinIsing.UISDC.RealSpin.Edges.north
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.north"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.north_anchors"
+#check @LinIsing.UISDC.RealSpin.Edges.north_anchors
+#print axioms LinIsing.UISDC.RealSpin.Edges.north_anchors
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.north_anchors"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.omitted"
+#check @LinIsing.UISDC.RealSpin.Edges.omitted
+#print axioms LinIsing.UISDC.RealSpin.Edges.omitted
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.omitted"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.outside_anti"
+#check @LinIsing.UISDC.RealSpin.Edges.outside_anti
+#print axioms LinIsing.UISDC.RealSpin.Edges.outside_anti
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.outside_anti"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.outside_card"
+#check @LinIsing.UISDC.RealSpin.Edges.outside_card
+#print axioms LinIsing.UISDC.RealSpin.Edges.outside_card
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.outside_card"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.pair_le_atPlus"
+#check @LinIsing.UISDC.RealSpin.Edges.pair_le_atPlus
+#print axioms LinIsing.UISDC.RealSpin.Edges.pair_le_atPlus
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.pair_le_atPlus"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.pair_le_one"
+#check @LinIsing.UISDC.RealSpin.Edges.pair_le_one
+#print axioms LinIsing.UISDC.RealSpin.Edges.pair_le_one
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.pair_le_one"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.pair_neg"
+#check @LinIsing.UISDC.RealSpin.Edges.pair_neg
+#print axioms LinIsing.UISDC.RealSpin.Edges.pair_neg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.pair_neg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.pass_cut"
+#check @LinIsing.UISDC.RealSpin.Edges.pass_cut
+#print axioms LinIsing.UISDC.RealSpin.Edges.pass_cut
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.pass_cut"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.paste_value"
+#check @LinIsing.UISDC.RealSpin.Edges.paste_value
+#print axioms LinIsing.UISDC.RealSpin.Edges.paste_value
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.paste_value"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.periodic"
+#check @LinIsing.UISDC.RealSpin.Edges.periodic
+#print axioms LinIsing.UISDC.RealSpin.Edges.periodic
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.periodic"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.periodic_bounds"
+#check @LinIsing.UISDC.RealSpin.Edges.periodic_bounds
+#print axioms LinIsing.UISDC.RealSpin.Edges.periodic_bounds
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.periodic_bounds"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.periodic_eq"
+#check @LinIsing.UISDC.RealSpin.Edges.periodic_eq
+#print axioms LinIsing.UISDC.RealSpin.Edges.periodic_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.periodic_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.periodic_pos"
+#check @LinIsing.UISDC.RealSpin.Edges.periodic_pos
+#print axioms LinIsing.UISDC.RealSpin.Edges.periodic_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.periodic_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.periodic_twoAt"
+#check @LinIsing.UISDC.RealSpin.Edges.periodic_twoAt
+#print axioms LinIsing.UISDC.RealSpin.Edges.periodic_twoAt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.periodic_twoAt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.pinned_dir"
+#check @LinIsing.UISDC.RealSpin.Edges.pinned_dir
+#print axioms LinIsing.UISDC.RealSpin.Edges.pinned_dir
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.pinned_dir"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.pinned_observable"
+#check @LinIsing.UISDC.RealSpin.Edges.pinned_observable
+#print axioms LinIsing.UISDC.RealSpin.Edges.pinned_observable
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.pinned_observable"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.pinned_periodic"
+#check @LinIsing.UISDC.RealSpin.Edges.pinned_periodic
+#print axioms LinIsing.UISDC.RealSpin.Edges.pinned_periodic
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.pinned_periodic"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.pinned_twoAt"
+#check @LinIsing.UISDC.RealSpin.Edges.pinned_twoAt
+#print axioms LinIsing.UISDC.RealSpin.Edges.pinned_twoAt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.pinned_twoAt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.plane_le_plus"
+#check @LinIsing.UISDC.RealSpin.Edges.plane_le_plus
+#print axioms LinIsing.UISDC.RealSpin.Edges.plane_le_plus
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.plane_le_plus"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.plane_neg"
+#check @LinIsing.UISDC.RealSpin.Edges.plane_neg
+#print axioms LinIsing.UISDC.RealSpin.Edges.plane_neg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.plane_neg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.plusPart"
+#check @LinIsing.UISDC.RealSpin.Edges.plusPart
+#print axioms LinIsing.UISDC.RealSpin.Edges.plusPart
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.plusPart"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.plus_eq"
+#check @LinIsing.UISDC.RealSpin.Edges.plus_eq
+#print axioms LinIsing.UISDC.RealSpin.Edges.plus_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.plus_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.positive_cut"
+#check @LinIsing.UISDC.RealSpin.Edges.positive_cut
+#print axioms LinIsing.UISDC.RealSpin.Edges.positive_cut
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.positive_cut"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.pull_spin"
+#check @LinIsing.UISDC.RealSpin.Edges.pull_spin
+#print axioms LinIsing.UISDC.RealSpin.Edges.pull_spin
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.pull_spin"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.reduce"
+#check @LinIsing.UISDC.RealSpin.Edges.reduce
+#print axioms LinIsing.UISDC.RealSpin.Edges.reduce
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.reduce"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.strength"
+#check @LinIsing.UISDC.RealSpin.Edges.strength
+#print axioms LinIsing.UISDC.RealSpin.Edges.strength
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.strength"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.surround"
+#check @LinIsing.UISDC.RealSpin.Edges.surround
+#print axioms LinIsing.UISDC.RealSpin.Edges.surround
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.surround"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.tShift"
+#check @LinIsing.UISDC.RealSpin.Edges.tShift
+#print axioms LinIsing.UISDC.RealSpin.Edges.tShift
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.tShift"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.torus_pressure"
+#check @LinIsing.UISDC.RealSpin.Edges.torus_pressure
+#print axioms LinIsing.UISDC.RealSpin.Edges.torus_pressure
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.torus_pressure"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.total_lower"
+#check @LinIsing.UISDC.RealSpin.Edges.total_lower
+#print axioms LinIsing.UISDC.RealSpin.Edges.total_lower
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.total_lower"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.translate_dir"
+#check @LinIsing.UISDC.RealSpin.Edges.translate_dir
+#print axioms LinIsing.UISDC.RealSpin.Edges.translate_dir
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.translate_dir"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.translate_periodic"
+#check @LinIsing.UISDC.RealSpin.Edges.translate_periodic
+#print axioms LinIsing.UISDC.RealSpin.Edges.translate_periodic
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.translate_periodic"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.twoAt"
+#check @LinIsing.UISDC.RealSpin.Edges.twoAt
+#print axioms LinIsing.UISDC.RealSpin.Edges.twoAt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.twoAt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.twoAt_pm"
+#check @LinIsing.UISDC.RealSpin.Edges.twoAt_pm
+#print axioms LinIsing.UISDC.RealSpin.Edges.twoAt_pm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.twoAt_pm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.twoAt_pos"
+#check @LinIsing.UISDC.RealSpin.Edges.twoAt_pos
+#print axioms LinIsing.UISDC.RealSpin.Edges.twoAt_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.twoAt_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.window"
+#check @LinIsing.UISDC.RealSpin.Edges.window
+#print axioms LinIsing.UISDC.RealSpin.Edges.window
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.window"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Edges.Λ"
+#check @LinIsing.UISDC.RealSpin.Edges.Λ
+#print axioms LinIsing.UISDC.RealSpin.Edges.Λ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Edges.Λ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Coupled"
+#check @LinIsing.UISDC.RealSpin.Equality.Coupled
+#print axioms LinIsing.UISDC.RealSpin.Equality.Coupled
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Coupled"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Coupled.add"
+#check @LinIsing.UISDC.RealSpin.Equality.Coupled.add
+#print axioms LinIsing.UISDC.RealSpin.Equality.Coupled.add
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Coupled.add"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Coupled.const"
+#check @LinIsing.UISDC.RealSpin.Equality.Coupled.const
+#print axioms LinIsing.UISDC.RealSpin.Equality.Coupled.const
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Coupled.const"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Coupled.mul"
+#check @LinIsing.UISDC.RealSpin.Equality.Coupled.mul
+#print axioms LinIsing.UISDC.RealSpin.Equality.Coupled.mul
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Coupled.mul"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Coupled.sum"
+#check @LinIsing.UISDC.RealSpin.Equality.Coupled.sum
+#print axioms LinIsing.UISDC.RealSpin.Equality.Coupled.sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Coupled.sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Exterior"
+#check @LinIsing.UISDC.RealSpin.Equality.Exterior
+#print axioms LinIsing.UISDC.RealSpin.Equality.Exterior
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Exterior"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Generated"
+#check @LinIsing.UISDC.RealSpin.Equality.Generated
+#print axioms LinIsing.UISDC.RealSpin.Equality.Generated
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Generated"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Generated.cyl"
+#check @LinIsing.UISDC.RealSpin.Equality.Generated.cyl
+#print axioms LinIsing.UISDC.RealSpin.Equality.Generated.cyl
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Generated.cyl"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Generated.flip_eq"
+#check @LinIsing.UISDC.RealSpin.Equality.Generated.flip_eq
+#print axioms LinIsing.UISDC.RealSpin.Equality.Generated.flip_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Generated.flip_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Generated.limit"
+#check @LinIsing.UISDC.RealSpin.Equality.Generated.limit
+#print axioms LinIsing.UISDC.RealSpin.Equality.Generated.limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Generated.limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Generated.pair"
+#check @LinIsing.UISDC.RealSpin.Equality.Generated.pair
+#print axioms LinIsing.UISDC.RealSpin.Equality.Generated.pair
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Generated.pair"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Generated.pos"
+#check @LinIsing.UISDC.RealSpin.Equality.Generated.pos
+#print axioms LinIsing.UISDC.RealSpin.Equality.Generated.pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Generated.pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Magnetic"
+#check @LinIsing.UISDC.RealSpin.Equality.Magnetic
+#print axioms LinIsing.UISDC.RealSpin.Equality.Magnetic
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Magnetic"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Mixture"
+#check @LinIsing.UISDC.RealSpin.Equality.Mixture
+#print axioms LinIsing.UISDC.RealSpin.Equality.Mixture
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Mixture"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.On"
+#check @LinIsing.UISDC.RealSpin.Equality.On
+#print axioms LinIsing.UISDC.RealSpin.Equality.On
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.On"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.On.put"
+#check @LinIsing.UISDC.RealSpin.Equality.On.put
+#print axioms LinIsing.UISDC.RealSpin.Equality.On.put
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.On.put"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Product"
+#check @LinIsing.UISDC.RealSpin.Equality.Product
+#print axioms LinIsing.UISDC.RealSpin.Equality.Product
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Product"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Product.regular"
+#check @LinIsing.UISDC.RealSpin.Equality.Product.regular
+#print axioms LinIsing.UISDC.RealSpin.Equality.Product.regular
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Product.regular"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Product.times"
+#check @LinIsing.UISDC.RealSpin.Equality.Product.times
+#print axioms LinIsing.UISDC.RealSpin.Equality.Product.times
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Product.times"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Regular"
+#check @LinIsing.UISDC.RealSpin.Equality.Regular
+#print axioms LinIsing.UISDC.RealSpin.Equality.Regular
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Regular"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Regular.add"
+#check @LinIsing.UISDC.RealSpin.Equality.Regular.add
+#print axioms LinIsing.UISDC.RealSpin.Equality.Regular.add
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Regular.add"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Regular.mul"
+#check @LinIsing.UISDC.RealSpin.Equality.Regular.mul
+#print axioms LinIsing.UISDC.RealSpin.Equality.Regular.mul
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Regular.mul"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Scheme"
+#check @LinIsing.UISDC.RealSpin.Equality.Scheme
+#print axioms LinIsing.UISDC.RealSpin.Equality.Scheme
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Scheme"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Scheme.edge_limit"
+#check @LinIsing.UISDC.RealSpin.Equality.Scheme.edge_limit
+#print axioms LinIsing.UISDC.RealSpin.Equality.Scheme.edge_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Scheme.edge_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Scheme.eventually_translate"
+#check @LinIsing.UISDC.RealSpin.Equality.Scheme.eventually_translate
+#print axioms LinIsing.UISDC.RealSpin.Equality.Scheme.eventually_translate
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Scheme.eventually_translate"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Scheme.law"
+#check @LinIsing.UISDC.RealSpin.Equality.Scheme.law
+#print axioms LinIsing.UISDC.RealSpin.Equality.Scheme.law
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Scheme.law"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Scheme.law_const"
+#check @LinIsing.UISDC.RealSpin.Equality.Scheme.law_const
+#print axioms LinIsing.UISDC.RealSpin.Equality.Scheme.law_const
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Scheme.law_const"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Scheme.law_hole"
+#check @LinIsing.UISDC.RealSpin.Equality.Scheme.law_hole
+#print axioms LinIsing.UISDC.RealSpin.Equality.Scheme.law_hole
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Scheme.law_hole"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Scheme.law_le"
+#check @LinIsing.UISDC.RealSpin.Equality.Scheme.law_le
+#print axioms LinIsing.UISDC.RealSpin.Equality.Scheme.law_le
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Scheme.law_le"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Scheme.le_law"
+#check @LinIsing.UISDC.RealSpin.Equality.Scheme.le_law
+#print axioms LinIsing.UISDC.RealSpin.Equality.Scheme.le_law
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Scheme.le_law"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Scheme.le_plus"
+#check @LinIsing.UISDC.RealSpin.Equality.Scheme.le_plus
+#print axioms LinIsing.UISDC.RealSpin.Equality.Scheme.le_plus
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Scheme.le_plus"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Scheme.pressure"
+#check @LinIsing.UISDC.RealSpin.Equality.Scheme.pressure
+#print axioms LinIsing.UISDC.RealSpin.Equality.Scheme.pressure
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Scheme.pressure"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Scheme.read"
+#check @LinIsing.UISDC.RealSpin.Equality.Scheme.read
+#print axioms LinIsing.UISDC.RealSpin.Equality.Scheme.read
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Scheme.read"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.Slices"
+#check @LinIsing.UISDC.RealSpin.Equality.Slices
+#print axioms LinIsing.UISDC.RealSpin.Equality.Slices
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.Slices"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.addRow"
+#check @LinIsing.UISDC.RealSpin.Equality.addRow
+#print axioms LinIsing.UISDC.RealSpin.Equality.addRow
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.addRow"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.affine_site"
+#check @LinIsing.UISDC.RealSpin.Equality.affine_site
+#print axioms LinIsing.UISDC.RealSpin.Equality.affine_site
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.affine_site"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.all_axes_cluster"
+#check @LinIsing.UISDC.RealSpin.Equality.all_axes_cluster
+#print axioms LinIsing.UISDC.RealSpin.Equality.all_axes_cluster
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.all_axes_cluster"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.all_high_states"
+#check @LinIsing.UISDC.RealSpin.Equality.all_high_states
+#print axioms LinIsing.UISDC.RealSpin.Equality.all_high_states
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.all_high_states"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.all_homogeneous_pairs"
+#check @LinIsing.UISDC.RealSpin.Equality.all_homogeneous_pairs
+#print axioms LinIsing.UISDC.RealSpin.Equality.all_homogeneous_pairs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.all_homogeneous_pairs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.all_locals"
+#check @LinIsing.UISDC.RealSpin.Equality.all_locals
+#print axioms LinIsing.UISDC.RealSpin.Equality.all_locals
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.all_locals"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.all_second"
+#check @LinIsing.UISDC.RealSpin.Equality.all_second
+#print axioms LinIsing.UISDC.RealSpin.Equality.all_second
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.all_second"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.all_sources"
+#check @LinIsing.UISDC.RealSpin.Equality.all_sources
+#print axioms LinIsing.UISDC.RealSpin.Equality.all_sources
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.all_sources"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.anchors_subset"
+#check @LinIsing.UISDC.RealSpin.Equality.anchors_subset
+#print axioms LinIsing.UISDC.RealSpin.Equality.anchors_subset
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.anchors_subset"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.av"
+#check @LinIsing.UISDC.RealSpin.Equality.av
+#print axioms LinIsing.UISDC.RealSpin.Equality.av
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.av"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.avg_le"
+#check @LinIsing.UISDC.RealSpin.Equality.avg_le
+#print axioms LinIsing.UISDC.RealSpin.Equality.avg_le
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.avg_le"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.avg_neg"
+#check @LinIsing.UISDC.RealSpin.Equality.avg_neg
+#print axioms LinIsing.UISDC.RealSpin.Equality.avg_neg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.avg_neg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.avg_some"
+#check @LinIsing.UISDC.RealSpin.Equality.avg_some
+#print axioms LinIsing.UISDC.RealSpin.Equality.avg_some
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.avg_some"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.band"
+#check @LinIsing.UISDC.RealSpin.Equality.band
+#print axioms LinIsing.UISDC.RealSpin.Equality.band
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.band"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.bondAt"
+#check @LinIsing.UISDC.RealSpin.Equality.bondAt
+#print axioms LinIsing.UISDC.RealSpin.Equality.bondAt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.bondAt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.bond_cyl"
+#check @LinIsing.UISDC.RealSpin.Equality.bond_cyl
+#print axioms LinIsing.UISDC.RealSpin.Equality.bond_cyl
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.bond_cyl"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.bond_increase"
+#check @LinIsing.UISDC.RealSpin.Equality.bond_increase
+#print axioms LinIsing.UISDC.RealSpin.Equality.bond_increase
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.bond_increase"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.bond_pos"
+#check @LinIsing.UISDC.RealSpin.Equality.bond_pos
+#print axioms LinIsing.UISDC.RealSpin.Equality.bond_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.bond_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.bond_shift"
+#check @LinIsing.UISDC.RealSpin.Equality.bond_shift
+#print axioms LinIsing.UISDC.RealSpin.Equality.bond_shift
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.bond_shift"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.bond_top"
+#check @LinIsing.UISDC.RealSpin.Equality.bond_top
+#print axioms LinIsing.UISDC.RealSpin.Equality.bond_top
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.bond_top"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.bond_unit"
+#check @LinIsing.UISDC.RealSpin.Equality.bond_unit
+#print axioms LinIsing.UISDC.RealSpin.Equality.bond_unit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.bond_unit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.bottom"
+#check @LinIsing.UISDC.RealSpin.Equality.bottom
+#print axioms LinIsing.UISDC.RealSpin.Equality.bottom
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.bottom"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.boxes_all"
+#check @LinIsing.UISDC.RealSpin.Equality.boxes_all
+#print axioms LinIsing.UISDC.RealSpin.Equality.boxes_all
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.boxes_all"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.bulk"
+#check @LinIsing.UISDC.RealSpin.Equality.bulk
+#print axioms LinIsing.UISDC.RealSpin.Equality.bulk
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.bulk"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.bulk_lower"
+#check @LinIsing.UISDC.RealSpin.Equality.bulk_lower
+#print axioms LinIsing.UISDC.RealSpin.Equality.bulk_lower
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.bulk_lower"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.certificate"
+#check @LinIsing.UISDC.RealSpin.Equality.certificate
+#print axioms LinIsing.UISDC.RealSpin.Equality.certificate
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.certificate"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.certificate_iff"
+#check @LinIsing.UISDC.RealSpin.Equality.certificate_iff
+#print axioms LinIsing.UISDC.RealSpin.Equality.certificate_iff
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.certificate_iff"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.combine"
+#check @LinIsing.UISDC.RealSpin.Equality.combine
+#print axioms LinIsing.UISDC.RealSpin.Equality.combine
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.combine"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.combine_gibbs"
+#check @LinIsing.UISDC.RealSpin.Equality.combine_gibbs
+#print axioms LinIsing.UISDC.RealSpin.Equality.combine_gibbs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.combine_gibbs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.combine_integral"
+#check @LinIsing.UISDC.RealSpin.Equality.combine_integral
+#print axioms LinIsing.UISDC.RealSpin.Equality.combine_integral
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.combine_integral"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.combine_prob"
+#check @LinIsing.UISDC.RealSpin.Equality.combine_prob
+#print axioms LinIsing.UISDC.RealSpin.Equality.combine_prob
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.combine_prob"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.combine_set"
+#check @LinIsing.UISDC.RealSpin.Equality.combine_set
+#print axioms LinIsing.UISDC.RealSpin.Equality.combine_set
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.combine_set"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.combo_limit"
+#check @LinIsing.UISDC.RealSpin.Equality.combo_limit
+#print axioms LinIsing.UISDC.RealSpin.Equality.combo_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.combo_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.comparison"
+#check @LinIsing.UISDC.RealSpin.Equality.comparison
+#print axioms LinIsing.UISDC.RealSpin.Equality.comparison
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.comparison"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.comparison_box"
+#check @LinIsing.UISDC.RealSpin.Equality.comparison_box
+#print axioms LinIsing.UISDC.RealSpin.Equality.comparison_box
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.comparison_box"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.comparison_hole"
+#check @LinIsing.UISDC.RealSpin.Equality.comparison_hole
+#print axioms LinIsing.UISDC.RealSpin.Equality.comparison_hole
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.comparison_hole"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.critical_locals"
+#check @LinIsing.UISDC.RealSpin.Equality.critical_locals
+#print axioms LinIsing.UISDC.RealSpin.Equality.critical_locals
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.critical_locals"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.critical_sym"
+#check @LinIsing.UISDC.RealSpin.Equality.critical_sym
+#print axioms LinIsing.UISDC.RealSpin.Equality.critical_sym
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.critical_sym"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.critical_unique"
+#check @LinIsing.UISDC.RealSpin.Equality.critical_unique
+#print axioms LinIsing.UISDC.RealSpin.Equality.critical_unique
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.critical_unique"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.critical_zero"
+#check @LinIsing.UISDC.RealSpin.Equality.critical_zero
+#print axioms LinIsing.UISDC.RealSpin.Equality.critical_zero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.critical_zero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.cut_comparison_signed"
+#check @LinIsing.UISDC.RealSpin.Equality.cut_comparison_signed
+#print axioms LinIsing.UISDC.RealSpin.Equality.cut_comparison_signed
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.cut_comparison_signed"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.cylinder_regular"
+#check @LinIsing.UISDC.RealSpin.Equality.cylinder_regular
+#print axioms LinIsing.UISDC.RealSpin.Equality.cylinder_regular
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.cylinder_regular"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.energy"
+#check @LinIsing.UISDC.RealSpin.Equality.energy
+#print axioms LinIsing.UISDC.RealSpin.Equality.energy
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.energy"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.energy_coupled"
+#check @LinIsing.UISDC.RealSpin.Equality.energy_coupled
+#print axioms LinIsing.UISDC.RealSpin.Equality.energy_coupled
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.energy_coupled"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.energy_err"
+#check @LinIsing.UISDC.RealSpin.Equality.energy_err
+#print axioms LinIsing.UISDC.RealSpin.Equality.energy_err
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.energy_err"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.energy_middle"
+#check @LinIsing.UISDC.RealSpin.Equality.energy_middle
+#print axioms LinIsing.UISDC.RealSpin.Equality.energy_middle
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.energy_middle"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.energy_none"
+#check @LinIsing.UISDC.RealSpin.Equality.energy_none
+#print axioms LinIsing.UISDC.RealSpin.Equality.energy_none
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.energy_none"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.energy_some"
+#check @LinIsing.UISDC.RealSpin.Equality.energy_some
+#print axioms LinIsing.UISDC.RealSpin.Equality.energy_some
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.energy_some"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.energy_top"
+#check @LinIsing.UISDC.RealSpin.Equality.energy_top
+#print axioms LinIsing.UISDC.RealSpin.Equality.energy_top
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.energy_top"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.exposed"
+#check @LinIsing.UISDC.RealSpin.Equality.exposed
+#print axioms LinIsing.UISDC.RealSpin.Equality.exposed
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.exposed"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.exposed_eq"
+#check @LinIsing.UISDC.RealSpin.Equality.exposed_eq
+#print axioms LinIsing.UISDC.RealSpin.Equality.exposed_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.exposed_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.extra_free"
+#check @LinIsing.UISDC.RealSpin.Equality.extra_free
+#print axioms LinIsing.UISDC.RealSpin.Equality.extra_free
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.extra_free"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.field"
+#check @LinIsing.UISDC.RealSpin.Equality.field
+#print axioms LinIsing.UISDC.RealSpin.Equality.field
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.field"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.field_abs"
+#check @LinIsing.UISDC.RealSpin.Equality.field_abs
+#print axioms LinIsing.UISDC.RealSpin.Equality.field_abs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.field_abs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.fit"
+#check @LinIsing.UISDC.RealSpin.Equality.fit
+#print axioms LinIsing.UISDC.RealSpin.Equality.fit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.fit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.freeE"
+#check @LinIsing.UISDC.RealSpin.Equality.freeE
+#print axioms LinIsing.UISDC.RealSpin.Equality.freeE
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.freeE"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.freeE_eq"
+#check @LinIsing.UISDC.RealSpin.Equality.freeE_eq
+#print axioms LinIsing.UISDC.RealSpin.Equality.freeE_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.freeE_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.freeLaw"
+#check @LinIsing.UISDC.RealSpin.Equality.freeLaw
+#print axioms LinIsing.UISDC.RealSpin.Equality.freeLaw
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.freeLaw"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.freeLinear"
+#check @LinIsing.UISDC.RealSpin.Equality.freeLinear
+#print axioms LinIsing.UISDC.RealSpin.Equality.freeLinear
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.freeLinear"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.free_increase"
+#check @LinIsing.UISDC.RealSpin.Equality.free_increase
+#print axioms LinIsing.UISDC.RealSpin.Equality.free_increase
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.free_increase"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.free_invariant"
+#check @LinIsing.UISDC.RealSpin.Equality.free_invariant
+#print axioms LinIsing.UISDC.RealSpin.Equality.free_invariant
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.free_invariant"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.free_local"
+#check @LinIsing.UISDC.RealSpin.Equality.free_local
+#print axioms LinIsing.UISDC.RealSpin.Equality.free_local
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.free_local"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.free_local_flip"
+#check @LinIsing.UISDC.RealSpin.Equality.free_local_flip
+#print axioms LinIsing.UISDC.RealSpin.Equality.free_local_flip
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.free_local_flip"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.free_pair_law"
+#check @LinIsing.UISDC.RealSpin.Equality.free_pair_law
+#print axioms LinIsing.UISDC.RealSpin.Equality.free_pair_law
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.free_pair_law"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.free_pairs"
+#check @LinIsing.UISDC.RealSpin.Equality.free_pairs
+#print axioms LinIsing.UISDC.RealSpin.Equality.free_pairs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.free_pairs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.free_part_flip"
+#check @LinIsing.UISDC.RealSpin.Equality.free_part_flip
+#print axioms LinIsing.UISDC.RealSpin.Equality.free_part_flip
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.free_part_flip"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.free_pull"
+#check @LinIsing.UISDC.RealSpin.Equality.free_pull
+#print axioms LinIsing.UISDC.RealSpin.Equality.free_pull
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.free_pull"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.free_sum"
+#check @LinIsing.UISDC.RealSpin.Equality.free_sum
+#print axioms LinIsing.UISDC.RealSpin.Equality.free_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.free_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.full_mixture"
+#check @LinIsing.UISDC.RealSpin.Equality.full_mixture
+#print axioms LinIsing.UISDC.RealSpin.Equality.full_mixture
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.full_mixture"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.full_mixture_all"
+#check @LinIsing.UISDC.RealSpin.Equality.full_mixture_all
+#print axioms LinIsing.UISDC.RealSpin.Equality.full_mixture_all
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.full_mixture_all"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.gain"
+#check @LinIsing.UISDC.RealSpin.Equality.gain
+#print axioms LinIsing.UISDC.RealSpin.Equality.gain
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.gain"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.generated_all"
+#check @LinIsing.UISDC.RealSpin.Equality.generated_all
+#print axioms LinIsing.UISDC.RealSpin.Equality.generated_all
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.generated_all"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.half_mem"
+#check @LinIsing.UISDC.RealSpin.Equality.half_mem
+#print axioms LinIsing.UISDC.RealSpin.Equality.half_mem
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.half_mem"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.high_heat"
+#check @LinIsing.UISDC.RealSpin.Equality.high_heat
+#print axioms LinIsing.UISDC.RealSpin.Equality.high_heat
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.high_heat"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.hole_energy"
+#check @LinIsing.UISDC.RealSpin.Equality.hole_energy
+#print axioms LinIsing.UISDC.RealSpin.Equality.hole_energy
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.hole_energy"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.hole_strand"
+#check @LinIsing.UISDC.RealSpin.Equality.hole_strand
+#print axioms LinIsing.UISDC.RealSpin.Equality.hole_strand
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.hole_strand"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.interior"
+#check @LinIsing.UISDC.RealSpin.Equality.interior
+#print axioms LinIsing.UISDC.RealSpin.Equality.interior
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.interior"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.into"
+#check @LinIsing.UISDC.RealSpin.Equality.into
+#print axioms LinIsing.UISDC.RealSpin.Equality.into
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.into"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.invert"
+#check @LinIsing.UISDC.RealSpin.Equality.invert
+#print axioms LinIsing.UISDC.RealSpin.Equality.invert
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.invert"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.law_identity"
+#check @LinIsing.UISDC.RealSpin.Equality.law_identity
+#print axioms LinIsing.UISDC.RealSpin.Equality.law_identity
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.law_identity"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.law_sandwich"
+#check @LinIsing.UISDC.RealSpin.Equality.law_sandwich
+#print axioms LinIsing.UISDC.RealSpin.Equality.law_sandwich
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.law_sandwich"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.level_limit"
+#check @LinIsing.UISDC.RealSpin.Equality.level_limit
+#print axioms LinIsing.UISDC.RealSpin.Equality.level_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.level_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.link"
+#check @LinIsing.UISDC.RealSpin.Equality.link
+#print axioms LinIsing.UISDC.RealSpin.Equality.link
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.link"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.low_heat"
+#check @LinIsing.UISDC.RealSpin.Equality.low_heat
+#print axioms LinIsing.UISDC.RealSpin.Equality.low_heat
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.low_heat"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.magnet"
+#check @LinIsing.UISDC.RealSpin.Equality.magnet
+#print axioms LinIsing.UISDC.RealSpin.Equality.magnet
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.magnet"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.magnet_limit"
+#check @LinIsing.UISDC.RealSpin.Equality.magnet_limit
+#print axioms LinIsing.UISDC.RealSpin.Equality.magnet_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.magnet_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.mean_as_avg"
+#check @LinIsing.UISDC.RealSpin.Equality.mean_as_avg
+#print axioms LinIsing.UISDC.RealSpin.Equality.mean_as_avg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.mean_as_avg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.mean_order"
+#check @LinIsing.UISDC.RealSpin.Equality.mean_order
+#print axioms LinIsing.UISDC.RealSpin.Equality.mean_order
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.mean_order"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.measurable_flip"
+#check @LinIsing.UISDC.RealSpin.Equality.measurable_flip
+#print axioms LinIsing.UISDC.RealSpin.Equality.measurable_flip
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.measurable_flip"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.minus_cyl"
+#check @LinIsing.UISDC.RealSpin.Equality.minus_cyl
+#print axioms LinIsing.UISDC.RealSpin.Equality.minus_cyl
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.minus_cyl"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.mixture_all"
+#check @LinIsing.UISDC.RealSpin.Equality.mixture_all
+#print axioms LinIsing.UISDC.RealSpin.Equality.mixture_all
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.mixture_all"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.mixture_mean"
+#check @LinIsing.UISDC.RealSpin.Equality.mixture_mean
+#print axioms LinIsing.UISDC.RealSpin.Equality.mixture_mean
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.mixture_mean"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.open_or_critical"
+#check @LinIsing.UISDC.RealSpin.Equality.open_or_critical
+#print axioms LinIsing.UISDC.RealSpin.Equality.open_or_critical
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.open_or_critical"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.ordered_free"
+#check @LinIsing.UISDC.RealSpin.Equality.ordered_free
+#print axioms LinIsing.UISDC.RealSpin.Equality.ordered_free
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.ordered_free"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.original_box_states"
+#check @LinIsing.UISDC.RealSpin.Equality.original_box_states
+#print axioms LinIsing.UISDC.RealSpin.Equality.original_box_states
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.original_box_states"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.original_mixture"
+#check @LinIsing.UISDC.RealSpin.Equality.original_mixture
+#print axioms LinIsing.UISDC.RealSpin.Equality.original_mixture
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.original_mixture"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.pair_gen"
+#check @LinIsing.UISDC.RealSpin.Equality.pair_gen
+#print axioms LinIsing.UISDC.RealSpin.Equality.pair_gen
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.pair_gen"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.plus_cyl"
+#check @LinIsing.UISDC.RealSpin.Equality.plus_cyl
+#print axioms LinIsing.UISDC.RealSpin.Equality.plus_cyl
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.plus_cyl"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.plus_order"
+#check @LinIsing.UISDC.RealSpin.Equality.plus_order
+#print axioms LinIsing.UISDC.RealSpin.Equality.plus_order
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.plus_order"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.pressure_box"
+#check @LinIsing.UISDC.RealSpin.Equality.pressure_box
+#print axioms LinIsing.UISDC.RealSpin.Equality.pressure_box
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.pressure_box"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.pressure_limit"
+#check @LinIsing.UISDC.RealSpin.Equality.pressure_limit
+#print axioms LinIsing.UISDC.RealSpin.Equality.pressure_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.pressure_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.put"
+#check @LinIsing.UISDC.RealSpin.Equality.put
+#print axioms LinIsing.UISDC.RealSpin.Equality.put
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.put"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.realP_mono"
+#check @LinIsing.UISDC.RealSpin.Equality.realP_mono
+#print axioms LinIsing.UISDC.RealSpin.Equality.realP_mono
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.realP_mono"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.residual"
+#check @LinIsing.UISDC.RealSpin.Equality.residual
+#print axioms LinIsing.UISDC.RealSpin.Equality.residual
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.residual"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.restrictF"
+#check @LinIsing.UISDC.RealSpin.Equality.restrictF
+#print axioms LinIsing.UISDC.RealSpin.Equality.restrictF
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.restrictF"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.restrict_edge"
+#check @LinIsing.UISDC.RealSpin.Equality.restrict_edge
+#print axioms LinIsing.UISDC.RealSpin.Equality.restrict_edge
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.restrict_edge"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.reverse"
+#check @LinIsing.UISDC.RealSpin.Equality.reverse
+#print axioms LinIsing.UISDC.RealSpin.Equality.reverse
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.reverse"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.reverse_gibbs"
+#check @LinIsing.UISDC.RealSpin.Equality.reverse_gibbs
+#print axioms LinIsing.UISDC.RealSpin.Equality.reverse_gibbs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.reverse_gibbs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.revised_anisotropic"
+#check @LinIsing.UISDC.RealSpin.Equality.revised_anisotropic
+#print axioms LinIsing.UISDC.RealSpin.Equality.revised_anisotropic
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.revised_anisotropic"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.same"
+#check @LinIsing.UISDC.RealSpin.Equality.same
+#print axioms LinIsing.UISDC.RealSpin.Equality.same
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.same"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.shift_free"
+#check @LinIsing.UISDC.RealSpin.Equality.shift_free
+#print axioms LinIsing.UISDC.RealSpin.Equality.shift_free
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.shift_free"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.shift_site"
+#check @LinIsing.UISDC.RealSpin.Equality.shift_site
+#print axioms LinIsing.UISDC.RealSpin.Equality.shift_site
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.shift_site"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.shift_subset"
+#check @LinIsing.UISDC.RealSpin.Equality.shift_subset
+#print axioms LinIsing.UISDC.RealSpin.Equality.shift_subset
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.shift_subset"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.shifted"
+#check @LinIsing.UISDC.RealSpin.Equality.shifted
+#print axioms LinIsing.UISDC.RealSpin.Equality.shifted
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.shifted"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.shifted_pair"
+#check @LinIsing.UISDC.RealSpin.Equality.shifted_pair
+#print axioms LinIsing.UISDC.RealSpin.Equality.shifted_pair
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.shifted_pair"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.site"
+#check @LinIsing.UISDC.RealSpin.Equality.site
+#print axioms LinIsing.UISDC.RealSpin.Equality.site
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.site"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.site_abs"
+#check @LinIsing.UISDC.RealSpin.Equality.site_abs
+#print axioms LinIsing.UISDC.RealSpin.Equality.site_abs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.site_abs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.site_coupled"
+#check @LinIsing.UISDC.RealSpin.Equality.site_coupled
+#print axioms LinIsing.UISDC.RealSpin.Equality.site_coupled
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.site_coupled"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.site_inside"
+#check @LinIsing.UISDC.RealSpin.Equality.site_inside
+#print axioms LinIsing.UISDC.RealSpin.Equality.site_inside
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.site_inside"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.site_self"
+#check @LinIsing.UISDC.RealSpin.Equality.site_self
+#print axioms LinIsing.UISDC.RealSpin.Equality.site_self
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.site_self"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.site_some"
+#check @LinIsing.UISDC.RealSpin.Equality.site_some
+#print axioms LinIsing.UISDC.RealSpin.Equality.site_some
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.site_some"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.site_top"
+#check @LinIsing.UISDC.RealSpin.Equality.site_top
+#print axioms LinIsing.UISDC.RealSpin.Equality.site_top
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.site_top"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.spinSq"
+#check @LinIsing.UISDC.RealSpin.Equality.spinSq
+#print axioms LinIsing.UISDC.RealSpin.Equality.spinSq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.spinSq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.squeeze_cut"
+#check @LinIsing.UISDC.RealSpin.Equality.squeeze_cut
+#print axioms LinIsing.UISDC.RealSpin.Equality.squeeze_cut
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.squeeze_cut"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.strand"
+#check @LinIsing.UISDC.RealSpin.Equality.strand
+#print axioms LinIsing.UISDC.RealSpin.Equality.strand
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.strand"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.strand_coupled"
+#check @LinIsing.UISDC.RealSpin.Equality.strand_coupled
+#print axioms LinIsing.UISDC.RealSpin.Equality.strand_coupled
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.strand_coupled"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.strand_middle"
+#check @LinIsing.UISDC.RealSpin.Equality.strand_middle
+#print axioms LinIsing.UISDC.RealSpin.Equality.strand_middle
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.strand_middle"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.strand_none"
+#check @LinIsing.UISDC.RealSpin.Equality.strand_none
+#print axioms LinIsing.UISDC.RealSpin.Equality.strand_none
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.strand_none"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.strip_bound"
+#check @LinIsing.UISDC.RealSpin.Equality.strip_bound
+#print axioms LinIsing.UISDC.RealSpin.Equality.strip_bound
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.strip_bound"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.subRow"
+#check @LinIsing.UISDC.RealSpin.Equality.subRow
+#print axioms LinIsing.UISDC.RealSpin.Equality.subRow
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.subRow"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.subtract_link"
+#check @LinIsing.UISDC.RealSpin.Equality.subtract_link
+#print axioms LinIsing.UISDC.RealSpin.Equality.subtract_link
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.subtract_link"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.symmetric"
+#check @LinIsing.UISDC.RealSpin.Equality.symmetric
+#print axioms LinIsing.UISDC.RealSpin.Equality.symmetric
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.symmetric"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.symmetric_gibbs"
+#check @LinIsing.UISDC.RealSpin.Equality.symmetric_gibbs
+#print axioms LinIsing.UISDC.RealSpin.Equality.symmetric_gibbs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.symmetric_gibbs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.symmetric_pair"
+#check @LinIsing.UISDC.RealSpin.Equality.symmetric_pair
+#print axioms LinIsing.UISDC.RealSpin.Equality.symmetric_pair
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.symmetric_pair"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.tangent_comparison"
+#check @LinIsing.UISDC.RealSpin.Equality.tangent_comparison
+#print axioms LinIsing.UISDC.RealSpin.Equality.tangent_comparison
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.tangent_comparison"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.top"
+#check @LinIsing.UISDC.RealSpin.Equality.top
+#print axioms LinIsing.UISDC.RealSpin.Equality.top
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.top"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.true_box_states"
+#check @LinIsing.UISDC.RealSpin.Equality.true_box_states
+#print axioms LinIsing.UISDC.RealSpin.Equality.true_box_states
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.true_box_states"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.via_equilibrium"
+#check @LinIsing.UISDC.RealSpin.Equality.via_equilibrium
+#print axioms LinIsing.UISDC.RealSpin.Equality.via_equilibrium
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.via_equilibrium"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.weaker"
+#check @LinIsing.UISDC.RealSpin.Equality.weaker
+#print axioms LinIsing.UISDC.RealSpin.Equality.weaker
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.weaker"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.width"
+#check @LinIsing.UISDC.RealSpin.Equality.width
+#print axioms LinIsing.UISDC.RealSpin.Equality.width
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.width"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.width_fin"
+#check @LinIsing.UISDC.RealSpin.Equality.width_fin
+#print axioms LinIsing.UISDC.RealSpin.Equality.width_fin
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.width_fin"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Equality.width_pos"
+#check @LinIsing.UISDC.RealSpin.Equality.width_pos
+#print axioms LinIsing.UISDC.RealSpin.Equality.width_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Equality.width_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.Dispersion"
+#check @LinIsing.UISDC.RealSpin.FormFactor.Dispersion
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.Dispersion
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.Dispersion"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.Dispersion.norm"
+#check @LinIsing.UISDC.RealSpin.FormFactor.Dispersion.norm
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.Dispersion.norm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.Dispersion.norm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.Dispersion.rel"
+#check @LinIsing.UISDC.RealSpin.FormFactor.Dispersion.rel
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.Dispersion.rel
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.Dispersion.rel"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.Dispersion.wt"
+#check @LinIsing.UISDC.RealSpin.FormFactor.Dispersion.wt
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.Dispersion.wt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.Dispersion.wt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.K"
+#check @LinIsing.UISDC.RealSpin.FormFactor.K
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.K
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.K"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.Point"
+#check @LinIsing.UISDC.RealSpin.FormFactor.Point
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.Point
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.Point"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.Q"
+#check @LinIsing.UISDC.RealSpin.FormFactor.Q
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.Q
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.Q"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.condense"
+#check @LinIsing.UISDC.RealSpin.FormFactor.condense
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.condense
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.condense"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.den"
+#check @LinIsing.UISDC.RealSpin.FormFactor.den
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.den
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.den"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.diff"
+#check @LinIsing.UISDC.RealSpin.FormFactor.diff
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.diff
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.diff"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.diff_antisymm"
+#check @LinIsing.UISDC.RealSpin.FormFactor.diff_antisymm
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.diff_antisymm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.diff_antisymm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.four"
+#check @LinIsing.UISDC.RealSpin.FormFactor.four
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.four
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.four"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.kernel"
+#check @LinIsing.UISDC.RealSpin.FormFactor.kernel
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.kernel
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.kernel"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.kernel_antisymm"
+#check @LinIsing.UISDC.RealSpin.FormFactor.kernel_antisymm
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.kernel_antisymm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.kernel_antisymm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.mixing"
+#check @LinIsing.UISDC.RealSpin.FormFactor.mixing
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.mixing
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.mixing"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.mixing_eq"
+#check @LinIsing.UISDC.RealSpin.FormFactor.mixing_eq
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.mixing_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.mixing_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.mixing_skew"
+#check @LinIsing.UISDC.RealSpin.FormFactor.mixing_skew
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.mixing_skew
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.mixing_skew"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.norm_omega"
+#check @LinIsing.UISDC.RealSpin.FormFactor.norm_omega
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.norm_omega
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.norm_omega"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.omega"
+#check @LinIsing.UISDC.RealSpin.FormFactor.omega
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.omega
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.omega"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.omega_sq"
+#check @LinIsing.UISDC.RealSpin.FormFactor.omega_sq
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.omega_sq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.omega_sq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.pair_norm"
+#check @LinIsing.UISDC.RealSpin.FormFactor.pair_norm
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.pair_norm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.pair_norm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.paired"
+#check @LinIsing.UISDC.RealSpin.FormFactor.paired
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.paired
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.paired"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.prod_norm"
+#check @LinIsing.UISDC.RealSpin.FormFactor.prod_norm
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.prod_norm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.prod_norm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.signed_weight"
+#check @LinIsing.UISDC.RealSpin.FormFactor.signed_weight
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.signed_weight
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.signed_weight"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.six"
+#check @LinIsing.UISDC.RealSpin.FormFactor.six
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.six
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.six"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.spectral"
+#check @LinIsing.UISDC.RealSpin.FormFactor.spectral
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.spectral
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.spectral"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.vandermonde"
+#check @LinIsing.UISDC.RealSpin.FormFactor.vandermonde
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.vandermonde
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.vandermonde"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.vertex"
+#check @LinIsing.UISDC.RealSpin.FormFactor.vertex
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.vertex
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.vertex"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.vertex_norm"
+#check @LinIsing.UISDC.RealSpin.FormFactor.vertex_norm
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.vertex_norm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.vertex_norm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.weight"
+#check @LinIsing.UISDC.RealSpin.FormFactor.weight
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.weight
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.weight"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.weight_norm"
+#check @LinIsing.UISDC.RealSpin.FormFactor.weight_norm
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.weight_norm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.weight_norm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.FormFactor.Δ"
+#check @LinIsing.UISDC.RealSpin.FormFactor.Δ
+#print axioms LinIsing.UISDC.RealSpin.FormFactor.Δ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.FormFactor.Δ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.Local"
+#check @LinIsing.UISDC.RealSpin.Four.Local
+#print axioms LinIsing.UISDC.RealSpin.Four.Local
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.Local"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.Quad"
+#check @LinIsing.UISDC.RealSpin.Four.Quad
+#print axioms LinIsing.UISDC.RealSpin.Four.Quad
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.Quad"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.Row"
+#check @LinIsing.UISDC.RealSpin.Four.Row
+#print axioms LinIsing.UISDC.RealSpin.Four.Row
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.Row"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.W"
+#check @LinIsing.UISDC.RealSpin.Four.W
+#print axioms LinIsing.UISDC.RealSpin.Four.W
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.W"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.X"
+#check @LinIsing.UISDC.RealSpin.Four.X
+#print axioms LinIsing.UISDC.RealSpin.Four.X
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.X"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.Y"
+#check @LinIsing.UISDC.RealSpin.Four.Y
+#print axioms LinIsing.UISDC.RealSpin.Four.Y
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.Y"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.Z"
+#check @LinIsing.UISDC.RealSpin.Four.Z
+#print axioms LinIsing.UISDC.RealSpin.Four.Z
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.Z"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.b"
+#check @LinIsing.UISDC.RealSpin.Four.b
+#print axioms LinIsing.UISDC.RealSpin.Four.b
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.b"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.b_not"
+#check @LinIsing.UISDC.RealSpin.Four.b_not
+#print axioms LinIsing.UISDC.RealSpin.Four.b_not
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.b_not"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.b_sq"
+#check @LinIsing.UISDC.RealSpin.Four.b_sq
+#print axioms LinIsing.UISDC.RealSpin.Four.b_sq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.b_sq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.bond"
+#check @LinIsing.UISDC.RealSpin.Four.bond
+#print axioms LinIsing.UISDC.RealSpin.Four.bond
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.bond"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.bond_acts"
+#check @LinIsing.UISDC.RealSpin.Four.bond_acts
+#print axioms LinIsing.UISDC.RealSpin.Four.bond_acts
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.bond_acts"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.bond_expansion"
+#check @LinIsing.UISDC.RealSpin.Four.bond_expansion
+#print axioms LinIsing.UISDC.RealSpin.Four.bond_expansion
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.bond_expansion"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.box_ghs"
+#check @LinIsing.UISDC.RealSpin.Four.box_ghs
+#print axioms LinIsing.UISDC.RealSpin.Four.box_ghs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.box_ghs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.finite_graph_ghs"
+#check @LinIsing.UISDC.RealSpin.Four.finite_graph_ghs
+#print axioms LinIsing.UISDC.RealSpin.Four.finite_graph_ghs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.finite_graph_ghs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.localW"
+#check @LinIsing.UISDC.RealSpin.Four.localW
+#print axioms LinIsing.UISDC.RealSpin.Four.localW
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.localW"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.localX"
+#check @LinIsing.UISDC.RealSpin.Four.localX
+#print axioms LinIsing.UISDC.RealSpin.Four.localX
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.localX"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.localY"
+#check @LinIsing.UISDC.RealSpin.Four.localY
+#print axioms LinIsing.UISDC.RealSpin.Four.localY
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.localY"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.localZ"
+#check @LinIsing.UISDC.RealSpin.Four.localZ
+#print axioms LinIsing.UISDC.RealSpin.Four.localZ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.localZ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.local_one"
+#check @LinIsing.UISDC.RealSpin.Four.local_one
+#print axioms LinIsing.UISDC.RealSpin.Four.local_one
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.local_one"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.local_pos"
+#check @LinIsing.UISDC.RealSpin.Four.local_pos
+#print axioms LinIsing.UISDC.RealSpin.Four.local_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.local_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.mono"
+#check @LinIsing.UISDC.RealSpin.Four.mono
+#print axioms LinIsing.UISDC.RealSpin.Four.mono
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.mono"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.pack"
+#check @LinIsing.UISDC.RealSpin.Four.pack
+#print axioms LinIsing.UISDC.RealSpin.Four.pack
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.pack"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.parities"
+#check @LinIsing.UISDC.RealSpin.Four.parities
+#print axioms LinIsing.UISDC.RealSpin.Four.parities
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.parities"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.rows_nonneg"
+#check @LinIsing.UISDC.RealSpin.Four.rows_nonneg
+#print axioms LinIsing.UISDC.RealSpin.Four.rows_nonneg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.rows_nonneg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.simple_graph_ghs"
+#check @LinIsing.UISDC.RealSpin.Four.simple_graph_ghs
+#print axioms LinIsing.UISDC.RealSpin.Four.simple_graph_ghs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.simple_graph_ghs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.swapW"
+#check @LinIsing.UISDC.RealSpin.Four.swapW
+#print axioms LinIsing.UISDC.RealSpin.Four.swapW
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.swapW"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.swapW_on"
+#check @LinIsing.UISDC.RealSpin.Four.swapW_on
+#print axioms LinIsing.UISDC.RealSpin.Four.swapW_on
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.swapW_on"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.swapY"
+#check @LinIsing.UISDC.RealSpin.Four.swapY
+#print axioms LinIsing.UISDC.RealSpin.Four.swapY
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.swapY"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.swapY_on"
+#check @LinIsing.UISDC.RealSpin.Four.swapY_on
+#print axioms LinIsing.UISDC.RealSpin.Four.swapY_on
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.swapY_on"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.swapZ"
+#check @LinIsing.UISDC.RealSpin.Four.swapZ
+#print axioms LinIsing.UISDC.RealSpin.Four.swapZ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.swapZ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.swapZ_on"
+#check @LinIsing.UISDC.RealSpin.Four.swapZ_on
+#print axioms LinIsing.UISDC.RealSpin.Four.swapZ_on
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.swapZ_on"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.total"
+#check @LinIsing.UISDC.RealSpin.Four.total
+#print axioms LinIsing.UISDC.RealSpin.Four.total
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.total"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.total_acts"
+#check @LinIsing.UISDC.RealSpin.Four.total_acts
+#print axioms LinIsing.UISDC.RealSpin.Four.total_acts
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.total_acts"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.total_pack"
+#check @LinIsing.UISDC.RealSpin.Four.total_pack
+#print axioms LinIsing.UISDC.RealSpin.Four.total_pack
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.total_pack"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Four.weight_pack"
+#check @LinIsing.UISDC.RealSpin.Four.weight_pack
+#print axioms LinIsing.UISDC.RealSpin.Four.weight_pack
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Four.weight_pack"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.a_bij"
+#check @LinIsing.UISDC.RealSpin.Mesh.a_bij
+#print axioms LinIsing.UISDC.RealSpin.Mesh.a_bij
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.a_bij"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.a_coords"
+#check @LinIsing.UISDC.RealSpin.Mesh.a_coords
+#print axioms LinIsing.UISDC.RealSpin.Mesh.a_coords
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.a_coords"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.a_eq"
+#check @LinIsing.UISDC.RealSpin.Mesh.a_eq
+#print axioms LinIsing.UISDC.RealSpin.Mesh.a_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.a_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.a_sum"
+#check @LinIsing.UISDC.RealSpin.Mesh.a_sum
+#print axioms LinIsing.UISDC.RealSpin.Mesh.a_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.a_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.atNode"
+#check @LinIsing.UISDC.RealSpin.Mesh.atNode
+#print axioms LinIsing.UISDC.RealSpin.Mesh.atNode
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.atNode"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.at_first"
+#check @LinIsing.UISDC.RealSpin.Mesh.at_first
+#print axioms LinIsing.UISDC.RealSpin.Mesh.at_first
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.at_first"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.at_last"
+#check @LinIsing.UISDC.RealSpin.Mesh.at_last
+#print axioms LinIsing.UISDC.RealSpin.Mesh.at_last
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.at_last"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.at_strict"
+#check @LinIsing.UISDC.RealSpin.Mesh.at_strict
+#print axioms LinIsing.UISDC.RealSpin.Mesh.at_strict
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.at_strict"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.average"
+#check @LinIsing.UISDC.RealSpin.Mesh.average
+#print axioms LinIsing.UISDC.RealSpin.Mesh.average
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.average"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.block"
+#check @LinIsing.UISDC.RealSpin.Mesh.block
+#print axioms LinIsing.UISDC.RealSpin.Mesh.block
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.block"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.block_cover"
+#check @LinIsing.UISDC.RealSpin.Mesh.block_cover
+#print axioms LinIsing.UISDC.RealSpin.Mesh.block_cover
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.block_cover"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.block_disjoint"
+#check @LinIsing.UISDC.RealSpin.Mesh.block_disjoint
+#print axioms LinIsing.UISDC.RealSpin.Mesh.block_disjoint
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.block_disjoint"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.block_dist"
+#check @LinIsing.UISDC.RealSpin.Mesh.block_dist
+#print axioms LinIsing.UISDC.RealSpin.Mesh.block_dist
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.block_dist"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.block_error"
+#check @LinIsing.UISDC.RealSpin.Mesh.block_error
+#print axioms LinIsing.UISDC.RealSpin.Mesh.block_error
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.block_error"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.block_finite"
+#check @LinIsing.UISDC.RealSpin.Mesh.block_finite
+#print axioms LinIsing.UISDC.RealSpin.Mesh.block_finite
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.block_finite"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.block_mass"
+#check @LinIsing.UISDC.RealSpin.Mesh.block_mass
+#print axioms LinIsing.UISDC.RealSpin.Mesh.block_mass
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.block_mass"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.block_measure"
+#check @LinIsing.UISDC.RealSpin.Mesh.block_measure
+#print axioms LinIsing.UISDC.RealSpin.Mesh.block_measure
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.block_measure"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.block_subset"
+#check @LinIsing.UISDC.RealSpin.Mesh.block_subset
+#print axioms LinIsing.UISDC.RealSpin.Mesh.block_subset
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.block_subset"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.bound_sum"
+#check @LinIsing.UISDC.RealSpin.Mesh.bound_sum
+#print axioms LinIsing.UISDC.RealSpin.Mesh.bound_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.bound_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.box"
+#check @LinIsing.UISDC.RealSpin.Mesh.box
+#print axioms LinIsing.UISDC.RealSpin.Mesh.box
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.box"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.cell"
+#check @LinIsing.UISDC.RealSpin.Mesh.cell
+#print axioms LinIsing.UISDC.RealSpin.Mesh.cell
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.cell"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.cell_cover"
+#check @LinIsing.UISDC.RealSpin.Mesh.cell_cover
+#print axioms LinIsing.UISDC.RealSpin.Mesh.cell_cover
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.cell_cover"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.cell_mem"
+#check @LinIsing.UISDC.RealSpin.Mesh.cell_mem
+#print axioms LinIsing.UISDC.RealSpin.Mesh.cell_mem
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.cell_mem"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.cell_mvt"
+#check @LinIsing.UISDC.RealSpin.Mesh.cell_mvt
+#print axioms LinIsing.UISDC.RealSpin.Mesh.cell_mvt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.cell_mvt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.cell_points"
+#check @LinIsing.UISDC.RealSpin.Mesh.cell_points
+#print axioms LinIsing.UISDC.RealSpin.Mesh.cell_points
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.cell_points"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.cell_unique"
+#check @LinIsing.UISDC.RealSpin.Mesh.cell_unique
+#print axioms LinIsing.UISDC.RealSpin.Mesh.cell_unique
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.cell_unique"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.centered_bound"
+#check @LinIsing.UISDC.RealSpin.Mesh.centered_bound
+#print axioms LinIsing.UISDC.RealSpin.Mesh.centered_bound
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.centered_bound"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.closed"
+#check @LinIsing.UISDC.RealSpin.Mesh.closed
+#print axioms LinIsing.UISDC.RealSpin.Mesh.closed
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.closed"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.closed_compact"
+#check @LinIsing.UISDC.RealSpin.Mesh.closed_compact
+#print axioms LinIsing.UISDC.RealSpin.Mesh.closed_compact
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.closed_compact"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.cube_subset"
+#check @LinIsing.UISDC.RealSpin.Mesh.cube_subset
+#print axioms LinIsing.UISDC.RealSpin.Mesh.cube_subset
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.cube_subset"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.delta"
+#check @LinIsing.UISDC.RealSpin.Mesh.delta
+#print axioms LinIsing.UISDC.RealSpin.Mesh.delta
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.delta"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.delta_sub"
+#check @LinIsing.UISDC.RealSpin.Mesh.delta_sub
+#print axioms LinIsing.UISDC.RealSpin.Mesh.delta_sub
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.delta_sub"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.delta_uniform"
+#check @LinIsing.UISDC.RealSpin.Mesh.delta_uniform
+#print axioms LinIsing.UISDC.RealSpin.Mesh.delta_uniform
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.delta_uniform"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.delta_zero"
+#check @LinIsing.UISDC.RealSpin.Mesh.delta_zero
+#print axioms LinIsing.UISDC.RealSpin.Mesh.delta_zero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.delta_zero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.double_bound"
+#check @LinIsing.UISDC.RealSpin.Mesh.double_bound
+#print axioms LinIsing.UISDC.RealSpin.Mesh.double_bound
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.double_bound"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.double_zero"
+#check @LinIsing.UISDC.RealSpin.Mesh.double_zero
+#print axioms LinIsing.UISDC.RealSpin.Mesh.double_zero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.double_zero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.endpoint_sum"
+#check @LinIsing.UISDC.RealSpin.Mesh.endpoint_sum
+#print axioms LinIsing.UISDC.RealSpin.Mesh.endpoint_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.endpoint_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.forward_bound"
+#check @LinIsing.UISDC.RealSpin.Mesh.forward_bound
+#print axioms LinIsing.UISDC.RealSpin.Mesh.forward_bound
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.forward_bound"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.grid_reindex"
+#check @LinIsing.UISDC.RealSpin.Mesh.grid_reindex
+#print axioms LinIsing.UISDC.RealSpin.Mesh.grid_reindex
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.grid_reindex"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.idxA"
+#check @LinIsing.UISDC.RealSpin.Mesh.idxA
+#print axioms LinIsing.UISDC.RealSpin.Mesh.idxA
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.idxA"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.idxP"
+#check @LinIsing.UISDC.RealSpin.Mesh.idxP
+#print axioms LinIsing.UISDC.RealSpin.Mesh.idxP
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.idxP"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.integralMean"
+#check @LinIsing.UISDC.RealSpin.Mesh.integralMean
+#print axioms LinIsing.UISDC.RealSpin.Mesh.integralMean
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.integralMean"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.integral_cells"
+#check @LinIsing.UISDC.RealSpin.Mesh.integral_cells
+#print axioms LinIsing.UISDC.RealSpin.Mesh.integral_cells
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.integral_cells"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.left"
+#check @LinIsing.UISDC.RealSpin.Mesh.left
+#print axioms LinIsing.UISDC.RealSpin.Mesh.left
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.left"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.len_step"
+#check @LinIsing.UISDC.RealSpin.Mesh.len_step
+#print axioms LinIsing.UISDC.RealSpin.Mesh.len_step
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.len_step"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.len_top"
+#check @LinIsing.UISDC.RealSpin.Mesh.len_top
+#print axioms LinIsing.UISDC.RealSpin.Mesh.len_top
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.len_top"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.measurable_block"
+#check @LinIsing.UISDC.RealSpin.Mesh.measurable_block
+#print axioms LinIsing.UISDC.RealSpin.Mesh.measurable_block
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.measurable_block"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.mesh_zero"
+#check @LinIsing.UISDC.RealSpin.Mesh.mesh_zero
+#print axioms LinIsing.UISDC.RealSpin.Mesh.mesh_zero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.mesh_zero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.mid"
+#check @LinIsing.UISDC.RealSpin.Mesh.mid
+#print axioms LinIsing.UISDC.RealSpin.Mesh.mid
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.mid"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.node_bounds"
+#check @LinIsing.UISDC.RealSpin.Mesh.node_bounds
+#print axioms LinIsing.UISDC.RealSpin.Mesh.node_bounds
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.node_bounds"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.nodes_lt"
+#check @LinIsing.UISDC.RealSpin.Mesh.nodes_lt
+#print axioms LinIsing.UISDC.RealSpin.Mesh.nodes_lt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.nodes_lt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.p_bij"
+#check @LinIsing.UISDC.RealSpin.Mesh.p_bij
+#print axioms LinIsing.UISDC.RealSpin.Mesh.p_bij
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.p_bij"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.p_coords"
+#check @LinIsing.UISDC.RealSpin.Mesh.p_coords
+#print axioms LinIsing.UISDC.RealSpin.Mesh.p_coords
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.p_coords"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.p_eq"
+#check @LinIsing.UISDC.RealSpin.Mesh.p_eq
+#print axioms LinIsing.UISDC.RealSpin.Mesh.p_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.p_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.p_sum"
+#check @LinIsing.UISDC.RealSpin.Mesh.p_sum
+#print axioms LinIsing.UISDC.RealSpin.Mesh.p_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.p_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.riemann_bound"
+#check @LinIsing.UISDC.RealSpin.Mesh.riemann_bound
+#print axioms LinIsing.UISDC.RealSpin.Mesh.riemann_bound
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.riemann_bound"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.right"
+#check @LinIsing.UISDC.RealSpin.Mesh.right
+#print axioms LinIsing.UISDC.RealSpin.Mesh.right
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.right"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.right_eq"
+#check @LinIsing.UISDC.RealSpin.Mesh.right_eq
+#print axioms LinIsing.UISDC.RealSpin.Mesh.right_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.right_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.right_mem"
+#check @LinIsing.UISDC.RealSpin.Mesh.right_mem
+#print axioms LinIsing.UISDC.RealSpin.Mesh.right_mem
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.right_mem"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.sample"
+#check @LinIsing.UISDC.RealSpin.Mesh.sample
+#print axioms LinIsing.UISDC.RealSpin.Mesh.sample
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.sample"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.sample_mem"
+#check @LinIsing.UISDC.RealSpin.Mesh.sample_mem
+#print axioms LinIsing.UISDC.RealSpin.Mesh.sample_mem
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.sample_mem"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.step"
+#check @LinIsing.UISDC.RealSpin.Mesh.step
+#print axioms LinIsing.UISDC.RealSpin.Mesh.step
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.step"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.step_mul"
+#check @LinIsing.UISDC.RealSpin.Mesh.step_mul
+#print axioms LinIsing.UISDC.RealSpin.Mesh.step_mul
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.step_mul"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.step_pos"
+#check @LinIsing.UISDC.RealSpin.Mesh.step_pos
+#print axioms LinIsing.UISDC.RealSpin.Mesh.step_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.step_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.varying_riemann"
+#check @LinIsing.UISDC.RealSpin.Mesh.varying_riemann
+#print axioms LinIsing.UISDC.RealSpin.Mesh.varying_riemann
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.varying_riemann"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Mesh.width"
+#check @LinIsing.UISDC.RealSpin.Mesh.width
+#print axioms LinIsing.UISDC.RealSpin.Mesh.width
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Mesh.width"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.abs_prod_bound"
+#check @LinIsing.UISDC.RealSpin.Particles.abs_prod_bound
+#print axioms LinIsing.UISDC.RealSpin.Particles.abs_prod_bound
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.abs_prod_bound"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.active"
+#check @LinIsing.UISDC.RealSpin.Particles.active
+#print axioms LinIsing.UISDC.RealSpin.Particles.active
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.active"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.actual_tuple"
+#check @LinIsing.UISDC.RealSpin.Particles.actual_tuple
+#print axioms LinIsing.UISDC.RealSpin.Particles.actual_tuple
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.actual_tuple"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.all_sites"
+#check @LinIsing.UISDC.RealSpin.Particles.all_sites
+#print axioms LinIsing.UISDC.RealSpin.Particles.all_sites
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.all_sites"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.average_bound"
+#check @LinIsing.UISDC.RealSpin.Particles.average_bound
+#print axioms LinIsing.UISDC.RealSpin.Particles.average_bound
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.average_bound"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.base_bound"
+#check @LinIsing.UISDC.RealSpin.Particles.base_bound
+#print axioms LinIsing.UISDC.RealSpin.Particles.base_bound
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.base_bound"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.budget"
+#check @LinIsing.UISDC.RealSpin.Particles.budget
+#print axioms LinIsing.UISDC.RealSpin.Particles.budget
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.budget"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.budget_pos"
+#check @LinIsing.UISDC.RealSpin.Particles.budget_pos
+#print axioms LinIsing.UISDC.RealSpin.Particles.budget_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.budget_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.cap"
+#check @LinIsing.UISDC.RealSpin.Particles.cap
+#print axioms LinIsing.UISDC.RealSpin.Particles.cap
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.cap"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.cap_sum"
+#check @LinIsing.UISDC.RealSpin.Particles.cap_sum
+#print axioms LinIsing.UISDC.RealSpin.Particles.cap_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.cap_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.common"
+#check @LinIsing.UISDC.RealSpin.Particles.common
+#print axioms LinIsing.UISDC.RealSpin.Particles.common
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.common"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.continuous_weighted"
+#check @LinIsing.UISDC.RealSpin.Particles.continuous_weighted
+#print axioms LinIsing.UISDC.RealSpin.Particles.continuous_weighted
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.continuous_weighted"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.continuum"
+#check @LinIsing.UISDC.RealSpin.Particles.continuum
+#print axioms LinIsing.UISDC.RealSpin.Particles.continuum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.continuum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.continuum_K"
+#check @LinIsing.UISDC.RealSpin.Particles.continuum_K
+#print axioms LinIsing.UISDC.RealSpin.Particles.continuum_K
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.continuum_K"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.continuum_W"
+#check @LinIsing.UISDC.RealSpin.Particles.continuum_W
+#print axioms LinIsing.UISDC.RealSpin.Particles.continuum_W
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.continuum_W"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.continuum_neg"
+#check @LinIsing.UISDC.RealSpin.Particles.continuum_neg
+#print axioms LinIsing.UISDC.RealSpin.Particles.continuum_neg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.continuum_neg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.corrected"
+#check @LinIsing.UISDC.RealSpin.Particles.corrected
+#print axioms LinIsing.UISDC.RealSpin.Particles.corrected
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.corrected"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.corrected_average"
+#check @LinIsing.UISDC.RealSpin.Particles.corrected_average
+#print axioms LinIsing.UISDC.RealSpin.Particles.corrected_average
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.corrected_average"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.corrected_limit"
+#check @LinIsing.UISDC.RealSpin.Particles.corrected_limit
+#print axioms LinIsing.UISDC.RealSpin.Particles.corrected_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.corrected_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.cylinder_eq"
+#check @LinIsing.UISDC.RealSpin.Particles.cylinder_eq
+#print axioms LinIsing.UISDC.RealSpin.Particles.cylinder_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.cylinder_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.fiber_card"
+#check @LinIsing.UISDC.RealSpin.Particles.fiber_card
+#print axioms LinIsing.UISDC.RealSpin.Particles.fiber_card
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.fiber_card"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.grid_budget"
+#check @LinIsing.UISDC.RealSpin.Particles.grid_budget
+#print axioms LinIsing.UISDC.RealSpin.Particles.grid_budget
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.grid_budget"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.hyperbolic_squared"
+#check @LinIsing.UISDC.RealSpin.Particles.hyperbolic_squared
+#print axioms LinIsing.UISDC.RealSpin.Particles.hyperbolic_squared
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.hyperbolic_squared"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.leg"
+#check @LinIsing.UISDC.RealSpin.Particles.leg
+#print axioms LinIsing.UISDC.RealSpin.Particles.leg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.leg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.leg_budget"
+#check @LinIsing.UISDC.RealSpin.Particles.leg_budget
+#print axioms LinIsing.UISDC.RealSpin.Particles.leg_budget
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.leg_budget"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.leg_limit"
+#check @LinIsing.UISDC.RealSpin.Particles.leg_limit
+#print axioms LinIsing.UISDC.RealSpin.Particles.leg_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.leg_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.leg_product"
+#check @LinIsing.UISDC.RealSpin.Particles.leg_product
+#print axioms LinIsing.UISDC.RealSpin.Particles.leg_product
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.leg_product"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.one_body"
+#check @LinIsing.UISDC.RealSpin.Particles.one_body
+#print axioms LinIsing.UISDC.RealSpin.Particles.one_body
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.one_body"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.pair_diag"
+#check @LinIsing.UISDC.RealSpin.Particles.pair_diag
+#print axioms LinIsing.UISDC.RealSpin.Particles.pair_diag
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.pair_diag"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.pair_swap"
+#check @LinIsing.UISDC.RealSpin.Particles.pair_swap
+#print axioms LinIsing.UISDC.RealSpin.Particles.pair_swap
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.pair_swap"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.pair_symm"
+#check @LinIsing.UISDC.RealSpin.Particles.pair_symm
+#print axioms LinIsing.UISDC.RealSpin.Particles.pair_symm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.pair_symm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.pair_tuple"
+#check @LinIsing.UISDC.RealSpin.Particles.pair_tuple
+#print axioms LinIsing.UISDC.RealSpin.Particles.pair_tuple
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.pair_tuple"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.physical_mean"
+#check @LinIsing.UISDC.RealSpin.Particles.physical_mean
+#print axioms LinIsing.UISDC.RealSpin.Particles.physical_mean
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.physical_mean"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.plane_series"
+#check @LinIsing.UISDC.RealSpin.Particles.plane_series
+#print axioms LinIsing.UISDC.RealSpin.Particles.plane_series
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.plane_series"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.positive_diag"
+#check @LinIsing.UISDC.RealSpin.Particles.positive_diag
+#print axioms LinIsing.UISDC.RealSpin.Particles.positive_diag
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.positive_diag"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.positive_perm"
+#check @LinIsing.UISDC.RealSpin.Particles.positive_perm
+#print axioms LinIsing.UISDC.RealSpin.Particles.positive_perm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.positive_perm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.positive_series"
+#check @LinIsing.UISDC.RealSpin.Particles.positive_series
+#print axioms LinIsing.UISDC.RealSpin.Particles.positive_series
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.positive_series"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.residue_power"
+#check @LinIsing.UISDC.RealSpin.Particles.residue_power
+#print axioms LinIsing.UISDC.RealSpin.Particles.residue_power
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.residue_power"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.sector"
+#check @LinIsing.UISDC.RealSpin.Particles.sector
+#print axioms LinIsing.UISDC.RealSpin.Particles.sector
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.sector"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.sector_exists"
+#check @LinIsing.UISDC.RealSpin.Particles.sector_exists
+#print axioms LinIsing.UISDC.RealSpin.Particles.sector_exists
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.sector_exists"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.sector_formula"
+#check @LinIsing.UISDC.RealSpin.Particles.sector_formula
+#print axioms LinIsing.UISDC.RealSpin.Particles.sector_formula
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.sector_formula"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.sector_mem"
+#check @LinIsing.UISDC.RealSpin.Particles.sector_mem
+#print axioms LinIsing.UISDC.RealSpin.Particles.sector_mem
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.sector_mem"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.sector_nd"
+#check @LinIsing.UISDC.RealSpin.Particles.sector_nd
+#print axioms LinIsing.UISDC.RealSpin.Particles.sector_nd
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.sector_nd"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.sector_unique"
+#check @LinIsing.UISDC.RealSpin.Particles.sector_unique
+#print axioms LinIsing.UISDC.RealSpin.Particles.sector_unique
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.sector_unique"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.sine_bound"
+#check @LinIsing.UISDC.RealSpin.Particles.sine_bound
+#print axioms LinIsing.UISDC.RealSpin.Particles.sine_bound
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.sine_bound"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.sine_half"
+#check @LinIsing.UISDC.RealSpin.Particles.sine_half
+#print axioms LinIsing.UISDC.RealSpin.Particles.sine_half
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.sine_half"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.site_pair_bound"
+#check @LinIsing.UISDC.RealSpin.Particles.site_pair_bound
+#print axioms LinIsing.UISDC.RealSpin.Particles.site_pair_bound
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.site_pair_bound"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.term"
+#check @LinIsing.UISDC.RealSpin.Particles.term
+#print axioms LinIsing.UISDC.RealSpin.Particles.term
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.term"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.term_budget"
+#check @LinIsing.UISDC.RealSpin.Particles.term_budget
+#print axioms LinIsing.UISDC.RealSpin.Particles.term_budget
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.term_budget"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.term_limit"
+#check @LinIsing.UISDC.RealSpin.Particles.term_limit
+#print axioms LinIsing.UISDC.RealSpin.Particles.term_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.term_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.tuple_sector"
+#check @LinIsing.UISDC.RealSpin.Particles.tuple_sector
+#print axioms LinIsing.UISDC.RealSpin.Particles.tuple_sector
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.tuple_sector"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.vacuum"
+#check @LinIsing.UISDC.RealSpin.Particles.vacuum
+#print axioms LinIsing.UISDC.RealSpin.Particles.vacuum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.vacuum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.wave_cos"
+#check @LinIsing.UISDC.RealSpin.Particles.wave_cos
+#print axioms LinIsing.UISDC.RealSpin.Particles.wave_cos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.wave_cos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.weighted"
+#check @LinIsing.UISDC.RealSpin.Particles.weighted
+#print axioms LinIsing.UISDC.RealSpin.Particles.weighted
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.weighted"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.weighted_bound"
+#check @LinIsing.UISDC.RealSpin.Particles.weighted_bound
+#print axioms LinIsing.UISDC.RealSpin.Particles.weighted_bound
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.weighted_bound"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.width_limit"
+#check @LinIsing.UISDC.RealSpin.Particles.width_limit
+#print axioms LinIsing.UISDC.RealSpin.Particles.width_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.width_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Particles.zero_particle"
+#check @LinIsing.UISDC.RealSpin.Particles.zero_particle
+#print axioms LinIsing.UISDC.RealSpin.Particles.zero_particle
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Particles.zero_particle"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plane.periodic_onsite"
+#check @LinIsing.UISDC.RealSpin.Plane.periodic_onsite
+#print axioms LinIsing.UISDC.RealSpin.Plane.periodic_onsite
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plane.periodic_onsite"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plane.plane_onsite"
+#check @LinIsing.UISDC.RealSpin.Plane.plane_onsite
+#print axioms LinIsing.UISDC.RealSpin.Plane.plane_onsite
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plane.plane_onsite"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plane.real_open"
+#check @LinIsing.UISDC.RealSpin.Plane.real_open
+#print axioms LinIsing.UISDC.RealSpin.Plane.real_open
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plane.real_open"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plane.scalar_continuity"
+#check @LinIsing.UISDC.RealSpin.Plane.scalar_continuity
+#print axioms LinIsing.UISDC.RealSpin.Plane.scalar_continuity
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plane.scalar_continuity"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plane.seriesAt"
+#check @LinIsing.UISDC.RealSpin.Plane.seriesAt
+#print axioms LinIsing.UISDC.RealSpin.Plane.seriesAt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plane.seriesAt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plane.sumAt"
+#check @LinIsing.UISDC.RealSpin.Plane.sumAt
+#print axioms LinIsing.UISDC.RealSpin.Plane.sumAt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plane.sumAt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plane.sumAt_continuous"
+#check @LinIsing.UISDC.RealSpin.Plane.sumAt_continuous
+#print axioms LinIsing.UISDC.RealSpin.Plane.sumAt_continuous
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plane.sumAt_continuous"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plane.sumAt_real"
+#check @LinIsing.UISDC.RealSpin.Plane.sumAt_real
+#print axioms LinIsing.UISDC.RealSpin.Plane.sumAt_real
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plane.sumAt_real"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.Cylinder"
+#check @LinIsing.UISDC.RealSpin.Plus.Cylinder
+#print axioms LinIsing.UISDC.RealSpin.Plus.Cylinder
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.Cylinder"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.Cylinder.cont"
+#check @LinIsing.UISDC.RealSpin.Plus.Cylinder.cont
+#print axioms LinIsing.UISDC.RealSpin.Plus.Cylinder.cont
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.Cylinder.cont"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.Cylinder.ker"
+#check @LinIsing.UISDC.RealSpin.Plus.Cylinder.ker
+#print axioms LinIsing.UISDC.RealSpin.Plus.Cylinder.ker
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.Cylinder.ker"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.Cylinder.shift"
+#check @LinIsing.UISDC.RealSpin.Plus.Cylinder.shift
+#print axioms LinIsing.UISDC.RealSpin.Plus.Cylinder.shift
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.Cylinder.shift"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.FunctionOnSpins"
+#check @LinIsing.UISDC.RealSpin.Plus.FunctionOnSpins
+#print axioms LinIsing.UISDC.RealSpin.Plus.FunctionOnSpins
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.FunctionOnSpins"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.Realizes"
+#check @LinIsing.UISDC.RealSpin.Plus.Realizes
+#print axioms LinIsing.UISDC.RealSpin.Plus.Realizes
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.Realizes"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.Realizes.cylinder"
+#check @LinIsing.UISDC.RealSpin.Plus.Realizes.cylinder
+#print axioms LinIsing.UISDC.RealSpin.Plus.Realizes.cylinder
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.Realizes.cylinder"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.Realizes.dlr"
+#check @LinIsing.UISDC.RealSpin.Plus.Realizes.dlr
+#print axioms LinIsing.UISDC.RealSpin.Plus.Realizes.dlr
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.Realizes.dlr"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.Realizes.integral_ker"
+#check @LinIsing.UISDC.RealSpin.Plus.Realizes.integral_ker
+#print axioms LinIsing.UISDC.RealSpin.Plus.Realizes.integral_ker
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.Realizes.integral_ker"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.Realizes.pair_eq"
+#check @LinIsing.UISDC.RealSpin.Plus.Realizes.pair_eq
+#print axioms LinIsing.UISDC.RealSpin.Plus.Realizes.pair_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.Realizes.pair_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.Realizes.shift_eq"
+#check @LinIsing.UISDC.RealSpin.Plus.Realizes.shift_eq
+#print axioms LinIsing.UISDC.RealSpin.Plus.Realizes.shift_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.Realizes.shift_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.Realizes.shift_upper"
+#check @LinIsing.UISDC.RealSpin.Plus.Realizes.shift_upper
+#print axioms LinIsing.UISDC.RealSpin.Plus.Realizes.shift_upper
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.Realizes.shift_upper"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.Realizes.stationary"
+#check @LinIsing.UISDC.RealSpin.Plus.Realizes.stationary
+#print axioms LinIsing.UISDC.RealSpin.Plus.Realizes.stationary
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.Realizes.stationary"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.boxMeasure"
+#check @LinIsing.UISDC.RealSpin.Plus.boxMeasure
+#print axioms LinIsing.UISDC.RealSpin.Plus.boxMeasure
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.boxMeasure"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.boxMeasure_integral"
+#check @LinIsing.UISDC.RealSpin.Plus.boxMeasure_integral
+#print axioms LinIsing.UISDC.RealSpin.Plus.boxMeasure_integral
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.boxMeasure_integral"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.boxPMF"
+#check @LinIsing.UISDC.RealSpin.Plus.boxPMF
+#print axioms LinIsing.UISDC.RealSpin.Plus.boxPMF
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.boxPMF"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.cluster_aux"
+#check @LinIsing.UISDC.RealSpin.Plus.cluster_aux
+#print axioms LinIsing.UISDC.RealSpin.Plus.cluster_aux
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.cluster_aux"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.cluster_axis"
+#check @LinIsing.UISDC.RealSpin.Plus.cluster_axis
+#print axioms LinIsing.UISDC.RealSpin.Plus.cluster_axis
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.cluster_axis"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.conditional_twice"
+#check @LinIsing.UISDC.RealSpin.Plus.conditional_twice
+#print axioms LinIsing.UISDC.RealSpin.Plus.conditional_twice
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.conditional_twice"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.cylinder_converges"
+#check @LinIsing.UISDC.RealSpin.Plus.cylinder_converges
+#print axioms LinIsing.UISDC.RealSpin.Plus.cylinder_converges
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.cylinder_converges"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.cylinder_of_support"
+#check @LinIsing.UISDC.RealSpin.Plus.cylinder_of_support
+#print axioms LinIsing.UISDC.RealSpin.Plus.cylinder_of_support
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.cylinder_of_support"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.extMean"
+#check @LinIsing.UISDC.RealSpin.Plus.extMean
+#print axioms LinIsing.UISDC.RealSpin.Plus.extMean
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.extMean"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.extMean_1"
+#check @LinIsing.UISDC.RealSpin.Plus.extMean_1
+#print axioms LinIsing.UISDC.RealSpin.Plus.extMean_1
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.extMean_1"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.extMean_add"
+#check @LinIsing.UISDC.RealSpin.Plus.extMean_add
+#print axioms LinIsing.UISDC.RealSpin.Plus.extMean_add
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.extMean_add"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.extMean_ker"
+#check @LinIsing.UISDC.RealSpin.Plus.extMean_ker
+#print axioms LinIsing.UISDC.RealSpin.Plus.extMean_ker
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.extMean_ker"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.extMean_pair"
+#check @LinIsing.UISDC.RealSpin.Plus.extMean_pair
+#print axioms LinIsing.UISDC.RealSpin.Plus.extMean_pair
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.extMean_pair"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.extMean_pos"
+#check @LinIsing.UISDC.RealSpin.Plus.extMean_pos
+#print axioms LinIsing.UISDC.RealSpin.Plus.extMean_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.extMean_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.extMean_scale"
+#check @LinIsing.UISDC.RealSpin.Plus.extMean_scale
+#print axioms LinIsing.UISDC.RealSpin.Plus.extMean_scale
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.extMean_scale"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.extMean_spin"
+#check @LinIsing.UISDC.RealSpin.Plus.extMean_spin
+#print axioms LinIsing.UISDC.RealSpin.Plus.extMean_spin
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.extMean_spin"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.extMean_sub"
+#check @LinIsing.UISDC.RealSpin.Plus.extMean_sub
+#print axioms LinIsing.UISDC.RealSpin.Plus.extMean_sub
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.extMean_sub"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.extend_pullback"
+#check @LinIsing.UISDC.RealSpin.Plus.extend_pullback
+#print axioms LinIsing.UISDC.RealSpin.Plus.extend_pullback
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.extend_pullback"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.finite_cluster_aux"
+#check @LinIsing.UISDC.RealSpin.Plus.finite_cluster_aux
+#print axioms LinIsing.UISDC.RealSpin.Plus.finite_cluster_aux
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.finite_cluster_aux"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.hit"
+#check @LinIsing.UISDC.RealSpin.Plus.hit
+#print axioms LinIsing.UISDC.RealSpin.Plus.hit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.hit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.ker"
+#check @LinIsing.UISDC.RealSpin.Plus.ker
+#print axioms LinIsing.UISDC.RealSpin.Plus.ker
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.ker"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.ker_eq"
+#check @LinIsing.UISDC.RealSpin.Plus.ker_eq
+#print axioms LinIsing.UISDC.RealSpin.Plus.ker_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.ker_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.ker_splice"
+#check @LinIsing.UISDC.RealSpin.Plus.ker_splice
+#print axioms LinIsing.UISDC.RealSpin.Plus.ker_splice
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.ker_splice"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.localEvents"
+#check @LinIsing.UISDC.RealSpin.Plus.localEvents
+#print axioms LinIsing.UISDC.RealSpin.Plus.localEvents
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.localEvents"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.localEvents_gen"
+#check @LinIsing.UISDC.RealSpin.Plus.localEvents_gen
+#print axioms LinIsing.UISDC.RealSpin.Plus.localEvents_gen
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.localEvents_gen"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.localEvents_pi"
+#check @LinIsing.UISDC.RealSpin.Plus.localEvents_pi
+#print axioms LinIsing.UISDC.RealSpin.Plus.localEvents_pi
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.localEvents_pi"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.local_of_splice"
+#check @LinIsing.UISDC.RealSpin.Plus.local_of_splice
+#print axioms LinIsing.UISDC.RealSpin.Plus.local_of_splice
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.local_of_splice"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.move_ext"
+#check @LinIsing.UISDC.RealSpin.Plus.move_ext
+#print axioms LinIsing.UISDC.RealSpin.Plus.move_ext
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.move_ext"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.pair"
+#check @LinIsing.UISDC.RealSpin.Plus.pair
+#print axioms LinIsing.UISDC.RealSpin.Plus.pair
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.pair"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.pair_cylinder"
+#check @LinIsing.UISDC.RealSpin.Plus.pair_cylinder
+#print axioms LinIsing.UISDC.RealSpin.Plus.pair_cylinder
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.pair_cylinder"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.plus_mean_limit"
+#check @LinIsing.UISDC.RealSpin.Plus.plus_mean_limit
+#print axioms LinIsing.UISDC.RealSpin.Plus.plus_mean_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.plus_mean_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.plus_pair_limit"
+#check @LinIsing.UISDC.RealSpin.Plus.plus_pair_limit
+#print axioms LinIsing.UISDC.RealSpin.Plus.plus_pair_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.plus_pair_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.splice_twice"
+#check @LinIsing.UISDC.RealSpin.Plus.splice_twice
+#print axioms LinIsing.UISDC.RealSpin.Plus.splice_twice
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.splice_twice"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.state_and_cluster"
+#check @LinIsing.UISDC.RealSpin.Plus.state_and_cluster
+#print axioms LinIsing.UISDC.RealSpin.Plus.state_and_cluster
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.state_and_cluster"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Plus.state_exists"
+#check @LinIsing.UISDC.RealSpin.Plus.state_exists
+#print axioms LinIsing.UISDC.RealSpin.Plus.state_exists
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Plus.state_exists"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.Acts"
+#check @LinIsing.UISDC.RealSpin.Replica.Acts
+#print axioms LinIsing.UISDC.RealSpin.Replica.Acts
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.Acts"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.Acts.add"
+#check @LinIsing.UISDC.RealSpin.Replica.Acts.add
+#print axioms LinIsing.UISDC.RealSpin.Replica.Acts.add
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.Acts.add"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.Acts.at_site"
+#check @LinIsing.UISDC.RealSpin.Replica.Acts.at_site
+#print axioms LinIsing.UISDC.RealSpin.Replica.Acts.at_site
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.Acts.at_site"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.Acts.const"
+#check @LinIsing.UISDC.RealSpin.Replica.Acts.const
+#print axioms LinIsing.UISDC.RealSpin.Replica.Acts.const
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.Acts.const"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.Acts.exp"
+#check @LinIsing.UISDC.RealSpin.Replica.Acts.exp
+#print axioms LinIsing.UISDC.RealSpin.Replica.Acts.exp
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.Acts.exp"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.Acts.finset_sum"
+#check @LinIsing.UISDC.RealSpin.Replica.Acts.finset_sum
+#print axioms LinIsing.UISDC.RealSpin.Replica.Acts.finset_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.Acts.finset_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.Acts.mul"
+#check @LinIsing.UISDC.RealSpin.Replica.Acts.mul
+#print axioms LinIsing.UISDC.RealSpin.Replica.Acts.mul
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.Acts.mul"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.Acts.of_limit"
+#check @LinIsing.UISDC.RealSpin.Replica.Acts.of_limit
+#print axioms LinIsing.UISDC.RealSpin.Replica.Acts.of_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.Acts.of_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.Acts.pow"
+#check @LinIsing.UISDC.RealSpin.Replica.Acts.pow
+#print axioms LinIsing.UISDC.RealSpin.Replica.Acts.pow
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.Acts.pow"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.Acts.sum_nonneg"
+#check @LinIsing.UISDC.RealSpin.Replica.Acts.sum_nonneg
+#print axioms LinIsing.UISDC.RealSpin.Replica.Acts.sum_nonneg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.Acts.sum_nonneg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.Cone"
+#check @LinIsing.UISDC.RealSpin.Replica.Cone
+#print axioms LinIsing.UISDC.RealSpin.Replica.Cone
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.Cone"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.avg_add"
+#check @LinIsing.UISDC.RealSpin.Replica.avg_add
+#print axioms LinIsing.UISDC.RealSpin.Replica.avg_add
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.avg_add"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.avg_l"
+#check @LinIsing.UISDC.RealSpin.Replica.avg_l
+#print axioms LinIsing.UISDC.RealSpin.Replica.avg_l
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.avg_l"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.avg_minus"
+#check @LinIsing.UISDC.RealSpin.Replica.avg_minus
+#print axioms LinIsing.UISDC.RealSpin.Replica.avg_minus
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.avg_minus"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.avg_minus_minus"
+#check @LinIsing.UISDC.RealSpin.Replica.avg_minus_minus
+#print axioms LinIsing.UISDC.RealSpin.Replica.avg_minus_minus
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.avg_minus_minus"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.avg_neg"
+#check @LinIsing.UISDC.RealSpin.Replica.avg_neg
+#print axioms LinIsing.UISDC.RealSpin.Replica.avg_neg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.avg_neg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.avg_one"
+#check @LinIsing.UISDC.RealSpin.Replica.avg_one
+#print axioms LinIsing.UISDC.RealSpin.Replica.avg_one
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.avg_one"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.avg_plus"
+#check @LinIsing.UISDC.RealSpin.Replica.avg_plus
+#print axioms LinIsing.UISDC.RealSpin.Replica.avg_plus
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.avg_plus"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.avg_r"
+#check @LinIsing.UISDC.RealSpin.Replica.avg_r
+#print axioms LinIsing.UISDC.RealSpin.Replica.avg_r
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.avg_r"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.avg_split"
+#check @LinIsing.UISDC.RealSpin.Replica.avg_split
+#print axioms LinIsing.UISDC.RealSpin.Replica.avg_split
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.avg_split"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.avg_three"
+#check @LinIsing.UISDC.RealSpin.Replica.avg_three
+#print axioms LinIsing.UISDC.RealSpin.Replica.avg_three
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.avg_three"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.four_to_cumulant"
+#check @LinIsing.UISDC.RealSpin.Replica.four_to_cumulant
+#print axioms LinIsing.UISDC.RealSpin.Replica.four_to_cumulant
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.four_to_cumulant"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.minus"
+#check @LinIsing.UISDC.RealSpin.Replica.minus
+#print axioms LinIsing.UISDC.RealSpin.Replica.minus
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.minus"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.norm_square"
+#check @LinIsing.UISDC.RealSpin.Replica.norm_square
+#print axioms LinIsing.UISDC.RealSpin.Replica.norm_square
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.norm_square"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.norm_weight"
+#check @LinIsing.UISDC.RealSpin.Replica.norm_weight
+#print axioms LinIsing.UISDC.RealSpin.Replica.norm_weight
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.norm_weight"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.plus"
+#check @LinIsing.UISDC.RealSpin.Replica.plus
+#print axioms LinIsing.UISDC.RealSpin.Replica.plus
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.plus"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Replica.square"
+#check @LinIsing.UISDC.RealSpin.Replica.square
+#print axioms LinIsing.UISDC.RealSpin.Replica.square
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Replica.square"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.ScalarExpansion"
+#check @LinIsing.UISDC.RealSpin.ScalarExpansion
+#print axioms LinIsing.UISDC.RealSpin.ScalarExpansion
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.ScalarExpansion"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Boost"
+#check @LinIsing.UISDC.RealSpin.Spin.Boost
+#print axioms LinIsing.UISDC.RealSpin.Spin.Boost
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Boost"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Boost.c"
+#check @LinIsing.UISDC.RealSpin.Spin.Boost.c
+#print axioms LinIsing.UISDC.RealSpin.Spin.Boost.c
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Boost.c"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Boost.cs"
+#check @LinIsing.UISDC.RealSpin.Spin.Boost.cs
+#print axioms LinIsing.UISDC.RealSpin.Spin.Boost.cs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Boost.cs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Boost.double"
+#check @LinIsing.UISDC.RealSpin.Spin.Boost.double
+#print axioms LinIsing.UISDC.RealSpin.Spin.Boost.double
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Boost.double"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Boost.inv"
+#check @LinIsing.UISDC.RealSpin.Spin.Boost.inv
+#print axioms LinIsing.UISDC.RealSpin.Spin.Boost.inv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Boost.inv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Boost.inv_inv"
+#check @LinIsing.UISDC.RealSpin.Spin.Boost.inv_inv
+#print axioms LinIsing.UISDC.RealSpin.Spin.Boost.inv_inv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Boost.inv_inv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Boost.layer"
+#check @LinIsing.UISDC.RealSpin.Spin.Boost.layer
+#print axioms LinIsing.UISDC.RealSpin.Spin.Boost.layer
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Boost.layer"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Boost.layer_adj"
+#check @LinIsing.UISDC.RealSpin.Spin.Boost.layer_adj
+#print axioms LinIsing.UISDC.RealSpin.Spin.Boost.layer_adj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Boost.layer_adj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Boost.layer_inv"
+#check @LinIsing.UISDC.RealSpin.Spin.Boost.layer_inv
+#print axioms LinIsing.UISDC.RealSpin.Spin.Boost.layer_inv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Boost.layer_inv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Boost.layer_parity"
+#check @LinIsing.UISDC.RealSpin.Spin.Boost.layer_parity
+#print axioms LinIsing.UISDC.RealSpin.Spin.Boost.layer_parity
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Boost.layer_parity"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Boost.layer_reverse"
+#check @LinIsing.UISDC.RealSpin.Spin.Boost.layer_reverse
+#print axioms LinIsing.UISDC.RealSpin.Spin.Boost.layer_reverse
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Boost.layer_reverse"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Boost.norm"
+#check @LinIsing.UISDC.RealSpin.Spin.Boost.norm
+#print axioms LinIsing.UISDC.RealSpin.Spin.Boost.norm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Boost.norm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Boost.ru"
+#check @LinIsing.UISDC.RealSpin.Spin.Boost.ru
+#print axioms LinIsing.UISDC.RealSpin.Spin.Boost.ru
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Boost.ru"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Boost.rv"
+#check @LinIsing.UISDC.RealSpin.Spin.Boost.rv
+#print axioms LinIsing.UISDC.RealSpin.Spin.Boost.rv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Boost.rv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Boost.s"
+#check @LinIsing.UISDC.RealSpin.Spin.Boost.s
+#print axioms LinIsing.UISDC.RealSpin.Spin.Boost.s
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Boost.s"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Boost.star_c"
+#check @LinIsing.UISDC.RealSpin.Spin.Boost.star_c
+#print axioms LinIsing.UISDC.RealSpin.Spin.Boost.star_c
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Boost.star_c"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Boost.star_s"
+#check @LinIsing.UISDC.RealSpin.Spin.Boost.star_s
+#print axioms LinIsing.UISDC.RealSpin.Spin.Boost.star_s
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Boost.star_s"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Character"
+#check @LinIsing.UISDC.RealSpin.Spin.Character
+#print axioms LinIsing.UISDC.RealSpin.Spin.Character
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Character"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Character.eigen"
+#check @LinIsing.UISDC.RealSpin.Spin.Character.eigen
+#print axioms LinIsing.UISDC.RealSpin.Spin.Character.eigen
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Character.eigen"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Character.momentum"
+#check @LinIsing.UISDC.RealSpin.Spin.Character.momentum
+#print axioms LinIsing.UISDC.RealSpin.Spin.Character.momentum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Character.momentum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Character.parity"
+#check @LinIsing.UISDC.RealSpin.Spin.Character.parity
+#print axioms LinIsing.UISDC.RealSpin.Spin.Character.parity
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Character.parity"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Dominates"
+#check @LinIsing.UISDC.RealSpin.Spin.Dominates
+#print axioms LinIsing.UISDC.RealSpin.Spin.Dominates
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Dominates"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Dominates.mul"
+#check @LinIsing.UISDC.RealSpin.Spin.Dominates.mul
+#print axioms LinIsing.UISDC.RealSpin.Spin.Dominates.mul
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Dominates.mul"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Dominates.norm"
+#check @LinIsing.UISDC.RealSpin.Spin.Dominates.norm
+#print axioms LinIsing.UISDC.RealSpin.Spin.Dominates.norm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Dominates.norm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Dominates.pow"
+#check @LinIsing.UISDC.RealSpin.Spin.Dominates.pow
+#print axioms LinIsing.UISDC.RealSpin.Spin.Dominates.pow
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Dominates.pow"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Dominates.vanish"
+#check @LinIsing.UISDC.RealSpin.Spin.Dominates.vanish
+#print axioms LinIsing.UISDC.RealSpin.Spin.Dominates.vanish
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Dominates.vanish"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Frame"
+#check @LinIsing.UISDC.RealSpin.Spin.Frame
+#print axioms LinIsing.UISDC.RealSpin.Spin.Frame
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Frame"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Frame.aligned"
+#check @LinIsing.UISDC.RealSpin.Spin.Frame.aligned
+#print axioms LinIsing.UISDC.RealSpin.Spin.Frame.aligned
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Frame.aligned"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Frame.constantI"
+#check @LinIsing.UISDC.RealSpin.Spin.Frame.constantI
+#print axioms LinIsing.UISDC.RealSpin.Spin.Frame.constantI
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Frame.constantI"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Frame.diff"
+#check @LinIsing.UISDC.RealSpin.Spin.Frame.diff
+#print axioms LinIsing.UISDC.RealSpin.Spin.Frame.diff
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Frame.diff"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Frame.injective"
+#check @LinIsing.UISDC.RealSpin.Spin.Frame.injective
+#print axioms LinIsing.UISDC.RealSpin.Spin.Frame.injective
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Frame.injective"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Frame.phase"
+#check @LinIsing.UISDC.RealSpin.Spin.Frame.phase
+#print axioms LinIsing.UISDC.RealSpin.Spin.Frame.phase
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Frame.phase"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Frame.pos"
+#check @LinIsing.UISDC.RealSpin.Spin.Frame.pos
+#print axioms LinIsing.UISDC.RealSpin.Spin.Frame.pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Frame.pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Frame.reflected"
+#check @LinIsing.UISDC.RealSpin.Spin.Frame.reflected
+#print axioms LinIsing.UISDC.RealSpin.Spin.Frame.reflected
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Frame.reflected"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Frame.roots"
+#check @LinIsing.UISDC.RealSpin.Spin.Frame.roots
+#print axioms LinIsing.UISDC.RealSpin.Spin.Frame.roots
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Frame.roots"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Frame.system"
+#check @LinIsing.UISDC.RealSpin.Spin.Frame.system
+#print axioms LinIsing.UISDC.RealSpin.Spin.Frame.system
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Frame.system"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Frame.unit"
+#check @LinIsing.UISDC.RealSpin.Spin.Frame.unit
+#print axioms LinIsing.UISDC.RealSpin.Spin.Frame.unit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Frame.unit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Frame.vanish"
+#check @LinIsing.UISDC.RealSpin.Spin.Frame.vanish
+#print axioms LinIsing.UISDC.RealSpin.Spin.Frame.vanish
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Frame.vanish"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.char"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.char
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.char
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.char"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.character"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.character
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.character
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.character"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.charge"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.charge
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.charge
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.charge"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.cycle_pair"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.cycle_pair
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.cycle_pair
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.cycle_pair"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.cylinder_eq"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.cylinder_eq
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.cylinder_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.cylinder_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.cylinder_trace"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.cylinder_trace
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.cylinder_trace
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.cylinder_trace"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.dispersion"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.dispersion
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.dispersion
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.dispersion"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.eigen"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.eigen
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.eigen
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.eigen"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.even"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.even
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.even
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.even"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.even_limit"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.even_limit
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.even_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.even_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.frame"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.frame
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.frame
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.frame"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.full_limit"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.full_limit
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.full_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.full_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.hx"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.hx
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.hx
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.hx"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.mat"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.mat
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.mat
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.mat"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.momentum"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.momentum
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.momentum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.momentum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.move_spin"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.move_spin
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.move_spin
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.move_spin"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.occ"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.occ
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.occ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.occ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.occ_nil"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.occ_nil
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.occ_nil
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.occ_nil"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.occ_self"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.occ_self
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.occ_self
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.occ_self"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.odd_occ"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.odd_occ
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.odd_occ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.odd_occ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.parity"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.parity
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.parity
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.parity"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.parity_insert"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.parity_insert
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.parity_insert
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.parity_insert"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.parity_vac"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.parity_vac
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.parity_vac
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.parity_vac"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.radial"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.radial
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.radial
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.radial"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.readout"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.readout
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.readout
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.readout"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.readout_term"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.readout_term
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.readout_term
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.readout_term"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.resolution"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.resolution
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.resolution
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.resolution"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.rpos"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.rpos
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.rpos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.rpos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.rprod_bounds"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.rprod_bounds
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.rprod_bounds
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.rprod_bounds"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.scaled"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.scaled
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.scaled
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.scaled"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.scaled_comm"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.scaled_comm
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.scaled_comm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.scaled_comm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.scaled_eigen"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.scaled_eigen
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.scaled_eigen
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.scaled_eigen"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.scaled_periodic"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.scaled_periodic
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.scaled_periodic
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.scaled_periodic"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.scaled_pos"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.scaled_pos
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.scaled_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.scaled_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.shift_vac"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.shift_vac
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.shift_vac
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.shift_vac"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.signed_readout"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.signed_readout
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.signed_readout
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.signed_readout"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.trace_limit"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.trace_limit
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.trace_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.trace_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.trace_vac"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.trace_vac
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.trace_vac
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.trace_vac"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.twisted"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.twisted
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.twisted
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.twisted"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.vac"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.vac
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.vac
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.vac"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Grid.vacuumTrace"
+#check @LinIsing.UISDC.RealSpin.Spin.Grid.vacuumTrace
+#print axioms LinIsing.UISDC.RealSpin.Spin.Grid.vacuumTrace
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Grid.vacuumTrace"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.Twist"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.Twist
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.Twist
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.Twist"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.Twist.real"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.Twist.real
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.Twist.real
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.Twist.real"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.Twist.sq"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.Twist.sq
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.Twist.sq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.Twist.sq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.across"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.across
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.across
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.across"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.across_op"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.across_op
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.across_op
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.across_op"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.actP"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.actP
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.actP
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.actP"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.actQ"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.actQ
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.actQ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.actQ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.adj"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.adj
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.adj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.adj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.along"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.along
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.along
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.along"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.along_inside"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.along_inside
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.along_inside
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.along_inside"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.along_phase"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.along_phase
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.along_phase
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.along_phase"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.along_seam"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.along_seam
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.along_seam
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.along_seam"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.anti"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.anti
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.anti
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.anti"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.commP"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.commP
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.commP
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.commP"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.commQ"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.commQ
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.commQ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.commQ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.commute"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.commute
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.commute
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.commute"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.op"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.op
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.op
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.op"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.parity"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.parity
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.parity
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.parity"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.periodic"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.periodic
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.periodic
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.periodic"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.real"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.real
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.real
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.real"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.reverse"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.reverse
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.reverse
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.reverse"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.skewP"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.skewP
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.skewP
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.skewP"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.skewQ"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.skewQ
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.skewQ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.skewQ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.sq"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.sq
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.sq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.sq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.square"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.square
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.square
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.square"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.step"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.step
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.step
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.step"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.stepP"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.stepP
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.stepP
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.stepP"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.stepQ"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.stepQ
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.stepQ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.stepQ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.wave_eq"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.wave_eq
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.wave_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.wave_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Matching.wave_step"
+#check @LinIsing.UISDC.RealSpin.Spin.Matching.wave_step
+#print axioms LinIsing.UISDC.RealSpin.Spin.Matching.wave_step
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Matching.wave_step"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Reversal"
+#check @LinIsing.UISDC.RealSpin.Spin.Reversal
+#print axioms LinIsing.UISDC.RealSpin.Spin.Reversal
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Reversal"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Reversal.adj_mem"
+#check @LinIsing.UISDC.RealSpin.Spin.Reversal.adj_mem
+#print axioms LinIsing.UISDC.RealSpin.Spin.Reversal.adj_mem
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Reversal.adj_mem"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Reversal.first"
+#check @LinIsing.UISDC.RealSpin.Spin.Reversal.first
+#print axioms LinIsing.UISDC.RealSpin.Spin.Reversal.first
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Reversal.first"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Reversal.inv"
+#check @LinIsing.UISDC.RealSpin.Spin.Reversal.inv
+#print axioms LinIsing.UISDC.RealSpin.Spin.Reversal.inv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Reversal.inv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Reversal.p_mem"
+#check @LinIsing.UISDC.RealSpin.Spin.Reversal.p_mem
+#print axioms LinIsing.UISDC.RealSpin.Spin.Reversal.p_mem
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Reversal.p_mem"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Reversal.q_mem"
+#check @LinIsing.UISDC.RealSpin.Spin.Reversal.q_mem
+#print axioms LinIsing.UISDC.RealSpin.Spin.Reversal.q_mem
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Reversal.q_mem"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Reversal.reverser"
+#check @LinIsing.UISDC.RealSpin.Spin.Reversal.reverser
+#print axioms LinIsing.UISDC.RealSpin.Spin.Reversal.reverser
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Reversal.reverser"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Reversal.second"
+#check @LinIsing.UISDC.RealSpin.Spin.Reversal.second
+#print axioms LinIsing.UISDC.RealSpin.Spin.Reversal.second
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Reversal.second"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Reversal.unit"
+#check @LinIsing.UISDC.RealSpin.Spin.Reversal.unit
+#print axioms LinIsing.UISDC.RealSpin.Spin.Reversal.unit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Reversal.unit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Row"
+#check @LinIsing.UISDC.RealSpin.Spin.Row
+#print axioms LinIsing.UISDC.RealSpin.Spin.Row
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Row"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Shell"
+#check @LinIsing.UISDC.RealSpin.Spin.Shell
+#print axioms LinIsing.UISDC.RealSpin.Spin.Shell
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Shell"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Shell.diag"
+#check @LinIsing.UISDC.RealSpin.Spin.Shell.diag
+#print axioms LinIsing.UISDC.RealSpin.Spin.Shell.diag
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Shell.diag"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Shell.eigen"
+#check @LinIsing.UISDC.RealSpin.Spin.Shell.eigen
+#print axioms LinIsing.UISDC.RealSpin.Spin.Shell.eigen
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Shell.eigen"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Shell.evalP"
+#check @LinIsing.UISDC.RealSpin.Spin.Shell.evalP
+#print axioms LinIsing.UISDC.RealSpin.Spin.Shell.evalP
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Shell.evalP"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Shell.evalQ"
+#check @LinIsing.UISDC.RealSpin.Spin.Shell.evalQ
+#print axioms LinIsing.UISDC.RealSpin.Spin.Shell.evalQ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Shell.evalQ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Shell.half"
+#check @LinIsing.UISDC.RealSpin.Spin.Shell.half
+#print axioms LinIsing.UISDC.RealSpin.Spin.Shell.half
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Shell.half"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Shell.ne"
+#check @LinIsing.UISDC.RealSpin.Spin.Shell.ne
+#print axioms LinIsing.UISDC.RealSpin.Spin.Shell.ne
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Shell.ne"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Shell.real"
+#check @LinIsing.UISDC.RealSpin.Spin.Shell.real
+#print axioms LinIsing.UISDC.RealSpin.Spin.Shell.real
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Shell.real"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.X"
+#check @LinIsing.UISDC.RealSpin.Spin.X
+#print axioms LinIsing.UISDC.RealSpin.Spin.X
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.X"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.X_string"
+#check @LinIsing.UISDC.RealSpin.Spin.X_string
+#print axioms LinIsing.UISDC.RealSpin.Spin.X_string
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.X_string"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Xs"
+#check @LinIsing.UISDC.RealSpin.Spin.Xs
+#print axioms LinIsing.UISDC.RealSpin.Spin.Xs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Xs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Xs_adj"
+#check @LinIsing.UISDC.RealSpin.Spin.Xs_adj
+#print axioms LinIsing.UISDC.RealSpin.Spin.Xs_adj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Xs_adj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Xs_comm"
+#check @LinIsing.UISDC.RealSpin.Spin.Xs_comm
+#print axioms LinIsing.UISDC.RealSpin.Spin.Xs_comm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Xs_comm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Xs_empty"
+#check @LinIsing.UISDC.RealSpin.Spin.Xs_empty
+#print axioms LinIsing.UISDC.RealSpin.Spin.Xs_empty
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Xs_empty"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Xs_inv"
+#check @LinIsing.UISDC.RealSpin.Spin.Xs_inv
+#print axioms LinIsing.UISDC.RealSpin.Spin.Xs_inv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Xs_inv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Xs_transpose"
+#check @LinIsing.UISDC.RealSpin.Spin.Xs_transpose
+#print axioms LinIsing.UISDC.RealSpin.Spin.Xs_transpose
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Xs_transpose"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Xs_xor"
+#check @LinIsing.UISDC.RealSpin.Spin.Xs_xor
+#print axioms LinIsing.UISDC.RealSpin.Spin.Xs_xor
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Xs_xor"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Z"
+#check @LinIsing.UISDC.RealSpin.Spin.Z
+#print axioms LinIsing.UISDC.RealSpin.Spin.Z
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Z"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.ZZ_cat"
+#check @LinIsing.UISDC.RealSpin.Spin.ZZ_cat
+#print axioms LinIsing.UISDC.RealSpin.Spin.ZZ_cat
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.ZZ_cat"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.ZZ_same"
+#check @LinIsing.UISDC.RealSpin.Spin.ZZ_same
+#print axioms LinIsing.UISDC.RealSpin.Spin.ZZ_same
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.ZZ_same"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Z_Xs"
+#check @LinIsing.UISDC.RealSpin.Spin.Z_Xs
+#print axioms LinIsing.UISDC.RealSpin.Spin.Z_Xs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Z_Xs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Z_Xs_neg"
+#check @LinIsing.UISDC.RealSpin.Spin.Z_Xs_neg
+#print axioms LinIsing.UISDC.RealSpin.Spin.Z_Xs_neg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Z_Xs_neg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Z_Xs_pos"
+#check @LinIsing.UISDC.RealSpin.Spin.Z_Xs_pos
+#print axioms LinIsing.UISDC.RealSpin.Spin.Z_Xs_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Z_Xs_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Z_adj"
+#check @LinIsing.UISDC.RealSpin.Spin.Z_adj
+#print axioms LinIsing.UISDC.RealSpin.Spin.Z_adj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Z_adj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Z_comm"
+#check @LinIsing.UISDC.RealSpin.Spin.Z_comm
+#print axioms LinIsing.UISDC.RealSpin.Spin.Z_comm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Z_comm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Z_inv"
+#check @LinIsing.UISDC.RealSpin.Spin.Z_inv
+#print axioms LinIsing.UISDC.RealSpin.Spin.Z_inv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Z_inv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.Z_transpose"
+#check @LinIsing.UISDC.RealSpin.Spin.Z_transpose
+#print axioms LinIsing.UISDC.RealSpin.Spin.Z_transpose
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.Z_transpose"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.across_entry"
+#check @LinIsing.UISDC.RealSpin.Spin.across_entry
+#print axioms LinIsing.UISDC.RealSpin.Spin.across_entry
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.across_entry"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.agreesOff"
+#check @LinIsing.UISDC.RealSpin.Spin.agreesOff
+#print axioms LinIsing.UISDC.RealSpin.Spin.agreesOff
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.agreesOff"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.allFlip"
+#check @LinIsing.UISDC.RealSpin.Spin.allFlip
+#print axioms LinIsing.UISDC.RealSpin.Spin.allFlip
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.allFlip"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.allFlip_Z"
+#check @LinIsing.UISDC.RealSpin.Spin.allFlip_Z
+#print axioms LinIsing.UISDC.RealSpin.Spin.allFlip_Z
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.allFlip_Z"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.allFlip_p"
+#check @LinIsing.UISDC.RealSpin.Spin.allFlip_p
+#print axioms LinIsing.UISDC.RealSpin.Spin.allFlip_p
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.allFlip_p"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.allFlip_q"
+#check @LinIsing.UISDC.RealSpin.Spin.allFlip_q
+#print axioms LinIsing.UISDC.RealSpin.Spin.allFlip_q
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.allFlip_q"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.ann"
+#check @LinIsing.UISDC.RealSpin.Spin.ann
+#print axioms LinIsing.UISDC.RealSpin.Spin.ann
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.ann"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.ann_adj"
+#check @LinIsing.UISDC.RealSpin.Spin.ann_adj
+#print axioms LinIsing.UISDC.RealSpin.Spin.ann_adj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.ann_adj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.anti_character"
+#check @LinIsing.UISDC.RealSpin.Spin.anti_character
+#print axioms LinIsing.UISDC.RealSpin.Spin.anti_character
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.anti_character"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.atom"
+#check @LinIsing.UISDC.RealSpin.Spin.atom
+#print axioms LinIsing.UISDC.RealSpin.Spin.atom
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.atom"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.before"
+#check @LinIsing.UISDC.RealSpin.Spin.before
+#print axioms LinIsing.UISDC.RealSpin.Spin.before
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.before"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.betweenSum"
+#check @LinIsing.UISDC.RealSpin.Spin.betweenSum
+#print axioms LinIsing.UISDC.RealSpin.Spin.betweenSum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.betweenSum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.boost"
+#check @LinIsing.UISDC.RealSpin.Spin.boost
+#print axioms LinIsing.UISDC.RealSpin.Spin.boost
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.boost"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.boost_act"
+#check @LinIsing.UISDC.RealSpin.Spin.boost_act
+#print axioms LinIsing.UISDC.RealSpin.Spin.boost_act
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.boost_act"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.boost_comm"
+#check @LinIsing.UISDC.RealSpin.Spin.boost_comm
+#print axioms LinIsing.UISDC.RealSpin.Spin.boost_comm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.boost_comm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.boost_inv"
+#check @LinIsing.UISDC.RealSpin.Spin.boost_inv
+#print axioms LinIsing.UISDC.RealSpin.Spin.boost_inv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.boost_inv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.boost_move"
+#check @LinIsing.UISDC.RealSpin.Spin.boost_move
+#print axioms LinIsing.UISDC.RealSpin.Spin.boost_move
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.boost_move"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.boost_square"
+#check @LinIsing.UISDC.RealSpin.Spin.boost_square
+#print axioms LinIsing.UISDC.RealSpin.Spin.boost_square
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.boost_square"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.cat"
+#check @LinIsing.UISDC.RealSpin.Spin.cat
+#print axioms LinIsing.UISDC.RealSpin.Spin.cat
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.cat"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.cat_mode"
+#check @LinIsing.UISDC.RealSpin.Spin.cat_mode
+#print axioms LinIsing.UISDC.RealSpin.Spin.cat_mode
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.cat_mode"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.cat_ne"
+#check @LinIsing.UISDC.RealSpin.Spin.cat_ne
+#print axioms LinIsing.UISDC.RealSpin.Spin.cat_ne
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.cat_ne"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.cat_op"
+#check @LinIsing.UISDC.RealSpin.Spin.cat_op
+#print axioms LinIsing.UISDC.RealSpin.Spin.cat_op
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.cat_op"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.cat_pq"
+#check @LinIsing.UISDC.RealSpin.Spin.cat_pq
+#print axioms LinIsing.UISDC.RealSpin.Spin.cat_pq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.cat_pq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.chain"
+#check @LinIsing.UISDC.RealSpin.Spin.chain
+#print axioms LinIsing.UISDC.RealSpin.Spin.chain
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.chain"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.chain_const"
+#check @LinIsing.UISDC.RealSpin.Spin.chain_const
+#print axioms LinIsing.UISDC.RealSpin.Spin.chain_const
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.chain_const"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.characters"
+#check @LinIsing.UISDC.RealSpin.Spin.characters
+#print axioms LinIsing.UISDC.RealSpin.Spin.characters
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.characters"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.complex_prod"
+#check @LinIsing.UISDC.RealSpin.Spin.complex_prod
+#print axioms LinIsing.UISDC.RealSpin.Spin.complex_prod
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.complex_prod"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.conj_phaseTerm"
+#check @LinIsing.UISDC.RealSpin.Spin.conj_phaseTerm
+#print axioms LinIsing.UISDC.RealSpin.Spin.conj_phaseTerm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.conj_phaseTerm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.contraction"
+#check @LinIsing.UISDC.RealSpin.Spin.contraction
+#print axioms LinIsing.UISDC.RealSpin.Spin.contraction
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.contraction"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.coupleX"
+#check @LinIsing.UISDC.RealSpin.Spin.coupleX
+#print axioms LinIsing.UISDC.RealSpin.Spin.coupleX
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.coupleX"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.coupleX_c"
+#check @LinIsing.UISDC.RealSpin.Spin.coupleX_c
+#print axioms LinIsing.UISDC.RealSpin.Spin.coupleX_c
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.coupleX_c"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.coupleX_half"
+#check @LinIsing.UISDC.RealSpin.Spin.coupleX_half
+#print axioms LinIsing.UISDC.RealSpin.Spin.coupleX_half
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.coupleX_half"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.coupleX_s"
+#check @LinIsing.UISDC.RealSpin.Spin.coupleX_s
+#print axioms LinIsing.UISDC.RealSpin.Spin.coupleX_s
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.coupleX_s"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.coupleY"
+#check @LinIsing.UISDC.RealSpin.Spin.coupleY
+#print axioms LinIsing.UISDC.RealSpin.Spin.coupleY
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.coupleY"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.coupleY_c"
+#check @LinIsing.UISDC.RealSpin.Spin.coupleY_c
+#print axioms LinIsing.UISDC.RealSpin.Spin.coupleY_c
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.coupleY_c"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.coupleY_s"
+#check @LinIsing.UISDC.RealSpin.Spin.coupleY_s
+#print axioms LinIsing.UISDC.RealSpin.Spin.coupleY_s
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.coupleY_s"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.couple_between"
+#check @LinIsing.UISDC.RealSpin.Spin.couple_between
+#print axioms LinIsing.UISDC.RealSpin.Spin.couple_between
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.couple_between"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.couple_edge"
+#check @LinIsing.UISDC.RealSpin.Spin.couple_edge
+#print axioms LinIsing.UISDC.RealSpin.Spin.couple_edge
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.couple_edge"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.couple_pair"
+#check @LinIsing.UISDC.RealSpin.Spin.couple_pair
+#print axioms LinIsing.UISDC.RealSpin.Spin.couple_pair
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.couple_pair"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.couple_side"
+#check @LinIsing.UISDC.RealSpin.Spin.couple_side
+#print axioms LinIsing.UISDC.RealSpin.Spin.couple_side
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.couple_side"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.cycleEnergy"
+#check @LinIsing.UISDC.RealSpin.Spin.cycleEnergy
+#print axioms LinIsing.UISDC.RealSpin.Spin.cycleEnergy
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.cycleEnergy"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.cycleEnergy_eq"
+#check @LinIsing.UISDC.RealSpin.Spin.cycleEnergy_eq
+#print axioms LinIsing.UISDC.RealSpin.Spin.cycleEnergy_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.cycleEnergy_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.cyclePair"
+#check @LinIsing.UISDC.RealSpin.Spin.cyclePair
+#print axioms LinIsing.UISDC.RealSpin.Spin.cyclePair
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.cyclePair"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.cycle_insert"
+#check @LinIsing.UISDC.RealSpin.Spin.cycle_insert
+#print axioms LinIsing.UISDC.RealSpin.Spin.cycle_insert
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.cycle_insert"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.cycle_marked"
+#check @LinIsing.UISDC.RealSpin.Spin.cycle_marked
+#print axioms LinIsing.UISDC.RealSpin.Spin.cycle_marked
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.cycle_marked"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.cycle_product"
+#check @LinIsing.UISDC.RealSpin.Spin.cycle_product
+#print axioms LinIsing.UISDC.RealSpin.Spin.cycle_product
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.cycle_product"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.cycle_trace"
+#check @LinIsing.UISDC.RealSpin.Spin.cycle_trace
+#print axioms LinIsing.UISDC.RealSpin.Spin.cycle_trace
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.cycle_trace"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.diagonalTerm"
+#check @LinIsing.UISDC.RealSpin.Spin.diagonalTerm
+#print axioms LinIsing.UISDC.RealSpin.Spin.diagonalTerm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.diagonalTerm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.edgeValue"
+#check @LinIsing.UISDC.RealSpin.Spin.edgeValue
+#print axioms LinIsing.UISDC.RealSpin.Spin.edgeValue
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.edgeValue"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.entry"
+#check @LinIsing.UISDC.RealSpin.Spin.entry
+#print axioms LinIsing.UISDC.RealSpin.Spin.entry
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.entry"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.entry_pos"
+#check @LinIsing.UISDC.RealSpin.Spin.entry_pos
+#print axioms LinIsing.UISDC.RealSpin.Spin.entry_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.entry_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.exp_sq"
+#check @LinIsing.UISDC.RealSpin.Spin.exp_sq
+#print axioms LinIsing.UISDC.RealSpin.Spin.exp_sq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.exp_sq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.flip"
+#check @LinIsing.UISDC.RealSpin.Spin.flip
+#print axioms LinIsing.UISDC.RealSpin.Spin.flip
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.flip"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.flip_cat"
+#check @LinIsing.UISDC.RealSpin.Spin.flip_cat
+#print axioms LinIsing.UISDC.RealSpin.Spin.flip_cat
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.flip_cat"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.flip_flip"
+#check @LinIsing.UISDC.RealSpin.Spin.flip_flip
+#print axioms LinIsing.UISDC.RealSpin.Spin.flip_flip
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.flip_flip"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.flip_same"
+#check @LinIsing.UISDC.RealSpin.Spin.flip_same
+#print axioms LinIsing.UISDC.RealSpin.Spin.flip_same
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.flip_same"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.gate"
+#check @LinIsing.UISDC.RealSpin.Spin.gate
+#print axioms LinIsing.UISDC.RealSpin.Spin.gate
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.gate"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.gate_charge"
+#check @LinIsing.UISDC.RealSpin.Spin.gate_charge
+#print axioms LinIsing.UISDC.RealSpin.Spin.gate_charge
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.gate_charge"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.gate_inside"
+#check @LinIsing.UISDC.RealSpin.Spin.gate_inside
+#print axioms LinIsing.UISDC.RealSpin.Spin.gate_inside
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.gate_inside"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.gate_string"
+#check @LinIsing.UISDC.RealSpin.Spin.gate_string
+#print axioms LinIsing.UISDC.RealSpin.Spin.gate_string
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.gate_string"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.gate_wrap"
+#check @LinIsing.UISDC.RealSpin.Spin.gate_wrap
+#print axioms LinIsing.UISDC.RealSpin.Spin.gate_wrap
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.gate_wrap"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.geometric"
+#check @LinIsing.UISDC.RealSpin.Spin.geometric
+#print axioms LinIsing.UISDC.RealSpin.Spin.geometric
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.geometric"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.geometric_odd"
+#check @LinIsing.UISDC.RealSpin.Spin.geometric_odd
+#print axioms LinIsing.UISDC.RealSpin.Spin.geometric_odd
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.geometric_odd"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.geometric_one"
+#check @LinIsing.UISDC.RealSpin.Spin.geometric_one
+#print axioms LinIsing.UISDC.RealSpin.Spin.geometric_one
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.geometric_one"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.geometric_zero"
+#check @LinIsing.UISDC.RealSpin.Spin.geometric_zero
+#print axioms LinIsing.UISDC.RealSpin.Spin.geometric_zero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.geometric_zero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.gram"
+#check @LinIsing.UISDC.RealSpin.Spin.gram
+#print axioms LinIsing.UISDC.RealSpin.Spin.gram
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.gram"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.ground"
+#check @LinIsing.UISDC.RealSpin.Spin.ground
+#print axioms LinIsing.UISDC.RealSpin.Spin.ground
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.ground"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.half_exists"
+#check @LinIsing.UISDC.RealSpin.Spin.half_exists
+#print axioms LinIsing.UISDC.RealSpin.Spin.half_exists
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.half_exists"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.idx"
+#check @LinIsing.UISDC.RealSpin.Spin.idx
+#print axioms LinIsing.UISDC.RealSpin.Spin.idx
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.idx"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.idx_add"
+#check @LinIsing.UISDC.RealSpin.Spin.idx_add
+#print axioms LinIsing.UISDC.RealSpin.Spin.idx_add
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.idx_add"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.idx_cast_val"
+#check @LinIsing.UISDC.RealSpin.Spin.idx_cast_val
+#print axioms LinIsing.UISDC.RealSpin.Spin.idx_cast_val
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.idx_cast_val"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.idx_small"
+#check @LinIsing.UISDC.RealSpin.Spin.idx_small
+#print axioms LinIsing.UISDC.RealSpin.Spin.idx_small
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.idx_small"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.insertSpin"
+#check @LinIsing.UISDC.RealSpin.Spin.insertSpin
+#print axioms LinIsing.UISDC.RealSpin.Spin.insertSpin
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.insertSpin"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.insertSpin_adj"
+#check @LinIsing.UISDC.RealSpin.Spin.insertSpin_adj
+#print axioms LinIsing.UISDC.RealSpin.Spin.insertSpin_adj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.insertSpin_adj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.insertSpin_eq"
+#check @LinIsing.UISDC.RealSpin.Spin.insertSpin_eq
+#print axioms LinIsing.UISDC.RealSpin.Spin.insertSpin_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.insertSpin_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.insertSpin_lin"
+#check @LinIsing.UISDC.RealSpin.Spin.insertSpin_lin
+#print axioms LinIsing.UISDC.RealSpin.Spin.insertSpin_lin
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.insertSpin_lin"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.insertSpin_mem"
+#check @LinIsing.UISDC.RealSpin.Spin.insertSpin_mem
+#print axioms LinIsing.UISDC.RealSpin.Spin.insertSpin_mem
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.insertSpin_mem"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.insertSpin_mul"
+#check @LinIsing.UISDC.RealSpin.Spin.insertSpin_mul
+#print axioms LinIsing.UISDC.RealSpin.Spin.insertSpin_mul
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.insertSpin_mul"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.insertSpin_vacuum"
+#check @LinIsing.UISDC.RealSpin.Spin.insertSpin_vacuum
+#print axioms LinIsing.UISDC.RealSpin.Spin.insertSpin_vacuum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.insertSpin_vacuum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.inserted_system"
+#check @LinIsing.UISDC.RealSpin.Spin.inserted_system
+#print axioms LinIsing.UISDC.RealSpin.Spin.inserted_system
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.inserted_system"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.lambda"
+#check @LinIsing.UISDC.RealSpin.Spin.lambda
+#print axioms LinIsing.UISDC.RealSpin.Spin.lambda
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.lambda"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.lambda_pos"
+#check @LinIsing.UISDC.RealSpin.Spin.lambda_pos
+#print axioms LinIsing.UISDC.RealSpin.Spin.lambda_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.lambda_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.lambda_unique"
+#check @LinIsing.UISDC.RealSpin.Spin.lambda_unique
+#print axioms LinIsing.UISDC.RealSpin.Spin.lambda_unique
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.lambda_unique"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.layer_square"
+#check @LinIsing.UISDC.RealSpin.Spin.layer_square
+#print axioms LinIsing.UISDC.RealSpin.Spin.layer_square
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.layer_square"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.len"
+#check @LinIsing.UISDC.RealSpin.Spin.len
+#print axioms LinIsing.UISDC.RealSpin.Spin.len
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.len"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.len_limit"
+#check @LinIsing.UISDC.RealSpin.Spin.len_limit
+#print axioms LinIsing.UISDC.RealSpin.Spin.len_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.len_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.lin"
+#check @LinIsing.UISDC.RealSpin.Spin.lin
+#print axioms LinIsing.UISDC.RealSpin.Spin.lin
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.lin"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.lin_adj"
+#check @LinIsing.UISDC.RealSpin.Spin.lin_adj
+#print axioms LinIsing.UISDC.RealSpin.Spin.lin_adj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.lin_adj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.lin_lin"
+#check @LinIsing.UISDC.RealSpin.Spin.lin_lin
+#print axioms LinIsing.UISDC.RealSpin.Spin.lin_lin
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.lin_lin"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.lin_mem"
+#check @LinIsing.UISDC.RealSpin.Spin.lin_mem
+#print axioms LinIsing.UISDC.RealSpin.Spin.lin_mem
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.lin_mem"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.lists"
+#check @LinIsing.UISDC.RealSpin.Spin.lists
+#print axioms LinIsing.UISDC.RealSpin.Spin.lists
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.lists"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.lists_nodup"
+#check @LinIsing.UISDC.RealSpin.Spin.lists_nodup
+#print axioms LinIsing.UISDC.RealSpin.Spin.lists_nodup
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.lists_nodup"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.marked"
+#check @LinIsing.UISDC.RealSpin.Spin.marked
+#print axioms LinIsing.UISDC.RealSpin.Spin.marked
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.marked"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.marked_chain"
+#check @LinIsing.UISDC.RealSpin.Spin.marked_chain
+#print axioms LinIsing.UISDC.RealSpin.Spin.marked_chain
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.marked_chain"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.mixP"
+#check @LinIsing.UISDC.RealSpin.Spin.mixP
+#print axioms LinIsing.UISDC.RealSpin.Spin.mixP
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.mixP"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.mixP_eq"
+#check @LinIsing.UISDC.RealSpin.Spin.mixP_eq
+#print axioms LinIsing.UISDC.RealSpin.Spin.mixP_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.mixP_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.mixQ"
+#check @LinIsing.UISDC.RealSpin.Spin.mixQ
+#print axioms LinIsing.UISDC.RealSpin.Spin.mixQ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.mixQ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.mixQ_eq"
+#check @LinIsing.UISDC.RealSpin.Spin.mixQ_eq
+#print axioms LinIsing.UISDC.RealSpin.Spin.mixQ_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.mixQ_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.mixedC"
+#check @LinIsing.UISDC.RealSpin.Spin.mixedC
+#print axioms LinIsing.UISDC.RealSpin.Spin.mixedC
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.mixedC"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.mixedD"
+#check @LinIsing.UISDC.RealSpin.Spin.mixedD
+#print axioms LinIsing.UISDC.RealSpin.Spin.mixedD
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.mixedD"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.modes"
+#check @LinIsing.UISDC.RealSpin.Spin.modes
+#print axioms LinIsing.UISDC.RealSpin.Spin.modes
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.modes"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.nil_mem_lists"
+#check @LinIsing.UISDC.RealSpin.Spin.nil_mem_lists
+#print axioms LinIsing.UISDC.RealSpin.Spin.nil_mem_lists
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.nil_mem_lists"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.normX"
+#check @LinIsing.UISDC.RealSpin.Spin.normX
+#print axioms LinIsing.UISDC.RealSpin.Spin.normX
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.normX"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.normX_pos"
+#check @LinIsing.UISDC.RealSpin.Spin.normX_pos
+#print axioms LinIsing.UISDC.RealSpin.Spin.normX_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.normX_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.normX_relation"
+#check @LinIsing.UISDC.RealSpin.Spin.normX_relation
+#print axioms LinIsing.UISDC.RealSpin.Spin.normX_relation
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.normX_relation"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.normX_sq"
+#check @LinIsing.UISDC.RealSpin.Spin.normX_sq
+#print axioms LinIsing.UISDC.RealSpin.Spin.normX_sq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.normX_sq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.oddSpace"
+#check @LinIsing.UISDC.RealSpin.Spin.oddSpace
+#print axioms LinIsing.UISDC.RealSpin.Spin.oddSpace
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.oddSpace"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.op_tendsto"
+#check @LinIsing.UISDC.RealSpin.Spin.op_tendsto
+#print axioms LinIsing.UISDC.RealSpin.Spin.op_tendsto
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.op_tendsto"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.open_chain"
+#check @LinIsing.UISDC.RealSpin.Spin.open_chain
+#print axioms LinIsing.UISDC.RealSpin.Spin.open_chain
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.open_chain"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.p"
+#check @LinIsing.UISDC.RealSpin.Spin.p
+#print axioms LinIsing.UISDC.RealSpin.Spin.p
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.p"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.p_adj"
+#check @LinIsing.UISDC.RealSpin.Spin.p_adj
+#print axioms LinIsing.UISDC.RealSpin.Spin.p_adj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.p_adj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.p_atom"
+#check @LinIsing.UISDC.RealSpin.Spin.p_atom
+#print axioms LinIsing.UISDC.RealSpin.Spin.p_atom
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.p_atom"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.p_lin"
+#check @LinIsing.UISDC.RealSpin.Spin.p_lin
+#print axioms LinIsing.UISDC.RealSpin.Spin.p_lin
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.p_lin"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.p_q_next"
+#check @LinIsing.UISDC.RealSpin.Spin.p_q_next
+#print axioms LinIsing.UISDC.RealSpin.Spin.p_q_next
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.p_q_next"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.p_q_wrap"
+#check @LinIsing.UISDC.RealSpin.Spin.p_q_wrap
+#print axioms LinIsing.UISDC.RealSpin.Spin.p_q_wrap
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.p_q_wrap"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.p_skew"
+#check @LinIsing.UISDC.RealSpin.Spin.p_skew
+#print axioms LinIsing.UISDC.RealSpin.Spin.p_skew
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.p_skew"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.p_sq"
+#check @LinIsing.UISDC.RealSpin.Spin.p_sq
+#print axioms LinIsing.UISDC.RealSpin.Spin.p_sq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.p_sq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.p_transpose"
+#check @LinIsing.UISDC.RealSpin.Spin.p_transpose
+#print axioms LinIsing.UISDC.RealSpin.Spin.p_transpose
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.p_transpose"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.p_unitary"
+#check @LinIsing.UISDC.RealSpin.Spin.p_unitary
+#print axioms LinIsing.UISDC.RealSpin.Spin.p_unitary
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.p_unitary"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.pairFactor"
+#check @LinIsing.UISDC.RealSpin.Spin.pairFactor
+#print axioms LinIsing.UISDC.RealSpin.Spin.pairFactor
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.pairFactor"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.pairing"
+#check @LinIsing.UISDC.RealSpin.Spin.pairing
+#print axioms LinIsing.UISDC.RealSpin.Spin.pairing
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.pairing"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.parity_action"
+#check @LinIsing.UISDC.RealSpin.Spin.parity_action
+#print axioms LinIsing.UISDC.RealSpin.Spin.parity_action
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.parity_action"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.periodic_character"
+#check @LinIsing.UISDC.RealSpin.Spin.periodic_character
+#print axioms LinIsing.UISDC.RealSpin.Spin.periodic_character
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.periodic_character"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.periodic_neg"
+#check @LinIsing.UISDC.RealSpin.Spin.periodic_neg
+#print axioms LinIsing.UISDC.RealSpin.Spin.periodic_neg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.periodic_neg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.perm"
+#check @LinIsing.UISDC.RealSpin.Spin.perm
+#print axioms LinIsing.UISDC.RealSpin.Spin.perm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.perm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.perm_comp"
+#check @LinIsing.UISDC.RealSpin.Spin.perm_comp
+#print axioms LinIsing.UISDC.RealSpin.Spin.perm_comp
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.perm_comp"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.perm_inv"
+#check @LinIsing.UISDC.RealSpin.Spin.perm_inv
+#print axioms LinIsing.UISDC.RealSpin.Spin.perm_inv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.perm_inv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.perm_mul"
+#check @LinIsing.UISDC.RealSpin.Spin.perm_mul
+#print axioms LinIsing.UISDC.RealSpin.Spin.perm_mul
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.perm_mul"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.perm_real"
+#check @LinIsing.UISDC.RealSpin.Spin.perm_real
+#print axioms LinIsing.UISDC.RealSpin.Spin.perm_real
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.perm_real"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.perm_transpose"
+#check @LinIsing.UISDC.RealSpin.Spin.perm_transpose
+#print axioms LinIsing.UISDC.RealSpin.Spin.perm_transpose
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.perm_transpose"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.phaseTerm"
+#check @LinIsing.UISDC.RealSpin.Spin.phaseTerm
+#print axioms LinIsing.UISDC.RealSpin.Spin.phaseTerm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.phaseTerm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.phys_eigen"
+#check @LinIsing.UISDC.RealSpin.Spin.phys_eigen
+#print axioms LinIsing.UISDC.RealSpin.Spin.phys_eigen
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.phys_eigen"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.physical"
+#check @LinIsing.UISDC.RealSpin.Spin.physical
+#print axioms LinIsing.UISDC.RealSpin.Spin.physical
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.physical"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.physical_agrees"
+#check @LinIsing.UISDC.RealSpin.Spin.physical_agrees
+#print axioms LinIsing.UISDC.RealSpin.Spin.physical_agrees
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.physical_agrees"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.physical_entry"
+#check @LinIsing.UISDC.RealSpin.Spin.physical_entry
+#print axioms LinIsing.UISDC.RealSpin.Spin.physical_entry
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.physical_entry"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.physical_parity"
+#check @LinIsing.UISDC.RealSpin.Spin.physical_parity
+#print axioms LinIsing.UISDC.RealSpin.Spin.physical_parity
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.physical_parity"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.plate"
+#check @LinIsing.UISDC.RealSpin.Spin.plate
+#print axioms LinIsing.UISDC.RealSpin.Spin.plate
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.plate"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.plate_F"
+#check @LinIsing.UISDC.RealSpin.Spin.plate_F
+#print axioms LinIsing.UISDC.RealSpin.Spin.plate_F
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.plate_F"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.plate_comm"
+#check @LinIsing.UISDC.RealSpin.Spin.plate_comm
+#print axioms LinIsing.UISDC.RealSpin.Spin.plate_comm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.plate_comm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.plate_cross"
+#check @LinIsing.UISDC.RealSpin.Spin.plate_cross
+#print axioms LinIsing.UISDC.RealSpin.Spin.plate_cross
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.plate_cross"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.plate_idem"
+#check @LinIsing.UISDC.RealSpin.Spin.plate_idem
+#print axioms LinIsing.UISDC.RealSpin.Spin.plate_idem
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.plate_idem"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.plate_opposite"
+#check @LinIsing.UISDC.RealSpin.Spin.plate_opposite
+#print axioms LinIsing.UISDC.RealSpin.Spin.plate_opposite
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.plate_opposite"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.plate_pow"
+#check @LinIsing.UISDC.RealSpin.Spin.plate_pow
+#print axioms LinIsing.UISDC.RealSpin.Spin.plate_pow
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.plate_pow"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.plate_same"
+#check @LinIsing.UISDC.RealSpin.Spin.plate_same
+#print axioms LinIsing.UISDC.RealSpin.Spin.plate_same
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.plate_same"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.plate_split"
+#check @LinIsing.UISDC.RealSpin.Spin.plate_split
+#print axioms LinIsing.UISDC.RealSpin.Spin.plate_split
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.plate_split"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.positive_limit"
+#check @LinIsing.UISDC.RealSpin.Spin.positive_limit
+#print axioms LinIsing.UISDC.RealSpin.Spin.positive_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.positive_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.pow_action"
+#check @LinIsing.UISDC.RealSpin.Spin.pow_action
+#print axioms LinIsing.UISDC.RealSpin.Spin.pow_action
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.pow_action"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.pow_subdominant"
+#check @LinIsing.UISDC.RealSpin.Spin.pow_subdominant
+#print axioms LinIsing.UISDC.RealSpin.Spin.pow_subdominant
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.pow_subdominant"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.pq_anticomm"
+#check @LinIsing.UISDC.RealSpin.Spin.pq_anticomm
+#print axioms LinIsing.UISDC.RealSpin.Spin.pq_anticomm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.pq_anticomm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.pq_skew"
+#check @LinIsing.UISDC.RealSpin.Spin.pq_skew
+#print axioms LinIsing.UISDC.RealSpin.Spin.pq_skew
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.pq_skew"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.projected_trace"
+#check @LinIsing.UISDC.RealSpin.Spin.projected_trace
+#print axioms LinIsing.UISDC.RealSpin.Spin.projected_trace
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.projected_trace"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.q"
+#check @LinIsing.UISDC.RealSpin.Spin.q
+#print axioms LinIsing.UISDC.RealSpin.Spin.q
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.q"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.q_adj"
+#check @LinIsing.UISDC.RealSpin.Spin.q_adj
+#print axioms LinIsing.UISDC.RealSpin.Spin.q_adj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.q_adj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.q_atom"
+#check @LinIsing.UISDC.RealSpin.Spin.q_atom
+#print axioms LinIsing.UISDC.RealSpin.Spin.q_atom
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.q_atom"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.q_lin"
+#check @LinIsing.UISDC.RealSpin.Spin.q_lin
+#print axioms LinIsing.UISDC.RealSpin.Spin.q_lin
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.q_lin"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.q_p"
+#check @LinIsing.UISDC.RealSpin.Spin.q_p
+#print axioms LinIsing.UISDC.RealSpin.Spin.q_p
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.q_p"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.q_skew"
+#check @LinIsing.UISDC.RealSpin.Spin.q_skew
+#print axioms LinIsing.UISDC.RealSpin.Spin.q_skew
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.q_skew"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.q_sq"
+#check @LinIsing.UISDC.RealSpin.Spin.q_sq
+#print axioms LinIsing.UISDC.RealSpin.Spin.q_sq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.q_sq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.q_transpose"
+#check @LinIsing.UISDC.RealSpin.Spin.q_transpose
+#print axioms LinIsing.UISDC.RealSpin.Spin.q_transpose
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.q_transpose"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.realBoost"
+#check @LinIsing.UISDC.RealSpin.Spin.realBoost
+#print axioms LinIsing.UISDC.RealSpin.Spin.realBoost
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.realBoost"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.realEntry"
+#check @LinIsing.UISDC.RealSpin.Spin.realEntry
+#print axioms LinIsing.UISDC.RealSpin.Spin.realEntry
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.realEntry"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.rectangle_energy"
+#check @LinIsing.UISDC.RealSpin.Spin.rectangle_energy
+#print axioms LinIsing.UISDC.RealSpin.Spin.rectangle_energy
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.rectangle_energy"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.rectangle_pair"
+#check @LinIsing.UISDC.RealSpin.Spin.rectangle_pair
+#print axioms LinIsing.UISDC.RealSpin.Spin.rectangle_pair
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.rectangle_pair"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.rectangle_trace"
+#check @LinIsing.UISDC.RealSpin.Spin.rectangle_trace
+#print axioms LinIsing.UISDC.RealSpin.Spin.rectangle_trace
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.rectangle_trace"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.refWeight"
+#check @LinIsing.UISDC.RealSpin.Spin.refWeight
+#print axioms LinIsing.UISDC.RealSpin.Spin.refWeight
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.refWeight"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.reference_overlap"
+#check @LinIsing.UISDC.RealSpin.Spin.reference_overlap
+#print axioms LinIsing.UISDC.RealSpin.Spin.reference_overlap
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.reference_overlap"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.reversal"
+#check @LinIsing.UISDC.RealSpin.Spin.reversal
+#print axioms LinIsing.UISDC.RealSpin.Spin.reversal
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.reversal"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.rotP"
+#check @LinIsing.UISDC.RealSpin.Spin.rotP
+#print axioms LinIsing.UISDC.RealSpin.Spin.rotP
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.rotP"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.rotQ"
+#check @LinIsing.UISDC.RealSpin.Spin.rotQ
+#print axioms LinIsing.UISDC.RealSpin.Spin.rotQ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.rotQ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.rotate_cases"
+#check @LinIsing.UISDC.RealSpin.Spin.rotate_cases
+#print axioms LinIsing.UISDC.RealSpin.Spin.rotate_cases
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.rotate_cases"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.rowEnergy"
+#check @LinIsing.UISDC.RealSpin.Spin.rowEnergy
+#print axioms LinIsing.UISDC.RealSpin.Spin.rowEnergy
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.rowEnergy"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.rows"
+#check @LinIsing.UISDC.RealSpin.Spin.rows
+#print axioms LinIsing.UISDC.RealSpin.Spin.rows
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.rows"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.same"
+#check @LinIsing.UISDC.RealSpin.Spin.same
+#print axioms LinIsing.UISDC.RealSpin.Spin.same
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.same"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.scale"
+#check @LinIsing.UISDC.RealSpin.Spin.scale
+#print axioms LinIsing.UISDC.RealSpin.Spin.scale
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.scale"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.scale_sq"
+#check @LinIsing.UISDC.RealSpin.Spin.scale_sq
+#print axioms LinIsing.UISDC.RealSpin.Spin.scale_sq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.scale_sq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.scale_star"
+#check @LinIsing.UISDC.RealSpin.Spin.scale_star
+#print axioms LinIsing.UISDC.RealSpin.Spin.scale_star
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.scale_star"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.seam"
+#check @LinIsing.UISDC.RealSpin.Spin.seam
+#print axioms LinIsing.UISDC.RealSpin.Spin.seam
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.seam"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.shell_action"
+#check @LinIsing.UISDC.RealSpin.Spin.shell_action
+#print axioms LinIsing.UISDC.RealSpin.Spin.shell_action
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.shell_action"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.shell_normalization"
+#check @LinIsing.UISDC.RealSpin.Spin.shell_normalization
+#print axioms LinIsing.UISDC.RealSpin.Spin.shell_normalization
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.shell_normalization"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.shell_vacuum"
+#check @LinIsing.UISDC.RealSpin.Spin.shell_vacuum
+#print axioms LinIsing.UISDC.RealSpin.Spin.shell_vacuum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.shell_vacuum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.shift"
+#check @LinIsing.UISDC.RealSpin.Spin.shift
+#print axioms LinIsing.UISDC.RealSpin.Spin.shift
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.shift"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.shift_Xs"
+#check @LinIsing.UISDC.RealSpin.Spin.shift_Xs
+#print axioms LinIsing.UISDC.RealSpin.Spin.shift_Xs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.shift_Xs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.shift_Z"
+#check @LinIsing.UISDC.RealSpin.Spin.shift_Z
+#print axioms LinIsing.UISDC.RealSpin.Spin.shift_Z
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.shift_Z"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.shift_cat"
+#check @LinIsing.UISDC.RealSpin.Spin.shift_cat
+#print axioms LinIsing.UISDC.RealSpin.Spin.shift_cat
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.shift_cat"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.shift_inv"
+#check @LinIsing.UISDC.RealSpin.Spin.shift_inv
+#print axioms LinIsing.UISDC.RealSpin.Spin.shift_inv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.shift_inv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.shift_iterate"
+#check @LinIsing.UISDC.RealSpin.Spin.shift_iterate
+#print axioms LinIsing.UISDC.RealSpin.Spin.shift_iterate
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.shift_iterate"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.shift_p"
+#check @LinIsing.UISDC.RealSpin.Spin.shift_p
+#print axioms LinIsing.UISDC.RealSpin.Spin.shift_p
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.shift_p"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.shift_parity"
+#check @LinIsing.UISDC.RealSpin.Spin.shift_parity
+#print axioms LinIsing.UISDC.RealSpin.Spin.shift_parity
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.shift_parity"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.shift_q"
+#check @LinIsing.UISDC.RealSpin.Spin.shift_q
+#print axioms LinIsing.UISDC.RealSpin.Spin.shift_q
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.shift_q"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.shift_same"
+#check @LinIsing.UISDC.RealSpin.Spin.shift_same
+#print axioms LinIsing.UISDC.RealSpin.Spin.shift_same
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.shift_same"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.side"
+#check @LinIsing.UISDC.RealSpin.Spin.side
+#print axioms LinIsing.UISDC.RealSpin.Spin.side
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.side"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.sideValue"
+#check @LinIsing.UISDC.RealSpin.Spin.sideValue
+#print axioms LinIsing.UISDC.RealSpin.Spin.sideValue
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.sideValue"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.side_agrees'"
+#check @LinIsing.UISDC.RealSpin.Spin.side_agrees'
+#print axioms LinIsing.UISDC.RealSpin.Spin.side_agrees'
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.side_agrees'"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.side_eq"
+#check @LinIsing.UISDC.RealSpin.Spin.side_eq
+#print axioms LinIsing.UISDC.RealSpin.Spin.side_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.side_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.side_parity"
+#check @LinIsing.UISDC.RealSpin.Spin.side_parity
+#print axioms LinIsing.UISDC.RealSpin.Spin.side_parity
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.side_parity"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.spin"
+#check @LinIsing.UISDC.RealSpin.Spin.spin
+#print axioms LinIsing.UISDC.RealSpin.Spin.spin
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.spin"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.spin_C"
+#check @LinIsing.UISDC.RealSpin.Spin.spin_C
+#print axioms LinIsing.UISDC.RealSpin.Spin.spin_C
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.spin_C"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.spin_D"
+#check @LinIsing.UISDC.RealSpin.Spin.spin_D
+#print axioms LinIsing.UISDC.RealSpin.Spin.spin_D
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.spin_D"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.spin_wave"
+#check @LinIsing.UISDC.RealSpin.Spin.spin_wave
+#print axioms LinIsing.UISDC.RealSpin.Spin.spin_wave
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.spin_wave"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.spin_weight"
+#check @LinIsing.UISDC.RealSpin.Spin.spin_weight
+#print axioms LinIsing.UISDC.RealSpin.Spin.spin_weight
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.spin_weight"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.spin_zero"
+#check @LinIsing.UISDC.RealSpin.Spin.spin_zero
+#print axioms LinIsing.UISDC.RealSpin.Spin.spin_zero
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.spin_zero"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.spins_card"
+#check @LinIsing.UISDC.RealSpin.Spin.spins_card
+#print axioms LinIsing.UISDC.RealSpin.Spin.spins_card
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.spins_card"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.strict_ratio"
+#check @LinIsing.UISDC.RealSpin.Spin.strict_ratio
+#print axioms LinIsing.UISDC.RealSpin.Spin.strict_ratio
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.strict_ratio"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.string_skew"
+#check @LinIsing.UISDC.RealSpin.Spin.string_skew
+#print axioms LinIsing.UISDC.RealSpin.Spin.string_skew
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.string_skew"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.strings_under_shift"
+#check @LinIsing.UISDC.RealSpin.Spin.strings_under_shift
+#print axioms LinIsing.UISDC.RealSpin.Spin.strings_under_shift
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.strings_under_shift"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.sum_rows"
+#check @LinIsing.UISDC.RealSpin.Spin.sum_rows
+#print axioms LinIsing.UISDC.RealSpin.Spin.sum_rows
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.sum_rows"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.sweep"
+#check @LinIsing.UISDC.RealSpin.Spin.sweep
+#print axioms LinIsing.UISDC.RealSpin.Spin.sweep
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.sweep"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.sweep_across"
+#check @LinIsing.UISDC.RealSpin.Spin.sweep_across
+#print axioms LinIsing.UISDC.RealSpin.Spin.sweep_across
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.sweep_across"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.sweep_adj"
+#check @LinIsing.UISDC.RealSpin.Spin.sweep_adj
+#print axioms LinIsing.UISDC.RealSpin.Spin.sweep_adj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.sweep_adj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.sweep_along"
+#check @LinIsing.UISDC.RealSpin.Spin.sweep_along
+#print axioms LinIsing.UISDC.RealSpin.Spin.sweep_along
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.sweep_along"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.sweep_comm"
+#check @LinIsing.UISDC.RealSpin.Spin.sweep_comm
+#print axioms LinIsing.UISDC.RealSpin.Spin.sweep_comm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.sweep_comm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.sweep_inv"
+#check @LinIsing.UISDC.RealSpin.Spin.sweep_inv
+#print axioms LinIsing.UISDC.RealSpin.Spin.sweep_inv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.sweep_inv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.sweep_local"
+#check @LinIsing.UISDC.RealSpin.Spin.sweep_local
+#print axioms LinIsing.UISDC.RealSpin.Spin.sweep_local
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.sweep_local"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.sweep_move"
+#check @LinIsing.UISDC.RealSpin.Spin.sweep_move
+#print axioms LinIsing.UISDC.RealSpin.Spin.sweep_move
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.sweep_move"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.sweep_square"
+#check @LinIsing.UISDC.RealSpin.Spin.sweep_square
+#print axioms LinIsing.UISDC.RealSpin.Spin.sweep_square
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.sweep_square"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.tends_trace"
+#check @LinIsing.UISDC.RealSpin.Spin.tends_trace
+#print axioms LinIsing.UISDC.RealSpin.Spin.tends_trace
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.tends_trace"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.through"
+#check @LinIsing.UISDC.RealSpin.Spin.through
+#print axioms LinIsing.UISDC.RealSpin.Spin.through
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.through"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.tracePair"
+#check @LinIsing.UISDC.RealSpin.Spin.tracePair
+#print axioms LinIsing.UISDC.RealSpin.Spin.tracePair
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.tracePair"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.trace_pair_eq"
+#check @LinIsing.UISDC.RealSpin.Spin.trace_pair_eq
+#print axioms LinIsing.UISDC.RealSpin.Spin.trace_pair_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.trace_pair_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.transfer"
+#check @LinIsing.UISDC.RealSpin.Spin.transfer
+#print axioms LinIsing.UISDC.RealSpin.Spin.transfer
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.transfer"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.transfer_adj"
+#check @LinIsing.UISDC.RealSpin.Spin.transfer_adj
+#print axioms LinIsing.UISDC.RealSpin.Spin.transfer_adj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.transfer_adj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.transfer_inv"
+#check @LinIsing.UISDC.RealSpin.Spin.transfer_inv
+#print axioms LinIsing.UISDC.RealSpin.Spin.transfer_inv
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.transfer_inv"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.transfer_inv'"
+#check @LinIsing.UISDC.RealSpin.Spin.transfer_inv'
+#print axioms LinIsing.UISDC.RealSpin.Spin.transfer_inv'
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.transfer_inv'"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.transfer_parity"
+#check @LinIsing.UISDC.RealSpin.Spin.transfer_parity
+#print axioms LinIsing.UISDC.RealSpin.Spin.transfer_parity
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.transfer_parity"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.transfer_reverse"
+#check @LinIsing.UISDC.RealSpin.Spin.transfer_reverse
+#print axioms LinIsing.UISDC.RealSpin.Spin.transfer_reverse
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.transfer_reverse"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.transfer_wave"
+#check @LinIsing.UISDC.RealSpin.Spin.transfer_wave
+#print axioms LinIsing.UISDC.RealSpin.Spin.transfer_wave
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.transfer_wave"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.twisted"
+#check @LinIsing.UISDC.RealSpin.Spin.twisted
+#print axioms LinIsing.UISDC.RealSpin.Spin.twisted
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.twisted"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.twisted_action"
+#check @LinIsing.UISDC.RealSpin.Spin.twisted_action
+#print axioms LinIsing.UISDC.RealSpin.Spin.twisted_action
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.twisted_action"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.twisted_agrees"
+#check @LinIsing.UISDC.RealSpin.Spin.twisted_agrees
+#print axioms LinIsing.UISDC.RealSpin.Spin.twisted_agrees
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.twisted_agrees"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.twisted_p"
+#check @LinIsing.UISDC.RealSpin.Spin.twisted_p
+#print axioms LinIsing.UISDC.RealSpin.Spin.twisted_p
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.twisted_p"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.twisted_q"
+#check @LinIsing.UISDC.RealSpin.Spin.twisted_q
+#print axioms LinIsing.UISDC.RealSpin.Spin.twisted_q
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.twisted_q"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.twisted_wave"
+#check @LinIsing.UISDC.RealSpin.Spin.twisted_wave
+#print axioms LinIsing.UISDC.RealSpin.Spin.twisted_wave
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.twisted_wave"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.uniform"
+#check @LinIsing.UISDC.RealSpin.Spin.uniform
+#print axioms LinIsing.UISDC.RealSpin.Spin.uniform
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.uniform"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.uniform_mode"
+#check @LinIsing.UISDC.RealSpin.Spin.uniform_mode
+#print axioms LinIsing.UISDC.RealSpin.Spin.uniform_mode
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.uniform_mode"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.uniform_ne"
+#check @LinIsing.UISDC.RealSpin.Spin.uniform_ne
+#print axioms LinIsing.UISDC.RealSpin.Spin.uniform_ne
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.uniform_ne"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.uniform_perm"
+#check @LinIsing.UISDC.RealSpin.Spin.uniform_perm
+#print axioms LinIsing.UISDC.RealSpin.Spin.uniform_perm
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.uniform_perm"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.uniform_pq"
+#check @LinIsing.UISDC.RealSpin.Spin.uniform_pq
+#print axioms LinIsing.UISDC.RealSpin.Spin.uniform_pq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.uniform_pq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.value"
+#check @LinIsing.UISDC.RealSpin.Spin.value
+#print axioms LinIsing.UISDC.RealSpin.Spin.value
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.value"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.value_cast"
+#check @LinIsing.UISDC.RealSpin.Spin.value_cast
+#print axioms LinIsing.UISDC.RealSpin.Spin.value_cast
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.value_cast"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.vertical"
+#check @LinIsing.UISDC.RealSpin.Spin.vertical
+#print axioms LinIsing.UISDC.RealSpin.Spin.vertical
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.vertical"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.verticalSum"
+#check @LinIsing.UISDC.RealSpin.Spin.verticalSum
+#print axioms LinIsing.UISDC.RealSpin.Spin.verticalSum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.verticalSum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.vertical_agrees"
+#check @LinIsing.UISDC.RealSpin.Spin.vertical_agrees
+#print axioms LinIsing.UISDC.RealSpin.Spin.vertical_agrees
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.vertical_agrees"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.vertical_parity"
+#check @LinIsing.UISDC.RealSpin.Spin.vertical_parity
+#print axioms LinIsing.UISDC.RealSpin.Spin.vertical_parity
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.vertical_parity"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.wave"
+#check @LinIsing.UISDC.RealSpin.Spin.wave
+#print axioms LinIsing.UISDC.RealSpin.Spin.wave
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.wave"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.waveFun"
+#check @LinIsing.UISDC.RealSpin.Spin.waveFun
+#print axioms LinIsing.UISDC.RealSpin.Spin.waveFun
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.waveFun"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.wave_adj"
+#check @LinIsing.UISDC.RealSpin.Spin.wave_adj
+#print axioms LinIsing.UISDC.RealSpin.Spin.wave_adj
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.wave_adj"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.wave_pair"
+#check @LinIsing.UISDC.RealSpin.Spin.wave_pair
+#print axioms LinIsing.UISDC.RealSpin.Spin.wave_pair
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.wave_pair"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.wave_smul"
+#check @LinIsing.UISDC.RealSpin.Spin.wave_smul
+#print axioms LinIsing.UISDC.RealSpin.Spin.wave_smul
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.wave_smul"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.wave_wave"
+#check @LinIsing.UISDC.RealSpin.Spin.wave_wave
+#print axioms LinIsing.UISDC.RealSpin.Spin.wave_wave
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.wave_wave"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.word_pp"
+#check @LinIsing.UISDC.RealSpin.Spin.word_pp
+#print axioms LinIsing.UISDC.RealSpin.Spin.word_pp
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.word_pp"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Spin.word_pq"
+#check @LinIsing.UISDC.RealSpin.Spin.word_pq
+#print axioms LinIsing.UISDC.RealSpin.Spin.word_pq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Spin.word_pq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.Local"
+#check @LinIsing.UISDC.RealSpin.Two.Local
+#print axioms LinIsing.UISDC.RealSpin.Two.Local
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.Local"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.M"
+#check @LinIsing.UISDC.RealSpin.Two.M
+#print axioms LinIsing.UISDC.RealSpin.Two.M
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.M"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.Obs"
+#check @LinIsing.UISDC.RealSpin.Two.Obs
+#print axioms LinIsing.UISDC.RealSpin.Two.Obs
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.Obs"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.Outside"
+#check @LinIsing.UISDC.RealSpin.Two.Outside
+#print axioms LinIsing.UISDC.RealSpin.Two.Outside
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.Outside"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.P"
+#check @LinIsing.UISDC.RealSpin.Two.P
+#print axioms LinIsing.UISDC.RealSpin.Two.P
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.P"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.Positive"
+#check @LinIsing.UISDC.RealSpin.Two.Positive
+#print axioms LinIsing.UISDC.RealSpin.Two.Positive
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.Positive"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.Positive.add"
+#check @LinIsing.UISDC.RealSpin.Two.Positive.add
+#print axioms LinIsing.UISDC.RealSpin.Two.Positive.add
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.Positive.add"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.Positive.const"
+#check @LinIsing.UISDC.RealSpin.Two.Positive.const
+#print axioms LinIsing.UISDC.RealSpin.Two.Positive.const
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.Positive.const"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.Positive.exp"
+#check @LinIsing.UISDC.RealSpin.Two.Positive.exp
+#print axioms LinIsing.UISDC.RealSpin.Two.Positive.exp
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.Positive.exp"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.Positive.mul"
+#check @LinIsing.UISDC.RealSpin.Two.Positive.mul
+#print axioms LinIsing.UISDC.RealSpin.Two.Positive.mul
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.Positive.mul"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.Positive.pow"
+#check @LinIsing.UISDC.RealSpin.Two.Positive.pow
+#print axioms LinIsing.UISDC.RealSpin.Two.Positive.pow
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.Positive.pow"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.Positive.prod"
+#check @LinIsing.UISDC.RealSpin.Two.Positive.prod
+#print axioms LinIsing.UISDC.RealSpin.Two.Positive.prod
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.Positive.prod"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.Positive.spin"
+#check @LinIsing.UISDC.RealSpin.Two.Positive.spin
+#print axioms LinIsing.UISDC.RealSpin.Two.Positive.spin
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.Positive.spin"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.Positive.sum"
+#check @LinIsing.UISDC.RealSpin.Two.Positive.sum
+#print axioms LinIsing.UISDC.RealSpin.Two.Positive.sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.Positive.sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.Row"
+#check @LinIsing.UISDC.RealSpin.Two.Row
+#print axioms LinIsing.UISDC.RealSpin.Two.Row
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.Row"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.X"
+#check @LinIsing.UISDC.RealSpin.Two.X
+#print axioms LinIsing.UISDC.RealSpin.Two.X
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.X"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.Y"
+#check @LinIsing.UISDC.RealSpin.Two.Y
+#print axioms LinIsing.UISDC.RealSpin.Two.Y
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.Y"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.act_sum"
+#check @LinIsing.UISDC.RealSpin.Two.act_sum
+#print axioms LinIsing.UISDC.RealSpin.Two.act_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.act_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.alpha"
+#check @LinIsing.UISDC.RealSpin.Two.alpha
+#print axioms LinIsing.UISDC.RealSpin.Two.alpha
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.alpha"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.alpha_gt"
+#check @LinIsing.UISDC.RealSpin.Two.alpha_gt
+#print axioms LinIsing.UISDC.RealSpin.Two.alpha_gt
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.alpha_gt"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.avg"
+#check @LinIsing.UISDC.RealSpin.Two.avg
+#print axioms LinIsing.UISDC.RealSpin.Two.avg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.avg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.avg_add'"
+#check @LinIsing.UISDC.RealSpin.Two.avg_add'
+#print axioms LinIsing.UISDC.RealSpin.Two.avg_add'
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.avg_add'"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.avg_const"
+#check @LinIsing.UISDC.RealSpin.Two.avg_const
+#print axioms LinIsing.UISDC.RealSpin.Two.avg_const
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.avg_const"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.avg_eq"
+#check @LinIsing.UISDC.RealSpin.Two.avg_eq
+#print axioms LinIsing.UISDC.RealSpin.Two.avg_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.avg_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.avg_mono"
+#check @LinIsing.UISDC.RealSpin.Two.avg_mono
+#print axioms LinIsing.UISDC.RealSpin.Two.avg_mono
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.avg_mono"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.avg_mono_sub"
+#check @LinIsing.UISDC.RealSpin.Two.avg_mono_sub
+#print axioms LinIsing.UISDC.RealSpin.Two.avg_mono_sub
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.avg_mono_sub"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.avg_pin_le"
+#check @LinIsing.UISDC.RealSpin.Two.avg_pin_le
+#print axioms LinIsing.UISDC.RealSpin.Two.avg_pin_le
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.avg_pin_le"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.avg_scale"
+#check @LinIsing.UISDC.RealSpin.Two.avg_scale
+#print axioms LinIsing.UISDC.RealSpin.Two.avg_scale
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.avg_scale"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.avg_sum"
+#check @LinIsing.UISDC.RealSpin.Two.avg_sum
+#print axioms LinIsing.UISDC.RealSpin.Two.avg_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.avg_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.beta"
+#check @LinIsing.UISDC.RealSpin.Two.beta
+#print axioms LinIsing.UISDC.RealSpin.Two.beta
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.beta"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.beta_pos"
+#check @LinIsing.UISDC.RealSpin.Two.beta_pos
+#print axioms LinIsing.UISDC.RealSpin.Two.beta_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.beta_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.covariance_nonneg"
+#check @LinIsing.UISDC.RealSpin.Two.covariance_nonneg
+#print axioms LinIsing.UISDC.RealSpin.Two.covariance_nonneg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.covariance_nonneg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.cut"
+#check @LinIsing.UISDC.RealSpin.Two.cut
+#print axioms LinIsing.UISDC.RealSpin.Two.cut
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.cut"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.cut_comparison"
+#check @LinIsing.UISDC.RealSpin.Two.cut_comparison
+#print axioms LinIsing.UISDC.RealSpin.Two.cut_comparison
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.cut_comparison"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.cut_den_pos"
+#check @LinIsing.UISDC.RealSpin.Two.cut_den_pos
+#print axioms LinIsing.UISDC.RealSpin.Two.cut_den_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.cut_den_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.cut_equality"
+#check @LinIsing.UISDC.RealSpin.Two.cut_equality
+#print axioms LinIsing.UISDC.RealSpin.Two.cut_equality
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.cut_equality"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.cut_exp"
+#check @LinIsing.UISDC.RealSpin.Two.cut_exp
+#print axioms LinIsing.UISDC.RealSpin.Two.cut_exp
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.cut_exp"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.cut_numerator"
+#check @LinIsing.UISDC.RealSpin.Two.cut_numerator
+#print axioms LinIsing.UISDC.RealSpin.Two.cut_numerator
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.cut_numerator"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.gks_one"
+#check @LinIsing.UISDC.RealSpin.Two.gks_one
+#print axioms LinIsing.UISDC.RealSpin.Two.gks_one
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.gks_one"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.localX"
+#check @LinIsing.UISDC.RealSpin.Two.localX
+#print axioms LinIsing.UISDC.RealSpin.Two.localX
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.localX"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.localY"
+#check @LinIsing.UISDC.RealSpin.Two.localY
+#print axioms LinIsing.UISDC.RealSpin.Two.localY
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.localY"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.local_one"
+#check @LinIsing.UISDC.RealSpin.Two.local_one
+#print axioms LinIsing.UISDC.RealSpin.Two.local_one
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.local_one"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.local_pos"
+#check @LinIsing.UISDC.RealSpin.Two.local_pos
+#print axioms LinIsing.UISDC.RealSpin.Two.local_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.local_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.neg_pair"
+#check @LinIsing.UISDC.RealSpin.Two.neg_pair
+#print axioms LinIsing.UISDC.RealSpin.Two.neg_pair
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.neg_pair"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.new_weight"
+#check @LinIsing.UISDC.RealSpin.Two.new_weight
+#print axioms LinIsing.UISDC.RealSpin.Two.new_weight
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.new_weight"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.numerator"
+#check @LinIsing.UISDC.RealSpin.Two.numerator
+#print axioms LinIsing.UISDC.RealSpin.Two.numerator
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.numerator"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.numerator_pin_pos"
+#check @LinIsing.UISDC.RealSpin.Two.numerator_pin_pos
+#print axioms LinIsing.UISDC.RealSpin.Two.numerator_pin_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.numerator_pin_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.outside"
+#check @LinIsing.UISDC.RealSpin.Two.outside
+#print axioms LinIsing.UISDC.RealSpin.Two.outside
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.outside"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pack"
+#check @LinIsing.UISDC.RealSpin.Two.pack
+#print axioms LinIsing.UISDC.RealSpin.Two.pack
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pack"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pair_gks"
+#check @LinIsing.UISDC.RealSpin.Two.pair_gks
+#print axioms LinIsing.UISDC.RealSpin.Two.pair_gks
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pair_gks"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.partition"
+#check @LinIsing.UISDC.RealSpin.Two.partition
+#print axioms LinIsing.UISDC.RealSpin.Two.partition
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.partition"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.partition_pos"
+#check @LinIsing.UISDC.RealSpin.Two.partition_pos
+#print axioms LinIsing.UISDC.RealSpin.Two.partition_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.partition_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.paste"
+#check @LinIsing.UISDC.RealSpin.Two.paste
+#print axioms LinIsing.UISDC.RealSpin.Two.paste
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.paste"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.paste_comp"
+#check @LinIsing.UISDC.RealSpin.Two.paste_comp
+#print axioms LinIsing.UISDC.RealSpin.Two.paste_comp
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.paste_comp"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.paste_inner"
+#check @LinIsing.UISDC.RealSpin.Two.paste_inner
+#print axioms LinIsing.UISDC.RealSpin.Two.paste_inner
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.paste_inner"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.paste_outer"
+#check @LinIsing.UISDC.RealSpin.Two.paste_outer
+#print axioms LinIsing.UISDC.RealSpin.Two.paste_outer
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.paste_outer"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pin"
+#check @LinIsing.UISDC.RealSpin.Two.pin
+#print axioms LinIsing.UISDC.RealSpin.Two.pin
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pin"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pin_avg_pos"
+#check @LinIsing.UISDC.RealSpin.Two.pin_avg_pos
+#print axioms LinIsing.UISDC.RealSpin.Two.pin_avg_pos
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pin_avg_pos"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pin_empty"
+#check @LinIsing.UISDC.RealSpin.Two.pin_empty
+#print axioms LinIsing.UISDC.RealSpin.Two.pin_empty
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pin_empty"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pin_eq"
+#check @LinIsing.UISDC.RealSpin.Two.pin_eq
+#print axioms LinIsing.UISDC.RealSpin.Two.pin_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pin_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pin_fuse"
+#check @LinIsing.UISDC.RealSpin.Two.pin_fuse
+#print axioms LinIsing.UISDC.RealSpin.Two.pin_fuse
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pin_fuse"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pin_le"
+#check @LinIsing.UISDC.RealSpin.Two.pin_le
+#print axioms LinIsing.UISDC.RealSpin.Two.pin_le
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pin_le"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pin_lower"
+#check @LinIsing.UISDC.RealSpin.Two.pin_lower
+#print axioms LinIsing.UISDC.RealSpin.Two.pin_lower
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pin_lower"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pin_mono"
+#check @LinIsing.UISDC.RealSpin.Two.pin_mono
+#print axioms LinIsing.UISDC.RealSpin.Two.pin_mono
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pin_mono"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pin_nonneg"
+#check @LinIsing.UISDC.RealSpin.Two.pin_nonneg
+#print axioms LinIsing.UISDC.RealSpin.Two.pin_nonneg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pin_nonneg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pin_paste"
+#check @LinIsing.UISDC.RealSpin.Two.pin_paste
+#print axioms LinIsing.UISDC.RealSpin.Two.pin_paste
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pin_paste"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pin_positive"
+#check @LinIsing.UISDC.RealSpin.Two.pin_positive
+#print axioms LinIsing.UISDC.RealSpin.Two.pin_positive
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pin_positive"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pinned_avg"
+#check @LinIsing.UISDC.RealSpin.Two.pinned_avg
+#print axioms LinIsing.UISDC.RealSpin.Two.pinned_avg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pinned_avg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pinned_inequality"
+#check @LinIsing.UISDC.RealSpin.Two.pinned_inequality
+#print axioms LinIsing.UISDC.RealSpin.Two.pinned_inequality
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pinned_inequality"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pinned_sum"
+#check @LinIsing.UISDC.RealSpin.Two.pinned_sum
+#print axioms LinIsing.UISDC.RealSpin.Two.pinned_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pinned_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pressure"
+#check @LinIsing.UISDC.RealSpin.Two.pressure
+#print axioms LinIsing.UISDC.RealSpin.Two.pressure
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pressure"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pressure_empty"
+#check @LinIsing.UISDC.RealSpin.Two.pressure_empty
+#print axioms LinIsing.UISDC.RealSpin.Two.pressure_empty
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pressure_empty"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pressure_lower"
+#check @LinIsing.UISDC.RealSpin.Two.pressure_lower
+#print axioms LinIsing.UISDC.RealSpin.Two.pressure_lower
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pressure_lower"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pressure_sandwich"
+#check @LinIsing.UISDC.RealSpin.Two.pressure_sandwich
+#print axioms LinIsing.UISDC.RealSpin.Two.pressure_sandwich
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pressure_sandwich"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pressure_tangent"
+#check @LinIsing.UISDC.RealSpin.Two.pressure_tangent
+#print axioms LinIsing.UISDC.RealSpin.Two.pressure_tangent
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pressure_tangent"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.pressure_upper"
+#check @LinIsing.UISDC.RealSpin.Two.pressure_upper
+#print axioms LinIsing.UISDC.RealSpin.Two.pressure_upper
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.pressure_upper"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.splitSpins"
+#check @LinIsing.UISDC.RealSpin.Two.splitSpins
+#print axioms LinIsing.UISDC.RealSpin.Two.splitSpins
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.splitSpins"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.subsystem"
+#check @LinIsing.UISDC.RealSpin.Two.subsystem
+#print axioms LinIsing.UISDC.RealSpin.Two.subsystem
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.subsystem"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.sum_split"
+#check @LinIsing.UISDC.RealSpin.Two.sum_split
+#print axioms LinIsing.UISDC.RealSpin.Two.sum_split
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.sum_split"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.tilt_cut"
+#check @LinIsing.UISDC.RealSpin.Two.tilt_cut
+#print axioms LinIsing.UISDC.RealSpin.Two.tilt_cut
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.tilt_cut"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.tilt_empty"
+#check @LinIsing.UISDC.RealSpin.Two.tilt_empty
+#print axioms LinIsing.UISDC.RealSpin.Two.tilt_empty
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.tilt_empty"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.tilt_exp"
+#check @LinIsing.UISDC.RealSpin.Two.tilt_exp
+#print axioms LinIsing.UISDC.RealSpin.Two.tilt_exp
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.tilt_exp"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.tilt_mono"
+#check @LinIsing.UISDC.RealSpin.Two.tilt_mono
+#print axioms LinIsing.UISDC.RealSpin.Two.tilt_mono
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.tilt_mono"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.tilt_scale"
+#check @LinIsing.UISDC.RealSpin.Two.tilt_scale
+#print axioms LinIsing.UISDC.RealSpin.Two.tilt_scale
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.tilt_scale"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.tilt_sum"
+#check @LinIsing.UISDC.RealSpin.Two.tilt_sum
+#print axioms LinIsing.UISDC.RealSpin.Two.tilt_sum
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.tilt_sum"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.tilted"
+#check @LinIsing.UISDC.RealSpin.Two.tilted
+#print axioms LinIsing.UISDC.RealSpin.Two.tilted
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.tilted"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.tilted_eq"
+#check @LinIsing.UISDC.RealSpin.Two.tilted_eq
+#print axioms LinIsing.UISDC.RealSpin.Two.tilted_eq
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.tilted_eq"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.tilted_nonneg"
+#check @LinIsing.UISDC.RealSpin.Two.tilted_nonneg
+#print axioms LinIsing.UISDC.RealSpin.Two.tilted_nonneg
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.tilted_nonneg"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.transfer_equality"
+#check @LinIsing.UISDC.RealSpin.Two.transfer_equality
+#print axioms LinIsing.UISDC.RealSpin.Two.transfer_equality
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.transfer_equality"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.transfer_limits"
+#check @LinIsing.UISDC.RealSpin.Two.transfer_limits
+#print axioms LinIsing.UISDC.RealSpin.Two.transfer_limits
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.transfer_limits"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.twin"
+#check @LinIsing.UISDC.RealSpin.Two.twin
+#print axioms LinIsing.UISDC.RealSpin.Two.twin
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.twin"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.twin_pin"
+#check @LinIsing.UISDC.RealSpin.Two.twin_pin
+#print axioms LinIsing.UISDC.RealSpin.Two.twin_pin
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.twin_pin"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Two.unpinned"
+#check @LinIsing.UISDC.RealSpin.Two.unpinned
+#print axioms LinIsing.UISDC.RealSpin.Two.unpinned
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Two.unpinned"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.Four"
+#check @LinIsing.UISDC.RealSpin.Wick.Four
+#print axioms LinIsing.UISDC.RealSpin.Wick.Four
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.Four"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.Four.diag"
+#check @LinIsing.UISDC.RealSpin.Wick.Four.diag
+#print axioms LinIsing.UISDC.RealSpin.Wick.Four.diag
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.Four.diag"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.Four.flip"
+#check @LinIsing.UISDC.RealSpin.Wick.Four.flip
+#print axioms LinIsing.UISDC.RealSpin.Wick.Four.flip
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.Four.flip"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.Four.four"
+#check @LinIsing.UISDC.RealSpin.Wick.Four.four
+#print axioms LinIsing.UISDC.RealSpin.Wick.Four.four
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.Four.four"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.Four.offdiag"
+#check @LinIsing.UISDC.RealSpin.Wick.Four.offdiag
+#print axioms LinIsing.UISDC.RealSpin.Wick.Four.offdiag
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.Four.offdiag"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.Modes"
+#check @LinIsing.UISDC.RealSpin.Wick.Modes
+#print axioms LinIsing.UISDC.RealSpin.Wick.Modes
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.Modes"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.Modes.cross"
+#check @LinIsing.UISDC.RealSpin.Wick.Modes.cross
+#print axioms LinIsing.UISDC.RealSpin.Wick.Modes.cross
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.Modes.cross"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.Modes.left"
+#check @LinIsing.UISDC.RealSpin.Wick.Modes.left
+#print axioms LinIsing.UISDC.RealSpin.Wick.Modes.left
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.Modes.left"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.Modes.nilp"
+#check @LinIsing.UISDC.RealSpin.Wick.Modes.nilp
+#print axioms LinIsing.UISDC.RealSpin.Wick.Modes.nilp
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.Modes.nilp"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.Modes.right"
+#check @LinIsing.UISDC.RealSpin.Wick.Modes.right
+#print axioms LinIsing.UISDC.RealSpin.Wick.Modes.right
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.Modes.right"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.Modes.skew"
+#check @LinIsing.UISDC.RealSpin.Wick.Modes.skew
+#print axioms LinIsing.UISDC.RealSpin.Wick.Modes.skew
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.Modes.skew"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.moment"
+#check @LinIsing.UISDC.RealSpin.Wick.moment
+#print axioms LinIsing.UISDC.RealSpin.Wick.moment
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.moment"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.nextM"
+#check @LinIsing.UISDC.RealSpin.Wick.nextM
+#print axioms LinIsing.UISDC.RealSpin.Wick.nextM
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.nextM"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.nextW"
+#check @LinIsing.UISDC.RealSpin.Wick.nextW
+#print axioms LinIsing.UISDC.RealSpin.Wick.nextW
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.nextW"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.nextY"
+#check @LinIsing.UISDC.RealSpin.Wick.nextY
+#print axioms LinIsing.UISDC.RealSpin.Wick.nextY
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.nextY"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.next_cross"
+#check @LinIsing.UISDC.RealSpin.Wick.next_cross
+#print axioms LinIsing.UISDC.RealSpin.Wick.next_cross
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.next_cross"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.next_form"
+#check @LinIsing.UISDC.RealSpin.Wick.next_form
+#print axioms LinIsing.UISDC.RealSpin.Wick.next_form
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.next_form"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.next_left"
+#check @LinIsing.UISDC.RealSpin.Wick.next_left
+#print axioms LinIsing.UISDC.RealSpin.Wick.next_left
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.next_left"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.next_modes"
+#check @LinIsing.UISDC.RealSpin.Wick.next_modes
+#print axioms LinIsing.UISDC.RealSpin.Wick.next_modes
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.next_modes"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.next_one"
+#check @LinIsing.UISDC.RealSpin.Wick.next_one
+#print axioms LinIsing.UISDC.RealSpin.Wick.next_one
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.next_one"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.nextφ"
+#check @LinIsing.UISDC.RealSpin.Wick.nextφ
+#print axioms LinIsing.UISDC.RealSpin.Wick.nextφ
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.nextφ"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.pairProd"
+#check @LinIsing.UISDC.RealSpin.Wick.pairProd
+#print axioms LinIsing.UISDC.RealSpin.Wick.pairProd
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.pairProd"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.Wick.product_rule"
+#check @LinIsing.UISDC.RealSpin.Wick.product_rule
+#print axioms LinIsing.UISDC.RealSpin.Wick.product_rule
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.Wick.product_rule"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.field_of_scalar"
+#check @LinIsing.UISDC.RealSpin.field_of_scalar
+#print axioms LinIsing.UISDC.RealSpin.field_of_scalar
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.field_of_scalar"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.manuscript_anisotropic"
+#check @LinIsing.UISDC.RealSpin.manuscript_anisotropic
+#print axioms LinIsing.UISDC.RealSpin.manuscript_anisotropic
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.manuscript_anisotropic"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.physical_magnetic_response"
+#check @LinIsing.UISDC.RealSpin.physical_magnetic_response
+#print axioms LinIsing.UISDC.RealSpin.physical_magnetic_response
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.physical_magnetic_response"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.physical_seed"
+#check @LinIsing.UISDC.RealSpin.physical_seed
+#print axioms LinIsing.UISDC.RealSpin.physical_seed
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.physical_seed"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.physical_temperature_slice"
+#check @LinIsing.UISDC.RealSpin.physical_temperature_slice
+#print axioms LinIsing.UISDC.RealSpin.physical_temperature_slice
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.physical_temperature_slice"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.real_plane_expansion"
+#check @LinIsing.UISDC.RealSpin.real_plane_expansion
+#print axioms LinIsing.UISDC.RealSpin.real_plane_expansion
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.real_plane_expansion"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.real_spin_identification"
+#check @LinIsing.UISDC.RealSpin.real_spin_identification
+#print axioms LinIsing.UISDC.RealSpin.real_spin_identification
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.real_spin_identification"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.scalar_axis_limit"
+#check @LinIsing.UISDC.RealSpin.scalar_axis_limit
+#print axioms LinIsing.UISDC.RealSpin.scalar_axis_limit
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.scalar_axis_limit"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.scalar_expansion"
+#check @LinIsing.UISDC.RealSpin.scalar_expansion
+#print axioms LinIsing.UISDC.RealSpin.scalar_expansion
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.scalar_expansion"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.scalar_ff"
+#check @LinIsing.UISDC.RealSpin.scalar_ff
+#print axioms LinIsing.UISDC.RealSpin.scalar_ff
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.scalar_ff"
+run_cmd Lean.logInfo "PAPER_ITEM_BEGIN|LinIsing.UISDC.RealSpin.slice_of_scalar"
+#check @LinIsing.UISDC.RealSpin.slice_of_scalar
+#print axioms LinIsing.UISDC.RealSpin.slice_of_scalar
+run_cmd Lean.logInfo "PAPER_ITEM_END|LinIsing.UISDC.RealSpin.slice_of_scalar"
+run_cmd Lean.logInfo "PAPER_PROOF_BEGIN|LinIsing.UISDC.RealSpin.Equality.all_sources"
+#print LinIsing.UISDC.RealSpin.Equality.all_sources
+run_cmd Lean.logInfo "PAPER_PROOF_END|LinIsing.UISDC.RealSpin.Equality.all_sources"
+run_cmd Lean.logInfo "PAPER_PROOF_BEGIN|LinIsing.UISDC.RealSpin.Equality.revised_anisotropic"
+#print LinIsing.UISDC.RealSpin.Equality.revised_anisotropic
+run_cmd Lean.logInfo "PAPER_PROOF_END|LinIsing.UISDC.RealSpin.Equality.revised_anisotropic"
+run_cmd Lean.logInfo "PAPER_PROOF_BEGIN|LinIsing.UISDC.RealSpin.Equality.via_equilibrium"
+#print LinIsing.UISDC.RealSpin.Equality.via_equilibrium
+run_cmd Lean.logInfo "PAPER_PROOF_END|LinIsing.UISDC.RealSpin.Equality.via_equilibrium"
+run_cmd Lean.logInfo "PAPER_PROOF_BEGIN|LinIsing.UISDC.RealSpin.manuscript_anisotropic"
+#print LinIsing.UISDC.RealSpin.manuscript_anisotropic
+run_cmd Lean.logInfo "PAPER_PROOF_END|LinIsing.UISDC.RealSpin.manuscript_anisotropic"
+#paper_dependency_graph "UISDC.graph.jsonl" [BoundaryJets.Appendix.CollisionPeriodDecomposition.amplitude_analytic, BoundaryJets.Appendix.CollisionPeriodDecomposition.amplitude_zero, BoundaryJets.Appendix.collision_angular_stieltjes_reduction, BoundaryJets.Appendix.full_angular_square_profile, BoundaryJets.Appendix.gaussian_period_arbitrary_retention, BoundaryJets.Appendix.local_collision_half_decomposition, BoundaryJets.Appendix.local_collision_integer_decomposition, BoundaryJets.Appendix.local_collision_stieltjes, BoundaryJets.Appendix.local_period, BoundaryJets.Appendix.ordinary_partial_gaussian_integral, BoundaryJets.Differential.exists_analytic_implicit_branch, BoundaryJets.NegativeEdge.entropyPart_step_sharp, BoundaryJets.NegativeEdge.factorial_stirling_remainder_bounds, BoundaryJets.NegativeEdge.manuscript_nearest_saddle_orders, BoundaryJets.NegativeEdge.physical_model_midpoint_bounded, BoundaryJets.Physical.finite_ising_covariance_antitone, BoundaryJets.Physical.finite_ising_covariance_derivative, BoundaryJets.Physical.finite_ising_uniform_concave, BoundaryJets.Physical.finite_ising_uniform_response, BoundaryJets.Physical.finite_ising_uniform_secant_bound, BoundaryJets.Tails.TransferCollarInput.boundaryJet_log_modulus, BoundaryJets.Tails.TransferCollarInput.boundaryJet_sqrt_modulus, BoundaryJets.Tails.TransferCollarInput.continuous_closed_collar_jet, BoundaryJets.Tails.TransferCollarInput.exists_uniform_jet_majorant, BoundaryJets.Tails.TransferCollarInput.fullSum_analytic, BoundaryJets.Tails.TransferCollarInput.lower_boundaryJet_lipschitz, BoundaryJets.Tails.TransferDiskInput.coefficient_jet_explicit, BoundaryJets.Tails.TransferDiskInput.coefficient_norm_local, BoundaryJets.Tails.analyticAt_integral_of_common_bounded_disk, BoundaryJets.Tails.liftedDensity_integral, BoundaryJets.Tails.quantitative_transfer_rate, BoundaryJets.Tails.torus_gaussian_all_lifts, BoundaryJets.Tails.transfer_double_log_modulus, BoundaryJets.Tails.transfer_double_sqrt_modulus, BoundaryJets.Tails.transfer_pseries_summable, IsPreconnected.subset_connectedComponentIn, IsingManuscript.UISDC.Shape.affineCoordinates_total, IsingManuscript.UISDC.Shape.mixedPair_identity, IsingManuscript.UISDC.Shape.pair_squareDifferences, IsingManuscript.UISDC.Shape.quadratic_translate, IsingManuscript.UISDC.Shape.quadratic_translate_centered, IsingManuscript.UISDC.Shape.quarticFlux, IsingManuscript.UISDC.Shape.sum_append_last, IsingManuscript.UISDC.Shape.vandermondeSq_translate, IsingManuscript.UISDC.adjacent_resonant_index_step, IsingManuscript.UISDC.fullBlock_shapeExponent, IsingManuscript.UISDC.highestTailDerivative_spec, IsingManuscript.UISDC.localPeriod_singular_order_gap, IsingManuscript.UISDC.odd_resonant_indices, IsingManuscript.UISDC.radialOrder_admissible_in_higher_tail, IsingManuscript.UISDC.radialOrder_eq_highestTail_add, IsingManuscript.UISDC.shapeExponent_retained_monotone, IsingManuscript.UISDC.sharpTail_exponent_gap, LinIsing.ISO.actual_particle_site_sum, LinIsing.ISO.analytic_product_chain_jet, LinIsing.ISO.angular_taylor_coeffs, LinIsing.ISO.diskRoot_spec, LinIsing.ISO.endpoint_phase_inequality, LinIsing.ISO.iterated_conjugated, LinIsing.ISO.least_relation_exists, LinIsing.ISO.least_separant_germ_nonzero, LinIsing.ISO.order_without_collision_extension, LinIsing.ISO.particle_reflection, LinIsing.ISO.phase_graph_pointwise, LinIsing.ISO.physical_contour_gaps, LinIsing.ISO.physical_phase_estimate, LinIsing.ISO.physical_site_disk_germs, LinIsing.ISO.rational_germ_iff_cleared, LinIsing.ISO.rational_germ_of_polynomial, LinIsing.ISO.schwarz_reflect_zero_trace, LinIsing.ISO.small_particle_bound, LinIsing.ISO.stable_transfer_gap, LinIsing.ISO.torusMean_annular, LinIsing.ISO.torus_physical_residues, LinIsing.ISO.twice_pairCount_add, LinIsing.ManuscriptCauchy.cleared_formula, LinIsing.ManuscriptCauchy.column_degree, LinIsing.ManuscriptCauchy.evaluation_matrix, LinIsing.ManuscriptCauchy.kernel_cauchy, LinIsing.ManuscriptCauchy.reciprocal_step, LinIsing.ManuscriptCauchy.two_alternants, LinIsing.ManuscriptCauchy.two_family_cauchy, LinIsing.ManuscriptContours.all_coordinate_change, LinIsing.ManuscriptContours.angleBox_independent, LinIsing.ManuscriptContours.annular_angle_integral, LinIsing.ManuscriptContours.annular_circle_average, LinIsing.ManuscriptContours.coordinate_change, LinIsing.ManuscriptHadamard.row_bound_by_entry, LinIsing.ManuscriptHadamard.row_hadamard, LinIsing.UISDC.AnalyticDivision.divide_coordinate, LinIsing.UISDC.AnalyticDivision.factor_along_root, LinIsing.UISDC.Angular.pair_eq_sinh, LinIsing.UISDC.Angular.root_of_decaying, LinIsing.UISDC.Beta.radial_integral_positive, LinIsing.UISDC.Beta.slitIntegral_analytic, LinIsing.UISDC.Beta.slitIntegral_differentiableAt, LinIsing.UISDC.Beta.slitIntegral_formula, LinIsing.UISDC.Beta.slit_compact_denominator, LinIsing.UISDC.Branches.high_axis_zeros, LinIsing.UISDC.Branches.low_axis_nonzero, LinIsing.UISDC.Branches.positive_restriction, LinIsing.UISDC.Branches.prefix_analytic, LinIsing.UISDC.Branches.prefix_fourth_power, LinIsing.UISDC.Branches.radicand_in_right_halfplane, LinIsing.UISDC.CircleLogs.analytic_log_submean, LinIsing.UISDC.CircleLogs.deleted_numerator_lower, LinIsing.UISDC.CircleLogs.denominator_mean, LinIsing.UISDC.CircleLogs.numerator_mean, LinIsing.UISDC.CircleLogs.restore_numerators, LinIsing.UISDC.Cluster.absorb_row_gaussian, LinIsing.UISDC.Cluster.angular_row_absorption, LinIsing.UISDC.Cluster.cluster_decay, LinIsing.UISDC.Cluster.complete_all_hadamard, LinIsing.UISDC.Cluster.complete_gaussian, LinIsing.UISDC.Cluster.deleted_root_gaussian, LinIsing.UISDC.Cluster.deletion_on_polydisk, LinIsing.UISDC.Cluster.divided_block_identity, LinIsing.UISDC.Cluster.divided_block_quotient, LinIsing.UISDC.Cluster.manuscript_pair_estimate, LinIsing.UISDC.Cluster.norm_complete_det, LinIsing.UISDC.Cluster.ordinary_complete_gaussian, LinIsing.UISDC.Cluster.ordinary_is_pair_limit, LinIsing.UISDC.Cluster.ordinary_pair_square, LinIsing.UISDC.Cluster.pair_limit_allowed, LinIsing.UISDC.Cluster.physical_pair_estimate, LinIsing.UISDC.Cluster.root_gaussian, LinIsing.UISDC.Cluster.subarray_allowed, LinIsing.UISDC.Cluster.unordered_block, LinIsing.UISDC.Collar.exceptional_grid_value, LinIsing.UISDC.Collar.excluded_head_finite, LinIsing.UISDC.Collar.horizontal_double_derivative, LinIsing.UISDC.Collar.physical_horizontal_tail_derivative, LinIsing.UISDC.Components.chart_agreement, LinIsing.UISDC.Components.dense_obstructions, LinIsing.UISDC.Components.high_frontier_spectral, LinIsing.UISDC.Components.inward_component, LinIsing.UISDC.Components.joint_components, LinIsing.UISDC.Components.joint_dense_obstructions, LinIsing.UISDC.Components.joint_high_inward, LinIsing.UISDC.Components.local_agreement_closure, LinIsing.UISDC.Components.low_frontier_spectral, LinIsing.UISDC.Components.no_unramified_first_exit, LinIsing.UISDC.Components.physical_component, LinIsing.UISDC.Components.real_point_out, LinIsing.UISDC.Components.slice_components, LinIsing.UISDC.Components.slice_dense_obstructions, LinIsing.UISDC.DomainTopology.high_contractible, LinIsing.UISDC.DomainTopology.high_open, LinIsing.UISDC.DomainTopology.high_star, LinIsing.UISDC.DomainTopology.low_contractible, LinIsing.UISDC.DomainTopology.low_open, LinIsing.UISDC.EdgeSymmetry.reflected_prefix, LinIsing.UISDC.EdgeSymmetry.reflected_sites, LinIsing.UISDC.EdgeSymmetry.reflected_susceptibility, LinIsing.UISDC.EdgeSymmetry.swapped_sites, LinIsing.UISDC.EdgeSymmetry.swapped_susceptibility, LinIsing.UISDC.Endpoint.endpoint_mem_spectrum, LinIsing.UISDC.Endpoint.full_endpoint_equivalence, LinIsing.UISDC.Endpoint.positive_incidence, LinIsing.UISDC.EnergyField.energy_field_derivative, LinIsing.UISDC.EnergyField.negative_local_upper, LinIsing.UISDC.EnergyField.physical_plus_right_derivative, LinIsing.UISDC.EnergyField.reflected_plus_order, LinIsing.UISDC.EnergyField.temperature_slice_energy, LinIsing.UISDC.EnergyField.two_sided_from_flip, LinIsing.UISDC.EqualRatio.Fourier.angular_abs_sum_square_le, LinIsing.UISDC.EqualRatio.Fourier.fejerEndpointGroups_card, LinIsing.UISDC.EqualRatio.Fourier.fejerKernel_norm_finite, LinIsing.UISDC.EqualRatio.Fourier.fejerKernel_norm_periodDistance, LinIsing.UISDC.EqualRatio.Fourier.fejerKernel_norm_sine, LinIsing.UISDC.EqualRatio.Fourier.fejerKernel_sine, LinIsing.UISDC.EqualRatio.Fourier.fejer_actual_site_density_group, LinIsing.UISDC.EqualRatio.Fourier.fejer_center_weight_sum, LinIsing.UISDC.EqualRatio.Fourier.fejer_direction_grouping, LinIsing.UISDC.EqualRatio.Fourier.fejer_endpoints_norm_bound, LinIsing.UISDC.EqualRatio.Fourier.fejer_gaussian_localization, LinIsing.UISDC.EqualRatio.Fourier.fejer_periodic_separated_sum, LinIsing.UISDC.EqualRatio.Fourier.fejer_sector_sum_bound, LinIsing.UISDC.EqualRatio.Fourier.graph_density_integrable, LinIsing.UISDC.EqualRatio.Fourier.periodDistance_sine_bound, LinIsing.UISDC.EqualRatio.Fourier.physical_center_weight_sum, LinIsing.UISDC.EqualRatio.Fourier.physical_centers_exist, LinIsing.UISDC.EqualRatio.Fourier.physical_group_graph, LinIsing.UISDC.EqualRatio.Fourier.physical_slope_lipschitz, LinIsing.UISDC.EqualRatio.Fourier.round_phase_mem_transferLiftIndices, LinIsing.UISDC.EqualRatio.Fourier.signed_group_graph, LinIsing.UISDC.EqualRatio.Fourier.stationary_fejer_nat_group_sum, LinIsing.UISDC.EqualRatio.Fourier.stationary_group_phase_separation, LinIsing.UISDC.EqualRatio.Summation.ShellCollarData.boundaryJet_log_modulus, LinIsing.UISDC.EqualRatio.Summation.ShellCollarData.boundaryJet_sqrt_modulus, LinIsing.UISDC.EqualRatio.Summation.ShellCollarData.lower_boundaryJet_lipschitz, LinIsing.UISDC.EqualRatio.Summation.ShellCollarData.particleJet_uniform_gaussian, LinIsing.UISDC.EqualRatio.actual_equal_physical_seeds, LinIsing.UISDC.EqualRatio.actual_graph_density_bound, LinIsing.UISDC.EqualRatio.actual_square_modes, LinIsing.UISDC.EqualRatio.all_signed_square_shells, LinIsing.UISDC.EqualRatio.both_circle_reflection, LinIsing.UISDC.EqualRatio.both_constrained_shifts, LinIsing.UISDC.EqualRatio.both_particle_neg_energy, LinIsing.UISDC.EqualRatio.both_particle_upper_reflection, LinIsing.UISDC.EqualRatio.both_real_identifications, LinIsing.UISDC.EqualRatio.character_radius_sector, LinIsing.UISDC.EqualRatio.common_coefficient, LinIsing.UISDC.EqualRatio.common_density, LinIsing.UISDC.EqualRatio.common_pair, LinIsing.UISDC.EqualRatio.common_root, LinIsing.UISDC.EqualRatio.compact_graph_filled, LinIsing.UISDC.EqualRatio.descended_analytic, LinIsing.UISDC.EqualRatio.diagonal_bond_sum, LinIsing.UISDC.EqualRatio.diagonal_coefficients, LinIsing.UISDC.EqualRatio.diagonal_finite_field, LinIsing.UISDC.EqualRatio.diagonal_finite_pair, LinIsing.UISDC.EqualRatio.diagonal_gibbs_mean, LinIsing.UISDC.EqualRatio.diagonal_published_site, LinIsing.UISDC.EqualRatio.diagonal_spectral_data, LinIsing.UISDC.EqualRatio.energy_field_on_cover, LinIsing.UISDC.EqualRatio.equal_connected_lattice, LinIsing.UISDC.EqualRatio.equal_couplings, LinIsing.UISDC.EqualRatio.equal_particle, LinIsing.UISDC.EqualRatio.equal_radius, LinIsing.UISDC.EqualRatio.equal_real_space_coefficient, LinIsing.UISDC.EqualRatio.equal_regions, LinIsing.UISDC.EqualRatio.equal_temperature_field, LinIsing.UISDC.EqualRatio.exponential_preimage, LinIsing.UISDC.EqualRatio.exterior_cover_fibers, LinIsing.UISDC.EqualRatio.exterior_normalization, LinIsing.UISDC.EqualRatio.exterior_on_physical_line, LinIsing.UISDC.EqualRatio.far_two_density, LinIsing.UISDC.EqualRatio.far_two_integral, LinIsing.UISDC.EqualRatio.field_from_long_input, LinIsing.UISDC.EqualRatio.finite_head_disk, LinIsing.UISDC.EqualRatio.full_budget_moduli, LinIsing.UISDC.EqualRatio.graph_cubature_gaussian, LinIsing.UISDC.EqualRatio.graph_fejer_localization, LinIsing.UISDC.EqualRatio.graph_pair_limit, LinIsing.UISDC.EqualRatio.graph_retained_zeros, LinIsing.UISDC.EqualRatio.graph_site_and_group, LinIsing.UISDC.EqualRatio.high_biholomorphism, LinIsing.UISDC.EqualRatio.high_frontier_norm, LinIsing.UISDC.EqualRatio.isotropic_coefficient_far_bound, LinIsing.UISDC.EqualRatio.isotropic_coefficient_far_isBigO, LinIsing.UISDC.EqualRatio.isotropic_complete_first, LinIsing.UISDC.EqualRatio.isotropic_even_coefficient_reflection, LinIsing.UISDC.EqualRatio.isotropic_far_tail_bound, LinIsing.UISDC.EqualRatio.isotropic_high_eighth_order, LinIsing.UISDC.EqualRatio.isotropic_high_fourth_root_bound, LinIsing.UISDC.EqualRatio.isotropic_high_tail_identity, LinIsing.UISDC.EqualRatio.isotropic_low_even_from_particles, LinIsing.UISDC.EqualRatio.isotropic_low_sixth_from_haar_and_parity, LinIsing.UISDC.EqualRatio.isotropic_low_sixth_order, LinIsing.UISDC.EqualRatio.isotropic_low_tail_identity, LinIsing.UISDC.EqualRatio.lens_onto_disk, LinIsing.UISDC.EqualRatio.literal_shell_four_sides, LinIsing.UISDC.EqualRatio.literal_shell_sector_sum, LinIsing.UISDC.EqualRatio.literal_signed_site_shell, LinIsing.UISDC.EqualRatio.low_covering, LinIsing.UISDC.EqualRatio.manuscript_coefficient, LinIsing.UISDC.EqualRatio.manuscript_equal_cover, LinIsing.UISDC.EqualRatio.manuscript_isotropic_budget, LinIsing.UISDC.EqualRatio.manuscript_low_onsite, LinIsing.UISDC.EqualRatio.normalized_angular_identity, LinIsing.UISDC.EqualRatio.normalized_diagonal_phase, LinIsing.UISDC.EqualRatio.onsite_analytic, LinIsing.UISDC.EqualRatio.onsite_real, LinIsing.UISDC.EqualRatio.origin_all_jets, LinIsing.UISDC.EqualRatio.origin_disk_envelope, LinIsing.UISDC.EqualRatio.origin_particle_taylor, LinIsing.UISDC.EqualRatio.outside_biholomorphism, LinIsing.UISDC.EqualRatio.particle_deck, LinIsing.UISDC.EqualRatio.particle_filter_uniform, LinIsing.UISDC.EqualRatio.physical_equal_forms, LinIsing.UISDC.EqualRatio.physical_equal_universal_cover, LinIsing.UISDC.EqualRatio.physical_high_origin, LinIsing.UISDC.EqualRatio.physical_scalar_analytic_identity, LinIsing.UISDC.EqualRatio.physical_sector_all_jets, LinIsing.UISDC.EqualRatio.physical_sector_disk_envelope, LinIsing.UISDC.EqualRatio.positive_square_modes, LinIsing.UISDC.EqualRatio.published_equal_seed, LinIsing.UISDC.EqualRatio.real_diagonal_origin, LinIsing.UISDC.EqualRatio.real_diagonal_particle, LinIsing.UISDC.EqualRatio.real_disk_extension_locally, LinIsing.UISDC.EqualRatio.real_graph_gaussian_cube_le, LinIsing.UISDC.EqualRatio.real_graph_gaussian_integral, LinIsing.UISDC.EqualRatio.real_reduced_identity, LinIsing.UISDC.EqualRatio.reciprocalLow, LinIsing.UISDC.EqualRatio.reciprocal_low_analytic, LinIsing.UISDC.EqualRatio.reciprocal_low_even, LinIsing.UISDC.EqualRatio.reciprocal_low_even_taylor, LinIsing.UISDC.EqualRatio.reciprocal_low_fourth_bound, LinIsing.UISDC.EqualRatio.reciprocal_low_leading, LinIsing.UISDC.EqualRatio.reciprocal_low_odd_derivative, LinIsing.UISDC.EqualRatio.reciprocal_low_sixth_factorization, LinIsing.UISDC.EqualRatio.reciprocal_low_sixth_from_even_taylor, LinIsing.UISDC.EqualRatio.reciprocal_parity_normal_taylor, LinIsing.UISDC.EqualRatio.reciprocal_two_particle_leading, LinIsing.UISDC.EqualRatio.reflected_energy_jet, LinIsing.UISDC.EqualRatio.shell_cauchy_preserving_height, LinIsing.UISDC.EqualRatio.signed_common_coefficient, LinIsing.UISDC.EqualRatio.signed_common_density, LinIsing.UISDC.EqualRatio.signed_exceptions_eq, LinIsing.UISDC.EqualRatio.signed_fourier_lattice, LinIsing.UISDC.EqualRatio.signed_one_particle, LinIsing.UISDC.EqualRatio.signed_regular_coefficient, LinIsing.UISDC.EqualRatio.sin_sq_full_circle_complex, LinIsing.UISDC.EqualRatio.sinh_fibers, LinIsing.UISDC.EqualRatio.site_eq_sector, LinIsing.UISDC.EqualRatio.squareSidePoint_inj, LinIsing.UISDC.EqualRatio.squareSidePoint_surj, LinIsing.UISDC.EqualRatio.sum_sinh, LinIsing.UISDC.EqualRatio.symmetric_integer_natAbs_sum, LinIsing.UISDC.EqualRatio.twoParticleFactor_second_error, LinIsing.UISDC.EqualRatio.twoParticleHaarMean, LinIsing.UISDC.EqualRatio.two_particle_haar_mean_bound, LinIsing.UISDC.EqualRatio.uniform_graph_filled, LinIsing.UISDC.Euler.clearing_identity, LinIsing.UISDC.Euler.coefficient_fractions_exist, LinIsing.UISDC.Euler.euler_iterate_holomorphic, LinIsing.UISDC.Euler.evaluate_normal_polynomial, LinIsing.UISDC.Euler.evaluate_ordinary_polynomial, LinIsing.UISDC.Euler.flattened_relation_nonzero, LinIsing.UISDC.Euler.fraction_value_independent, LinIsing.UISDC.Euler.line_cleared_of_rational, LinIsing.UISDC.Euler.manuscript_radial_derivation, LinIsing.UISDC.Euler.manuscript_radial_over_fraction_field, LinIsing.UISDC.Euler.normal_polynomial_ne_zero, LinIsing.UISDC.Euler.ordinary_polynomial_ne_zero, LinIsing.UISDC.Euler.ordinary_to_euler_over_rational_field, LinIsing.UISDC.Euler.physical_radial_transcendence, LinIsing.UISDC.Euler.physical_rational_radial, LinIsing.UISDC.Euler.physical_slice_euler, LinIsing.UISDC.Euler.physical_slice_euler_iterates, LinIsing.UISDC.Euler.polynomial_frequently_regular, LinIsing.UISDC.Euler.primitive_identity_on_domain, LinIsing.UISDC.Euler.primitive_identity_on_slice, LinIsing.UISDC.Euler.primitive_normal_polynomial, LinIsing.UISDC.Euler.propagate_radial_polynomial, LinIsing.UISDC.Euler.radial_transcendence_from_fixed_line, LinIsing.UISDC.Euler.rational_radial_from_fixed_line, LinIsing.UISDC.Euler.rational_radial_iff_cleared, LinIsing.UISDC.Euler.rational_radial_impossible, LinIsing.UISDC.Euler.restore_on_prescribed_line, LinIsing.UISDC.Euler.stirling_matrix_det, LinIsing.UISDC.Euler.stirling_matrix_unit, LinIsing.UISDC.Euler.stirling_sum_step, LinIsing.UISDC.Euler.temperature_iterates, LinIsing.UISDC.Euler.temperature_matrix_action, LinIsing.UISDC.Euler.weighted_jet_derivative, LinIsing.UISDC.Euler.weighted_jet_euler, LinIsing.UISDC.Exhaustion.compact_sublevel, LinIsing.UISDC.Exhaustion.coupling_domains, LinIsing.UISDC.Exhaustion.line_submean, LinIsing.UISDC.Exhaustion.physical_pseudoconvex, LinIsing.UISDC.External.ongp_origin, LinIsing.UISDC.External.ongp_plus_onsite, LinIsing.UISDC.External.published_oneBody, LinIsing.UISDC.External.published_pair, LinIsing.UISDC.External.published_root_is_angular, LinIsing.UISDC.External.realW_gt_one, LinIsing.UISDC.FixedJets.all_order_arc_congr, LinIsing.UISDC.FixedJets.all_order_chart_transport, LinIsing.UISDC.FixedJets.all_order_physical_normalization, LinIsing.UISDC.FixedJets.all_upper_jets_reflected, LinIsing.UISDC.FixedJets.arc_from_physical_normalization, LinIsing.UISDC.FixedJets.full_angular_jet_disk, LinIsing.UISDC.FixedJets.manuscript_boundary_derivatives, LinIsing.UISDC.FixedJets.manuscript_finite_physical_jets, LinIsing.UISDC.FixedJets.manuscript_negative_curve_all_orders, LinIsing.UISDC.FixedJets.manuscript_negative_temperature_all_orders, LinIsing.UISDC.FixedJets.manuscript_unequal_temperature_jets, LinIsing.UISDC.FixedJets.manuscript_unified_vi, LinIsing.UISDC.FixedJets.negative_odd_disk, LinIsing.UISDC.FixedJets.negative_upper_physical_data, LinIsing.UISDC.FixedJets.oriented_line_susceptibility, LinIsing.UISDC.FixedJets.physical_chart_transport, LinIsing.UISDC.FixedJets.prime_head_allowed, LinIsing.UISDC.FixedJets.reflect_frontier, LinIsing.UISDC.FixedJets.reflect_represents, LinIsing.UISDC.FixedJets.upper_prescribed_edge, LinIsing.UISDC.Fourth.angularMoment_surface, LinIsing.UISDC.Fourth.angular_test_normalization, LinIsing.UISDC.Fourth.ball_divergence_radial, LinIsing.UISDC.Fourth.binomial_series, LinIsing.UISDC.Fourth.cube_divergence, LinIsing.UISDC.Fourth.div_degree_identity, LinIsing.UISDC.Fourth.divergence_smul, LinIsing.UISDC.Fourth.every_positive_radial_law, LinIsing.UISDC.Fourth.exact_exponential_bound, LinIsing.UISDC.Fourth.exact_moment_recurrence, LinIsing.UISDC.Fourth.large_binomial_bound, LinIsing.UISDC.Fourth.manuscript_exponential_moment, LinIsing.UISDC.Fourth.manuscript_fourth_moment, LinIsing.UISDC.Fourth.moment_divergence_homogeneous, LinIsing.UISDC.Fourth.moment_rising, LinIsing.UISDC.Fourth.moment_surface_flux, LinIsing.UISDC.Fourth.moment_unit_ball_flux, LinIsing.UISDC.Fourth.radial_denominator, LinIsing.UISDC.Fourth.radial_mass_pos, LinIsing.UISDC.Fourth.separated_integral, LinIsing.UISDC.Fourth.simple_moment_recurrence, LinIsing.UISDC.Fourth.sphere_divergence_bound, LinIsing.UISDC.Fourth.surface_moment_inequality, LinIsing.UISDC.Fourth.uniform_exp_bound, LinIsing.UISDC.Fourth.unit_ball_weighted_divergence, LinIsing.UISDC.Fourth.vandermonde_tangent_exact, LinIsing.UISDC.Fourth.weighted_divergence, LinIsing.UISDC.Frontier.frontier_endpoint, LinIsing.UISDC.Frontier.rank_deficient_endpoint, LinIsing.UISDC.Frontier.rank_two_interior, LinIsing.UISDC.Frontier.spectrum_isClosed, LinIsing.UISDC.Gaussian.differential_vandermonde_self, LinIsing.UISDC.Gaussian.gaussian_derivative_determinant, LinIsing.UISDC.Gaussian.integral_mixed_derivative_determinant, LinIsing.UISDC.Gaussian.vandermonde_gaussian_original, LinIsing.UISDC.Gibbs.IntegerShift.centered_contraction, LinIsing.UISDC.Gibbs.IntegerShift.centered_tendsto, LinIsing.UISDC.Gibbs.IntegerShift.projection_test, LinIsing.UISDC.Gibbs.IntegerShift.square_projection, LinIsing.UISDC.Gibbs.all_dlr_same_local_law, LinIsing.UISDC.Gibbs.boundary_energy_decomposition, LinIsing.UISDC.Gibbs.box_as_average, LinIsing.UISDC.Gibbs.box_correlation, LinIsing.UISDC.Gibbs.box_moment_limit, LinIsing.UISDC.Gibbs.box_vector_ae, LinIsing.UISDC.Gibbs.conditional_flip, LinIsing.UISDC.Gibbs.conditional_integrable, LinIsing.UISDC.Gibbs.conditioned_gibbs, LinIsing.UISDC.Gibbs.conditioned_probability, LinIsing.UISDC.Gibbs.coordinate_mean_limit, LinIsing.UISDC.Gibbs.cylinder_limit_of_order, LinIsing.UISDC.Gibbs.cylinder_monotone_comparisons, LinIsing.UISDC.Gibbs.dlr_finite_comparison, LinIsing.UISDC.Gibbs.dlr_local_expectation, LinIsing.UISDC.Gibbs.dlr_local_limit, LinIsing.UISDC.Gibbs.dlr_sandwich, LinIsing.UISDC.Gibbs.eq_of_local_laws, LinIsing.UISDC.Gibbs.event_integral_bound, LinIsing.UISDC.Gibbs.finiteComparison, LinIsing.UISDC.Gibbs.finite_pair_test, LinIsing.UISDC.Gibbs.finite_spin_flip, LinIsing.UISDC.Gibbs.finite_spin_mean, LinIsing.UISDC.Gibbs.gibbs_local_expectation, LinIsing.UISDC.Gibbs.high_dlr_sites, LinIsing.UISDC.Gibbs.high_dlr_unique, LinIsing.UISDC.Gibbs.homogeneousGibbs_iff_zeroFieldDLR, LinIsing.UISDC.Gibbs.homogeneous_state_clustered, LinIsing.UISDC.Gibbs.homogeneous_susceptibility, LinIsing.UISDC.Gibbs.infinite_one_site_bound, LinIsing.UISDC.Gibbs.level_pair_limit, LinIsing.UISDC.Gibbs.monotone_expectation_of_updates, LinIsing.UISDC.Gibbs.moving_coordinate, LinIsing.UISDC.Gibbs.moving_weight, LinIsing.UISDC.Gibbs.nested_coordinate, LinIsing.UISDC.Gibbs.order_from_updates, LinIsing.UISDC.Gibbs.physical_boundary_order, LinIsing.UISDC.Gibbs.physical_conditional_spin, LinIsing.UISDC.Gibbs.physical_local_limit, LinIsing.UISDC.Gibbs.physical_plus_correlation, LinIsing.UISDC.Gibbs.physical_projection, LinIsing.UISDC.Gibbs.physical_series_prefix, LinIsing.UISDC.Gibbs.physical_single_update, LinIsing.UISDC.Gibbs.physical_tail_representative, LinIsing.UISDC.Gibbs.plus_boundaryMean, LinIsing.UISDC.Gibbs.published_box_limit, LinIsing.UISDC.Gibbs.real_site_majorant, LinIsing.UISDC.Gibbs.representative_subsequence, LinIsing.UISDC.Gibbs.represented_second_moment, LinIsing.UISDC.Gibbs.sandwich_local, LinIsing.UISDC.Gibbs.saturated_magnetization, LinIsing.UISDC.Gibbs.shell_error, LinIsing.UISDC.Gibbs.single_site_sandwich, LinIsing.UISDC.Gibbs.spinSplit, LinIsing.UISDC.Gibbs.tail_outside, LinIsing.UISDC.Gibbs.total_gap, LinIsing.UISDC.Gibbs.upper_bound_in_larger_volume, LinIsing.UISDC.Gibbs.zero_magnetization_unique, LinIsing.UISDC.Graph.finite_secant_of_graph_ghs, LinIsing.UISDC.Graph.pin_bond, LinIsing.UISDC.Graph.repeated_fields, LinIsing.UISDC.Graph.simpleGraph_iff_labelled, LinIsing.UISDC.Graph.squareBox_GHS, LinIsing.UISDC.ImplicitSupport.exists_analytic_scalar_root, LinIsing.UISDC.InteriorSite.bilateral_geometric, LinIsing.UISDC.InteriorSite.chosen_site_differentiable, LinIsing.UISDC.InteriorSite.chosen_site_summable, LinIsing.UISDC.InteriorSite.compact_chosen_site, LinIsing.UISDC.InteriorSite.compact_double_site, LinIsing.UISDC.InteriorSite.compact_full_site, LinIsing.UISDC.InteriorSite.compact_global_particle, LinIsing.UISDC.InteriorSite.compact_joint_majorant, LinIsing.UISDC.InteriorSite.compact_mixed_majorant, LinIsing.UISDC.InteriorSite.compact_series_differentiable, LinIsing.UISDC.InteriorSite.cube_measure_real, LinIsing.UISDC.InteriorSite.double_site_independent, LinIsing.UISDC.InteriorSite.double_site_safe_radii_ordered, LinIsing.UISDC.InteriorSite.double_site_swap, LinIsing.UISDC.InteriorSite.fixed_double_site, LinIsing.UISDC.InteriorSite.full_site_differentiable, LinIsing.UISDC.InteriorSite.global_particle_differentiable, LinIsing.UISDC.InteriorSite.mixed_disk_estimate, LinIsing.UISDC.InteriorSite.pair_order, LinIsing.UISDC.InteriorSite.physical_mixed_series, LinIsing.UISDC.InteriorSite.physical_site_clause, LinIsing.UISDC.InteriorSite.physical_zero_jet, LinIsing.UISDC.InteriorSite.safe_circle_gap, LinIsing.UISDC.InteriorSite.scalar_jet_series, LinIsing.UISDC.InteriorSite.second_jet_first_analytic, LinIsing.UISDC.InteriorSite.site_weight_bound, LinIsing.UISDC.InteriorSite.site_weight_differentiable, LinIsing.UISDC.InteriorSite.site_weight_swap, LinIsing.UISDC.InteriorSite.susceptibility_differentiable, LinIsing.UISDC.JointRoot.compact_complex_strip, LinIsing.UISDC.JointRoot.compact_modulus_gap, LinIsing.UISDC.JointRoot.complex_equation_near_real, LinIsing.UISDC.JointRoot.coupling_analytic, LinIsing.UISDC.JointRoot.joint_at_real, LinIsing.UISDC.JointRoot.on_real, LinIsing.UISDC.JointRoot.positive_physical_value, LinIsing.UISDC.Lines.actual_slice_factors, LinIsing.UISDC.Lines.critical_profile, LinIsing.UISDC.Lines.exceptional_locally_finite, LinIsing.UISDC.Lines.first_tip_not_contact, LinIsing.UISDC.Lines.high_interior_positive, LinIsing.UISDC.Lines.high_slice_frontier, LinIsing.UISDC.Lines.high_slice_star, LinIsing.UISDC.Lines.high_tips, LinIsing.UISDC.Lines.joukowski_on_line, LinIsing.UISDC.Lines.line_edge_derivative, LinIsing.UISDC.Lines.line_ratio_derivative, LinIsing.UISDC.Lines.line_transverse_bound, LinIsing.UISDC.Lines.locally_finite_contact_heights, LinIsing.UISDC.Lines.locally_isolated_contacts, LinIsing.UISDC.Lines.low_half_plane, LinIsing.UISDC.Lines.low_profile_bounds, LinIsing.UISDC.Lines.low_slice_frontier, LinIsing.UISDC.Lines.manuscript_prescribed_edges, LinIsing.UISDC.Lines.physical_line_strict, LinIsing.UISDC.Lines.physical_slice_frontier_chart, LinIsing.UISDC.Lines.prescribed_prime_boundary, LinIsing.UISDC.Lines.regular_line_dense, LinIsing.UISDC.Lines.regular_line_prime_chart, LinIsing.UISDC.Lines.regular_off_contacts, LinIsing.UISDC.Lines.same_line_prime_values, LinIsing.UISDC.Lines.signed_inverse_real, LinIsing.UISDC.Lines.signed_profiles_analytic, LinIsing.UISDC.Lines.slice_interior, LinIsing.UISDC.Lines.slice_topology, LinIsing.UISDC.Lines.tip_limits, LinIsing.UISDC.Lines.unit_angular_norm, LinIsing.UISDC.LocalPeriod.cutoff_representative, LinIsing.UISDC.LocalPeriod.exists_analytic_scalar_root, LinIsing.UISDC.LocalPeriod.expansion_axis, LinIsing.UISDC.LocalPeriod.factored_denominator, LinIsing.UISDC.LocalPeriod.implicit_quadratic_pole, LinIsing.UISDC.LocalPeriod.literal_gaussian_value, LinIsing.UISDC.LocalPeriod.literal_period_value, LinIsing.UISDC.LocalPeriod.manuscript_local_period, LinIsing.UISDC.LocalPeriod.quadratic_bound, LinIsing.UISDC.LocalPeriod.quadratic_real, LinIsing.UISDC.LocalPeriod.representative_periods, LinIsing.UISDC.Negative.Transport.all_jets_of_sided_equality, LinIsing.UISDC.Negative.Transport.analytic_coordinate_exact, LinIsing.UISDC.Negative.Transport.analytic_extension_test, LinIsing.UISDC.Negative.Transport.analytic_target_of_local_coordinate, LinIsing.UISDC.Negative.Transport.analytic_unit_exact, LinIsing.UISDC.Negative.Transport.cauchyProduct_analyticTaylorCoefficient, LinIsing.UISDC.Negative.Transport.cauchyProduct_analytic_inverse, LinIsing.UISDC.Negative.Transport.coefficient_initial_segment_envelope, LinIsing.UISDC.Negative.Transport.coefficient_on_shrinking_disk, LinIsing.UISDC.Negative.Transport.collar_half_limits, LinIsing.UISDC.Negative.Transport.composeCoefficients_analytic, LinIsing.UISDC.Negative.Transport.composeCoefficients_inverse, LinIsing.UISDC.Negative.Transport.coordinate_upper, LinIsing.UISDC.Negative.Transport.curve_family_admissible, LinIsing.UISDC.Negative.Transport.curve_produces_family, LinIsing.UISDC.Negative.Transport.edge_energy_coordinate, LinIsing.UISDC.Negative.Transport.energy_field_slice_indicator, LinIsing.UISDC.Negative.Transport.full_reduced_coupling_indicator, LinIsing.UISDC.Negative.Transport.global_odd_from_angular_site, LinIsing.UISDC.Negative.Transport.graph_of_physical_coordinate, LinIsing.UISDC.Negative.Transport.high_radicand_regular, LinIsing.UISDC.Negative.Transport.jetAt_add, LinIsing.UISDC.Negative.Transport.jetAt_comp, LinIsing.UISDC.Negative.Transport.jetAt_mul, LinIsing.UISDC.Negative.Transport.logarithm_in_angular_coefficient, LinIsing.UISDC.Negative.Transport.manuscript_analytic_transport, LinIsing.UISDC.Negative.Transport.manuscript_real_analytic_transport, LinIsing.UISDC.Negative.Transport.negative_family_side, LinIsing.UISDC.Negative.Transport.negative_particle_coupling_energy, LinIsing.UISDC.Negative.Transport.nonramified_coordinate, LinIsing.UISDC.Negative.Transport.odd_normalization_powers, LinIsing.UISDC.Negative.Transport.physical_coordinate_analytics, LinIsing.UISDC.Negative.Transport.physical_coupling_indicator, LinIsing.UISDC.Negative.Transport.physical_curve_obstruction, LinIsing.UISDC.Negative.Transport.physical_high_unit, LinIsing.UISDC.Negative.Transport.physical_negative_half_side, LinIsing.UISDC.Negative.Transport.physical_transport, LinIsing.UISDC.Negative.Transport.preimage_side_neBot, LinIsing.UISDC.Negative.Transport.product_upper, LinIsing.UISDC.Negative.Transport.real_limsup_eq_of_indicator_eq, LinIsing.UISDC.Negative.Transport.sided_analytic_composition, LinIsing.UISDC.Negative.Transport.sided_physical_normalization, LinIsing.UISDC.Negative.Transport.singleton_admissible, LinIsing.UISDC.Negative.Transport.singleton_odd_series, LinIsing.UISDC.Negative.Transport.sum_coupling_from_angular_sites, LinIsing.UISDC.Negative.Transport.transfer_sided_obstruction, LinIsing.UISDC.Negative.Transport.transport_indicator_combined, LinIsing.UISDC.Negative.Transport.truncation_disk_bound, LinIsing.UISDC.Negative.Transport.whole_side_jets_of_collar, LinIsing.UISDC.Negative.Transport.zero_radius_of_positive_indicator, LinIsing.UISDC.Negative.WindingSeries.actual_correction_series, LinIsing.UISDC.Negative.WindingSeries.physical_model_error_from_series, LinIsing.UISDC.Negative.actual_beta_tail_small, LinIsing.UISDC.Negative.actual_middle_winding_pair, LinIsing.UISDC.Negative.actual_nonresonant_kernel, LinIsing.UISDC.Negative.actual_odd_particle_jet_sum, LinIsing.UISDC.Negative.actual_odd_torus_term, LinIsing.UISDC.Negative.actual_pole_region_formula, LinIsing.UISDC.Negative.actual_shortest_winding, LinIsing.UISDC.Negative.actual_winding_reflection, LinIsing.UISDC.Negative.all_index_majorant_log, LinIsing.UISDC.Negative.all_index_physical_bound, LinIsing.UISDC.Negative.all_inward_angular_roots, LinIsing.UISDC.Negative.all_middle_models_upper, LinIsing.UISDC.Negative.all_middle_orders_eventually, LinIsing.UISDC.Negative.all_other_physical_model_mass, LinIsing.UISDC.Negative.all_other_physical_model_mass_window, LinIsing.UISDC.Negative.all_windings_partition, LinIsing.UISDC.Negative.analytic_phase_uniform_estimates, LinIsing.UISDC.Negative.analytic_remainder_discard, LinIsing.UISDC.Negative.analytic_selected_root, LinIsing.UISDC.Negative.angular_cube_volume, LinIsing.UISDC.Negative.angular_exp_perturbation, LinIsing.UISDC.Negative.angular_jet_disk_estimate, LinIsing.UISDC.Negative.angular_log_estimate, LinIsing.UISDC.Negative.angular_product_logs, LinIsing.UISDC.Negative.at_prescribed_coth, LinIsing.UISDC.Negative.auxiliary_cauchy, LinIsing.UISDC.Negative.auxiliary_differentiable, LinIsing.UISDC.Negative.auxiliary_particle_uniform_sum, LinIsing.UISDC.Negative.beta_branch_positive_scale, LinIsing.UISDC.Negative.beta_joint_factor, LinIsing.UISDC.Negative.beta_joint_one, LinIsing.UISDC.Negative.bounded_disk_coefficient, LinIsing.UISDC.Negative.canonical_rough_pole, LinIsing.UISDC.Negative.center_divided_weight, LinIsing.UISDC.Negative.center_gamma_jet, LinIsing.UISDC.Negative.centeredPhaseAverage_deriv_close, LinIsing.UISDC.Negative.centeredPhaseAverage_quadratic_bound, LinIsing.UISDC.Negative.chart_pole_torus_measurable, LinIsing.UISDC.Negative.common_averaged_phase_derivative, LinIsing.UISDC.Negative.common_box_calculus, LinIsing.UISDC.Negative.common_center_jets, LinIsing.UISDC.Negative.common_even_angular_jets, LinIsing.UISDC.Negative.common_even_phase_variation, LinIsing.UISDC.Negative.common_full_phase_expansion, LinIsing.UISDC.Negative.common_holomorphic_pole, LinIsing.UISDC.Negative.common_moving_pole, LinIsing.UISDC.Negative.common_phase_derivative_ratio, LinIsing.UISDC.Negative.common_phase_scalar_estimates, LinIsing.UISDC.Negative.common_physical_angular_log, LinIsing.UISDC.Negative.common_physical_anisotropy_log, LinIsing.UISDC.Negative.common_physical_center_residue, LinIsing.UISDC.Negative.common_physical_derivative_log, LinIsing.UISDC.Negative.common_physical_moving_density, LinIsing.UISDC.Negative.common_physical_phase_moment, LinIsing.UISDC.Negative.common_physical_residue_log, LinIsing.UISDC.Negative.common_sharp_moving_pole, LinIsing.UISDC.Negative.common_weighted_taylor, LinIsing.UISDC.Negative.compact_chart_imaginary_margin, LinIsing.UISDC.Negative.compact_neutral_model_upper, LinIsing.UISDC.Negative.compact_parameter_jet_upper, LinIsing.UISDC.Negative.compact_physical_jet_upper, LinIsing.UISDC.Negative.compact_winding_moduli, LinIsing.UISDC.Negative.complete_integrand_eq_weight, LinIsing.UISDC.Negative.complete_jet_on_prescribed_sequence, LinIsing.UISDC.Negative.component_forces_zero_type, LinIsing.UISDC.Negative.density_gaussian_log, LinIsing.UISDC.Negative.discard_exponents, LinIsing.UISDC.Negative.discarded_relative_to_selected, LinIsing.UISDC.Negative.discarded_sum_bound, LinIsing.UISDC.Negative.doubled_gaussian_scale, LinIsing.UISDC.Negative.doubled_physical_beta_model, LinIsing.UISDC.Negative.factorial_product_stirling, LinIsing.UISDC.Negative.first_two_winding_integrals, LinIsing.UISDC.Negative.fixed_free_integral_holomorphic, LinIsing.UISDC.Negative.free_integral_is_physical, LinIsing.UISDC.Negative.free_kernel_analytic_at_center, LinIsing.UISDC.Negative.free_kernel_is_physical, LinIsing.UISDC.Negative.full_model_amplitude, LinIsing.UISDC.Negative.full_prescribed_coefficient, LinIsing.UISDC.Negative.gamma_particle_model_midpoint, LinIsing.UISDC.Negative.gaussian_on_coefficient_range, LinIsing.UISDC.Negative.half_gaussian_maximum, LinIsing.UISDC.Negative.hessian_close_uniform, LinIsing.UISDC.Negative.hessian_real_bounds, LinIsing.UISDC.Negative.higher_winding_log_margin, LinIsing.UISDC.Negative.independentHalfTurn_preserving, LinIsing.UISDC.Negative.integer_gamma_cost, LinIsing.UISDC.Negative.integral_all_coefficients, LinIsing.UISDC.Negative.left_grid_chain, LinIsing.UISDC.Negative.left_midpoint_loss, LinIsing.UISDC.Negative.linear_rouche, LinIsing.UISDC.Negative.local_inward_angular_disk, LinIsing.UISDC.Negative.log_gamma_shift, LinIsing.UISDC.Negative.loss_moment_bounds, LinIsing.UISDC.Negative.matched_winding_densities, LinIsing.UISDC.Negative.middle_window_scales, LinIsing.UISDC.Negative.moving_pole_taylor_bound, LinIsing.UISDC.Negative.negative_real_ray_enters, LinIsing.UISDC.Negative.negative_winding_angles, LinIsing.UISDC.Negative.neutral_expansion_cost, LinIsing.UISDC.Negative.neutral_log_expansion, LinIsing.UISDC.Negative.neutral_model_log_cost, LinIsing.UISDC.Negative.neutral_winding_comparison, LinIsing.UISDC.Negative.nonresonant_integer_distance, LinIsing.UISDC.Negative.normalization_norm, LinIsing.UISDC.Negative.off_center_ratio_bound, LinIsing.UISDC.Negative.only_selected_winding, LinIsing.UISDC.Negative.oriented_pole_coefficient, LinIsing.UISDC.Negative.original_pole_windings, LinIsing.UISDC.Negative.other_models_on_grid, LinIsing.UISDC.Negative.paired_linear_cancellation, LinIsing.UISDC.Negative.paired_log_residual, LinIsing.UISDC.Negative.parameter_series_differentiable, LinIsing.UISDC.Negative.particle_parameter_jet_holomorphic, LinIsing.UISDC.Negative.phase_from_complex_loss, LinIsing.UISDC.Negative.physical_adjacent_model_midpoint, LinIsing.UISDC.Negative.physical_all_j_individual, LinIsing.UISDC.Negative.physical_angular_log, LinIsing.UISDC.Negative.physical_angular_pair_limit, LinIsing.UISDC.Negative.physical_anisotropy_log, LinIsing.UISDC.Negative.physical_auxiliary_particle_estimate, LinIsing.UISDC.Negative.physical_auxiliary_particle_series, LinIsing.UISDC.Negative.physical_beta_majorant_cost_uniform, LinIsing.UISDC.Negative.physical_beta_ratio, LinIsing.UISDC.Negative.physical_beta_value, LinIsing.UISDC.Negative.physical_borel_pole_kernel, LinIsing.UISDC.Negative.physical_boundary_jet_series, LinIsing.UISDC.Negative.physical_center_jets, LinIsing.UISDC.Negative.physical_center_residue, LinIsing.UISDC.Negative.physical_component_jet_bound, LinIsing.UISDC.Negative.physical_derivative_log, LinIsing.UISDC.Negative.physical_discarded_modes, LinIsing.UISDC.Negative.physical_far_kernel, LinIsing.UISDC.Negative.physical_first_winding_beta, LinIsing.UISDC.Negative.physical_first_winding_beta_cutoff, LinIsing.UISDC.Negative.physical_full_middle_estimate, LinIsing.UISDC.Negative.physical_full_pole_expansion, LinIsing.UISDC.Negative.physical_global_dispersion, LinIsing.UISDC.Negative.physical_higher_windings, LinIsing.UISDC.Negative.physical_holomorphic_pole, LinIsing.UISDC.Negative.physical_indicator_individual, LinIsing.UISDC.Negative.physical_integrated_pole, LinIsing.UISDC.Negative.physical_inward_damping, LinIsing.UISDC.Negative.physical_inward_disks, LinIsing.UISDC.Negative.physical_inward_holomorphy, LinIsing.UISDC.Negative.physical_log_model, LinIsing.UISDC.Negative.physical_model_eventually_ne_zero, LinIsing.UISDC.Negative.physical_model_integer_identification, LinIsing.UISDC.Negative.physical_model_real_part, LinIsing.UISDC.Negative.physical_moving_density, LinIsing.UISDC.Negative.physical_moving_pole, LinIsing.UISDC.Negative.physical_negative_gaussian, LinIsing.UISDC.Negative.physical_negative_indicator, LinIsing.UISDC.Negative.physical_no_component_extension, LinIsing.UISDC.Negative.physical_parameter_series, LinIsing.UISDC.Negative.physical_particle_angular_coefficients, LinIsing.UISDC.Negative.physical_particle_jet_estimate, LinIsing.UISDC.Negative.physical_phase_moment, LinIsing.UISDC.Negative.physical_pointwise_extraction, LinIsing.UISDC.Negative.physical_radial_angular_law, LinIsing.UISDC.Negative.physical_radial_error, LinIsing.UISDC.Negative.physical_radial_size, LinIsing.UISDC.Negative.physical_residue_log_at_root, LinIsing.UISDC.Negative.physical_resonant_kernel_split, LinIsing.UISDC.Negative.physical_resonant_reindex, LinIsing.UISDC.Negative.physical_resonant_winding_formula, LinIsing.UISDC.Negative.physical_rough_factor, LinIsing.UISDC.Negative.physical_rough_pole_size, LinIsing.UISDC.Negative.physical_rough_residue, LinIsing.UISDC.Negative.physical_rough_rouche_circle, LinIsing.UISDC.Negative.physical_same_sequence, LinIsing.UISDC.Negative.physical_scalar_origin, LinIsing.UISDC.Negative.physical_selected_kernel, LinIsing.UISDC.Negative.physical_sharp_moving_pole, LinIsing.UISDC.Negative.physical_short_rotated, LinIsing.UISDC.Negative.physical_taylor_center_jets, LinIsing.UISDC.Negative.physical_torus_measurable, LinIsing.UISDC.Negative.physical_uniform_rough_scalar, LinIsing.UISDC.Negative.physical_upper_root, LinIsing.UISDC.Negative.physical_weighted_taylor, LinIsing.UISDC.Negative.physical_winding_bounds, LinIsing.UISDC.Negative.physical_winding_pair_relative, LinIsing.UISDC.Negative.physical_winding_pair_relative_cutoff, LinIsing.UISDC.Negative.physical_winding_shape, LinIsing.UISDC.Negative.physical_winding_sum, LinIsing.UISDC.Negative.physical_zero_gap_continuation, LinIsing.UISDC.Negative.positive_beta_real_mass, LinIsing.UISDC.Negative.positive_winding_angles, LinIsing.UISDC.Negative.prefactor_integral_powers, LinIsing.UISDC.Negative.prescribed_actual_pole, LinIsing.UISDC.Negative.prescribed_order_on_every_odd_multiple, LinIsing.UISDC.Negative.prescribed_other_mass, LinIsing.UISDC.Negative.prescribed_pair_comparison, LinIsing.UISDC.Negative.prescribed_phase_exp, LinIsing.UISDC.Negative.prescribed_quadratic_loss, LinIsing.UISDC.Negative.prescribed_quadratic_loss_window, LinIsing.UISDC.Negative.prescribed_winding_laurent, LinIsing.UISDC.Negative.quantitative_linear_rouche, LinIsing.UISDC.Negative.radial_scale_bounds, LinIsing.UISDC.Negative.raw_weight_factor, LinIsing.UISDC.Negative.realSlope_hasDerivAt, LinIsing.UISDC.Negative.realSlope_interval, LinIsing.UISDC.Negative.real_density_error, LinIsing.UISDC.Negative.real_pole_separation, LinIsing.UISDC.Negative.real_winding_energy, LinIsing.UISDC.Negative.reflected_winding_field, LinIsing.UISDC.Negative.regular_coth_at_resonance, LinIsing.UISDC.Negative.regular_side_extension, LinIsing.UISDC.Negative.resonant_gap, LinIsing.UISDC.Negative.retained_and_discarded_bound, LinIsing.UISDC.Negative.right_grid_chain, LinIsing.UISDC.Negative.right_midpoint_loss, LinIsing.UISDC.Negative.rouche_zero_location, LinIsing.UISDC.Negative.rough_density_at_root, LinIsing.UISDC.Negative.rough_error_mass, LinIsing.UISDC.Negative.rough_field_tube, LinIsing.UISDC.Negative.rough_log_at_root, LinIsing.UISDC.Negative.rough_loss_pole, LinIsing.UISDC.Negative.rough_spectral_value, LinIsing.UISDC.Negative.saddle_middle_ratio, LinIsing.UISDC.Negative.scalar_family_angular_box, LinIsing.UISDC.Negative.scalar_family_rough_box, LinIsing.UISDC.Negative.schwarz_inner_derivative, LinIsing.UISDC.Negative.selected_log_model_attains, LinIsing.UISDC.Negative.selected_model_indicator, LinIsing.UISDC.Negative.separate_phase_remainder, LinIsing.UISDC.Negative.shape_gamma_stirling, LinIsing.UISDC.Negative.shape_remainder_reduction, LinIsing.UISDC.Negative.sharp_winding_in_any_disk, LinIsing.UISDC.Negative.simple_coth_pole, LinIsing.UISDC.Negative.sineHalfDiv_mul, LinIsing.UISDC.Negative.small_dispersion_norm, LinIsing.UISDC.Negative.small_field_uniform_disk, LinIsing.UISDC.Negative.split_moving_pole, LinIsing.UISDC.Negative.split_unit_windings, LinIsing.UISDC.Negative.summable_gaussian_half_growth, LinIsing.UISDC.Negative.summable_odd_jet_majorant, LinIsing.UISDC.Negative.summed_mode_error, LinIsing.UISDC.Negative.tail_exponential_decay, LinIsing.UISDC.Negative.telescope_grid_loss, LinIsing.UISDC.Negative.torus_winding_integrals, LinIsing.UISDC.Negative.uniform_all_index_bound, LinIsing.UISDC.Negative.uniform_canonical_rough_pole, LinIsing.UISDC.Negative.uniform_center_constants, LinIsing.UISDC.Negative.uniform_chart_log_two_point, LinIsing.UISDC.Negative.uniform_discarded_modes, LinIsing.UISDC.Negative.uniform_full_pole_expansion, LinIsing.UISDC.Negative.uniform_integrated_pole, LinIsing.UISDC.Negative.uniform_nonresonant_kernel, LinIsing.UISDC.Negative.uniform_particle_gradient, LinIsing.UISDC.Negative.uniform_physical_rough_pole_size, LinIsing.UISDC.Negative.uniform_pointwise_extraction, LinIsing.UISDC.Negative.uniform_quotient_difference, LinIsing.UISDC.Negative.uniform_resonant_kernel_split, LinIsing.UISDC.Negative.uniform_resonant_winding_formula, LinIsing.UISDC.Negative.uniform_rough_density_at_root, LinIsing.UISDC.Negative.uniform_rough_error_mass, LinIsing.UISDC.Negative.uniform_rough_field_tube, LinIsing.UISDC.Negative.uniform_rough_log_at_root, LinIsing.UISDC.Negative.uniform_rough_loss_pole, LinIsing.UISDC.Negative.uniform_rough_residue, LinIsing.UISDC.Negative.uniform_rough_rouche_circle, LinIsing.UISDC.Negative.uniform_rough_slope_size, LinIsing.UISDC.Negative.uniform_selected_kernel, LinIsing.UISDC.Negative.uniform_signed_model_cost, LinIsing.UISDC.Negative.uniform_winding_bounds, LinIsing.UISDC.Negative.unit_windings_of_true_coefficient, LinIsing.UISDC.Negative.unwrapped_angle_analytic, LinIsing.UISDC.Negative.unwrapped_real_angles, LinIsing.UISDC.Negative.whole_jet_comparison, LinIsing.UISDC.Negative.winding_ball_moment, LinIsing.UISDC.Negative.winding_beta_moment, LinIsing.UISDC.Negative.winding_count, LinIsing.UISDC.Negative.winding_pole_analytic_at_root, LinIsing.UISDC.Negative.winding_value_eq_zero, LinIsing.UISDC.Negative.zero_section_continuous, LinIsing.UISDC.Noncollinear.actual_positive_cutoff_split, LinIsing.UISDC.Noncollinear.actual_power_is_physical, LinIsing.UISDC.Noncollinear.actual_transfer_source, LinIsing.UISDC.Noncollinear.admissible_head_germ, LinIsing.UISDC.Noncollinear.anisotropy_square_root, LinIsing.UISDC.Noncollinear.beta_square_root_rotation, LinIsing.UISDC.Noncollinear.boundary_pole_forces_resonance, LinIsing.UISDC.Noncollinear.chart_filled_differentiable, LinIsing.UISDC.Noncollinear.closed_coefficient_jets, LinIsing.UISDC.Noncollinear.closed_family_margin, LinIsing.UISDC.Noncollinear.collar_mixed_physical_powers, LinIsing.UISDC.Noncollinear.common_thermal_rectangle, LinIsing.UISDC.Noncollinear.compact_physical_period_limit, LinIsing.UISDC.Noncollinear.compact_root_neighborhood, LinIsing.UISDC.Noncollinear.complete_negative_even, LinIsing.UISDC.Noncollinear.complete_negative_odd_trace, LinIsing.UISDC.Noncollinear.complete_power_identity, LinIsing.UISDC.Noncollinear.complete_scaled_parity_limit, LinIsing.UISDC.Noncollinear.cos_quartic_estimate, LinIsing.UISDC.Noncollinear.directional_cauchy_holomorphic, LinIsing.UISDC.Noncollinear.edge_increment_estimate, LinIsing.UISDC.Noncollinear.eqOn_mixed_jet, LinIsing.UISDC.Noncollinear.eventual_angular_gap, LinIsing.UISDC.Noncollinear.exponential_linear_cost, LinIsing.UISDC.Noncollinear.extended_head_analytic, LinIsing.UISDC.Noncollinear.extended_head_physical, LinIsing.UISDC.Noncollinear.family_branch_region, LinIsing.UISDC.Noncollinear.finite_kernel_regular, LinIsing.UISDC.Noncollinear.finite_trace_sum, LinIsing.UISDC.Noncollinear.folded_jet_majorant, LinIsing.UISDC.Noncollinear.gamma_center, LinIsing.UISDC.Noncollinear.gaussian_radial_scalar, LinIsing.UISDC.Noncollinear.holomorphic_partial, LinIsing.UISDC.Noncollinear.interior_physical_analytic, LinIsing.UISDC.Noncollinear.jets_holomorphic, LinIsing.UISDC.Noncollinear.leading_period_ne_zero, LinIsing.UISDC.Noncollinear.line_derivative_circle, LinIsing.UISDC.Noncollinear.manuscript_noncollinear_budget, LinIsing.UISDC.Noncollinear.manuscript_positive_even_periods, LinIsing.UISDC.Noncollinear.manuscript_retained_block, LinIsing.UISDC.Noncollinear.measured_zero_momentum, LinIsing.UISDC.Noncollinear.mixed_cauchy_holomorphic, LinIsing.UISDC.Noncollinear.mixed_jet_holomorphic, LinIsing.UISDC.Noncollinear.negative_even_particle_limit, LinIsing.UISDC.Noncollinear.noncollinear_budget_all_cutoffs, LinIsing.UISDC.Noncollinear.norm_fderiv_cauchy, LinIsing.UISDC.Noncollinear.normal_physical_powers, LinIsing.UISDC.Noncollinear.numerator_factorization, LinIsing.UISDC.Noncollinear.odd_gamma_disks, LinIsing.UISDC.Noncollinear.odd_particle_disks, LinIsing.UISDC.Noncollinear.original_particle_density, LinIsing.UISDC.Noncollinear.parity_tail_bounded, LinIsing.UISDC.Noncollinear.phaseUnit_analytic, LinIsing.UISDC.Noncollinear.physical_even_power, LinIsing.UISDC.Noncollinear.physical_finite_gap, LinIsing.UISDC.Noncollinear.physical_finite_head_germ, LinIsing.UISDC.Noncollinear.physical_full_head_trace, LinIsing.UISDC.Noncollinear.physical_head_regular_region, LinIsing.UISDC.Noncollinear.physical_interior_jets, LinIsing.UISDC.Noncollinear.physical_kernel_normalization, LinIsing.UISDC.Noncollinear.physical_pair_limit, LinIsing.UISDC.Noncollinear.physical_positive_cutoff, LinIsing.UISDC.Noncollinear.physical_positive_cutoff_jets, LinIsing.UISDC.Noncollinear.physical_positive_cutoff_limit, LinIsing.UISDC.Noncollinear.physical_positive_density, LinIsing.UISDC.Noncollinear.physical_power_budget, LinIsing.UISDC.Noncollinear.physical_rate_laplace, LinIsing.UISDC.Noncollinear.physical_ray_head_tail, LinIsing.UISDC.Noncollinear.physical_scaled_mixed_bound, LinIsing.UISDC.Noncollinear.physical_scaled_uniform_bound, LinIsing.UISDC.Noncollinear.physical_selected_member, LinIsing.UISDC.Noncollinear.physical_shorter_moduli, LinIsing.UISDC.Noncollinear.physical_tail_series, LinIsing.UISDC.Noncollinear.physical_transfer_family, LinIsing.UISDC.Noncollinear.positiveAmplitude_analytic, LinIsing.UISDC.Noncollinear.positiveDenominator_remainder, LinIsing.UISDC.Noncollinear.positive_center_coefficient, LinIsing.UISDC.Noncollinear.positive_center_raw, LinIsing.UISDC.Noncollinear.positive_common_half_plane, LinIsing.UISDC.Noncollinear.positive_cutoff_lower_orders, LinIsing.UISDC.Noncollinear.positive_dispersion_taylor, LinIsing.UISDC.Noncollinear.positive_even_leading_period_rotated, LinIsing.UISDC.Noncollinear.positive_particle_lower_orders, LinIsing.UISDC.Noncollinear.positive_radial_log_scale, LinIsing.UISDC.Noncollinear.positive_ray_half_power, LinIsing.UISDC.Noncollinear.positive_regular_complement, LinIsing.UISDC.Noncollinear.positive_unrestricted_particle_limit, LinIsing.UISDC.Noncollinear.power_identity_on_regular_sheet, LinIsing.UISDC.Noncollinear.power_sum_physical, LinIsing.UISDC.Noncollinear.primary_transfer_exponent, LinIsing.UISDC.Noncollinear.promote_selected_period, LinIsing.UISDC.Noncollinear.radial_cpow_factor, LinIsing.UISDC.Noncollinear.regular_upper_term_vanish, LinIsing.UISDC.Noncollinear.scaled_leibniz, LinIsing.UISDC.Noncollinear.scaled_two_sided, LinIsing.UISDC.Noncollinear.selected_lower_coefficients, LinIsing.UISDC.Noncollinear.selected_positive_lower_scale, LinIsing.UISDC.Noncollinear.signed_inward_damping, LinIsing.UISDC.Noncollinear.sine_pair, LinIsing.UISDC.Noncollinear.true_noncollinear_integral, LinIsing.UISDC.Noncollinear.uniform_compact_holomorphic_family, LinIsing.UISDC.Noncollinear.uniform_filled_block, LinIsing.UISDC.Noncollinear.upper_real_W, LinIsing.UISDC.Orientation.actual_noncollinear_conjugation, LinIsing.UISDC.Orientation.angular_root_conj_upper, LinIsing.UISDC.Orientation.both_physical_orientations, LinIsing.UISDC.Orientation.coefficient_upper_conjugated, LinIsing.UISDC.Orientation.collar_comparison_region, LinIsing.UISDC.Orientation.collar_physical_side, LinIsing.UISDC.Orientation.conjugate_modulus, LinIsing.UISDC.Orientation.conjugate_uniform_limit, LinIsing.UISDC.Orientation.conjugate_uniform_series, LinIsing.UISDC.Orientation.every_negative_regular_face, LinIsing.UISDC.Orientation.lower_actual_jets, LinIsing.UISDC.Orientation.lower_budget, LinIsing.UISDC.Orientation.lower_budget_all_cutoffs, LinIsing.UISDC.Orientation.lower_chart_at, LinIsing.UISDC.Orientation.lower_coeff_mixed, LinIsing.UISDC.Orientation.lower_compact_indicator, LinIsing.UISDC.Orientation.lower_coordinate_transport, LinIsing.UISDC.Orientation.lower_head, LinIsing.UISDC.Orientation.lower_inward_germ, LinIsing.UISDC.Orientation.lower_inward_reflect, LinIsing.UISDC.Orientation.lower_mixed_eq, LinIsing.UISDC.Orientation.lower_negative_domain, LinIsing.UISDC.Orientation.lower_negative_domain_open, LinIsing.UISDC.Orientation.lower_negative_family, LinIsing.UISDC.Orientation.lower_periods, LinIsing.UISDC.Orientation.lower_prescribed_family, LinIsing.UISDC.Orientation.lower_tail_mixed, LinIsing.UISDC.Orientation.manuscript_joint_boundary, LinIsing.UISDC.Orientation.manuscript_sharp_asymptotics, LinIsing.UISDC.Orientation.mirror_collar_admissible, LinIsing.UISDC.Orientation.negative_line_indicators, LinIsing.UISDC.Orientation.negative_physical_indicator, LinIsing.UISDC.Orientation.negative_physical_side, LinIsing.UISDC.Orientation.original_coeff_reflect, LinIsing.UISDC.Orientation.original_tail_reflect, LinIsing.UISDC.Orientation.raw_coefficient_reflect, LinIsing.UISDC.Orientation.raw_full_reflect, LinIsing.UISDC.Orientation.reflected_admissible, LinIsing.UISDC.Orientation.reflected_center_constant, LinIsing.UISDC.Orientation.reflected_collar_parameter, LinIsing.UISDC.Orientation.reflected_log, LinIsing.UISDC.Orientation.reflected_mixed_derivative, LinIsing.UISDC.Orientation.reflected_parameter, LinIsing.UISDC.Orientation.scaled_parameter_reflection, LinIsing.UISDC.Orientation.scaled_reflection, LinIsing.UISDC.Orientation.selected_line_reduced_and_energy, LinIsing.UISDC.Orientation.upper_mixed_jets, LinIsing.UISDC.Periods.affine_beta_integrable, LinIsing.UISDC.Periods.affine_beta_period, LinIsing.UISDC.Periods.affine_radial_density, LinIsing.UISDC.Periods.betaBranchPower_compatible_logs, LinIsing.UISDC.Periods.independent_affine_integral, LinIsing.UISDC.Periods.manuscript_beta_period, LinIsing.UISDC.Periods.manuscript_gaussian_period, LinIsing.UISDC.PhysicalBoundary.actual_coupling_full_sum, LinIsing.UISDC.PhysicalBoundary.angular_factor_unit, LinIsing.UISDC.PhysicalBoundary.full_joint_obstruction, LinIsing.UISDC.PhysicalBoundary.global_even_from_angular_site, LinIsing.UISDC.PhysicalBoundary.manuscript_fixed_ratios, LinIsing.UISDC.PhysicalBoundary.manuscript_joint_boundary, LinIsing.UISDC.PhysicalBoundary.oriented_curve_family, LinIsing.UISDC.PhysicalBoundary.oriented_singleton_admissible, LinIsing.UISDC.PhysicalBoundary.physical_chart_obstruction, LinIsing.UISDC.PhysicalBoundary.positive_physical_chart_limit, LinIsing.UISDC.PhysicalBoundary.positive_transverse_leading, LinIsing.UISDC.PhysicalBoundary.pullback_upper_extension, LinIsing.UISDC.PhysicalBoundary.regular_normal_section, LinIsing.UISDC.PhysicalBoundary.selected_curve_obstruction, LinIsing.UISDC.PhysicalBoundary.selected_face_dense, LinIsing.UISDC.PhysicalBoundary.selected_line_obstructions, LinIsing.UISDC.PhysicalBoundary.upper_transverse_obstruction, LinIsing.UISDC.PhysicalDifferential.all_cleared_germs_of_fixed_boundaries, LinIsing.UISDC.PhysicalDifferential.all_rational_germs_of_fixed_boundaries, LinIsing.UISDC.PhysicalDifferential.manuscript_differential_over_rational_fields, LinIsing.UISDC.PhysicalDifferential.manuscript_differential_transcendence, LinIsing.UISDC.PhysicalDifferential.prescribed_germs_of_fixed_boundaries, LinIsing.UISDC.PhysicalResidues.annulus_root_inside, LinIsing.UISDC.PhysicalResidues.even_fourier_cosine, LinIsing.UISDC.PhysicalResidues.filled_pair_analytic, LinIsing.UISDC.PhysicalResidues.outer_density_site, LinIsing.UISDC.PhysicalResidues.physical_inner_residues, LinIsing.UISDC.PhysicalResidues.physical_real_site, LinIsing.UISDC.PhysicalResidues.power_normalization, LinIsing.UISDC.PhysicalResidues.real_site_unit_contour, LinIsing.UISDC.PhysicalResidues.weighted_pair_factor, LinIsing.UISDC.Profiles.exact_pullbacks, LinIsing.UISDC.Profiles.profileP_bijection, LinIsing.UISDC.Profiles.profileQ_bijection, LinIsing.UISDC.Profiles.profile_deriv_pos, LinIsing.UISDC.Profiles.profile_hasDerivAt, LinIsing.UISDC.Profiles.profile_surjective, LinIsing.UISDC.Quantitative.physical_sharp_asymptotics, LinIsing.UISDC.Radial.Arithmetic.adjacent_prime_family_every_interval, LinIsing.UISDC.Radial.Arithmetic.angle_endpoint_exclusion, LinIsing.UISDC.Radial.Arithmetic.conjugate_endpoint, LinIsing.UISDC.Radial.Arithmetic.crt_excludes_grid, LinIsing.UISDC.Radial.Arithmetic.dense_prime_arc, LinIsing.UISDC.Radial.Arithmetic.first_grid_pair, LinIsing.UISDC.Radial.Arithmetic.four_distinct_angles, LinIsing.UISDC.Radial.Arithmetic.half_trace_independence, LinIsing.UISDC.Radial.Arithmetic.matching_two_traces, LinIsing.UISDC.Radial.Arithmetic.normalizedTrace_primitive_root, LinIsing.UISDC.Radial.Arithmetic.positive_first_resonances, LinIsing.UISDC.Radial.Arithmetic.prime_all_endpoints_excluded, LinIsing.UISDC.Radial.Arithmetic.prime_pair_excludes_nonmultiples, LinIsing.UISDC.Radial.Arithmetic.prime_pair_has_opposite_conjugates, LinIsing.UISDC.Radial.Arithmetic.prime_polynomial_zero, LinIsing.UISDC.Radial.Arithmetic.primitive_real_trace, LinIsing.UISDC.Radial.Arithmetic.smaller_plus_exceptions, LinIsing.UISDC.Radial.Arithmetic.smaller_sums_excluded, LinIsing.UISDC.Radial.Arithmetic.trace_minus_two_both_signs, LinIsing.UISDC.Radial.Arithmetic.twice_p_grid_representative, LinIsing.UISDC.Radial.Chart.actual_full_radial_top, LinIsing.UISDC.Radial.Chart.actual_higher_energy_jets, LinIsing.UISDC.Radial.Chart.actual_higher_radial_jets, LinIsing.UISDC.Radial.Chart.actual_particle_center_sum, LinIsing.UISDC.Radial.Chart.all_four_to_physical, LinIsing.UISDC.Radial.Chart.all_smaller_jets, LinIsing.UISDC.Radial.Chart.analytic_chart_image_open, LinIsing.UISDC.Radial.Chart.avoid_head_events, LinIsing.UISDC.Radial.Chart.blocked_upper_circle, LinIsing.UISDC.Radial.Chart.central_physical_point, LinIsing.UISDC.Radial.Chart.central_sinh_side, LinIsing.UISDC.Radial.Chart.chart_at_regular_temperature, LinIsing.UISDC.Radial.Chart.chart_deformation_on_axis, LinIsing.UISDC.Radial.Chart.chart_permutation, LinIsing.UISDC.Radial.Chart.closed_collar_lipschitz, LinIsing.UISDC.Radial.Chart.compact_real_head_glue, LinIsing.UISDC.Radial.Chart.complex_radial_denominator, LinIsing.UISDC.Radial.Chart.complex_radial_remainder_separated, LinIsing.UISDC.Radial.Chart.complex_tangent_taylor, LinIsing.UISDC.Radial.Chart.core_slices_physical, LinIsing.UISDC.Radial.Chart.disk_in_closed_energy_strip, LinIsing.UISDC.Radial.Chart.energy_amplitude_phase, LinIsing.UISDC.Radial.Chart.energy_chart_transport, LinIsing.UISDC.Radial.Chart.energy_chart_transport_into, LinIsing.UISDC.Radial.Chart.equal_physical_jets, LinIsing.UISDC.Radial.Chart.exterior_particle_germ, LinIsing.UISDC.Radial.Chart.finite_unrotated_periods, LinIsing.UISDC.Radial.Chart.first_to_full_raw, LinIsing.UISDC.Radial.Chart.fixed_sides_box_stokes, LinIsing.UISDC.Radial.Chart.frontier_in_coordinate, LinIsing.UISDC.Radial.Chart.genuine_annular_correction, LinIsing.UISDC.Radial.Chart.genuine_straightened_box, LinIsing.UISDC.Radial.Chart.horizontal_jet_derivative, LinIsing.UISDC.Radial.Chart.horizontal_segment_trace, LinIsing.UISDC.Radial.Chart.isolate_highest_increment, LinIsing.UISDC.Radial.Chart.joint_chart_remainder, LinIsing.UISDC.Radial.Chart.lift_central_sinh, LinIsing.UISDC.Radial.Chart.literal_real_chart, LinIsing.UISDC.Radial.Chart.literal_vertical_chart, LinIsing.UISDC.Radial.Chart.manuscript_complete_energy_jets, LinIsing.UISDC.Radial.Chart.manuscript_equal_s_jets, LinIsing.UISDC.Radial.Chart.manuscript_equal_scalar_boundary, LinIsing.UISDC.Radial.Chart.manuscript_equal_temperature_boundary, LinIsing.UISDC.Radial.Chart.manuscript_equal_temperature_jets, LinIsing.UISDC.Radial.Chart.manuscript_interval_traces, LinIsing.UISDC.Radial.Chart.manuscript_physical_interval, LinIsing.UISDC.Radial.Chart.manuscript_prime_no_real_extension, LinIsing.UISDC.Radial.Chart.manuscript_prime_scalar_obstruction, LinIsing.UISDC.Radial.Chart.manuscript_radial_remainder, LinIsing.UISDC.Radial.Chart.manuscript_regular_energy_disk, LinIsing.UISDC.Radial.Chart.manuscript_resonant_tail_moduli, LinIsing.UISDC.Radial.Chart.manuscript_sharp_radial, LinIsing.UISDC.Radial.Chart.next_cutoff_budget, LinIsing.UISDC.Radial.Chart.nonzero_top_excludes_Ck, LinIsing.UISDC.Radial.Chart.normalized_prime_increment, LinIsing.UISDC.Radial.Chart.odd_first_zeta_logarithm, LinIsing.UISDC.Radial.Chart.on_physical_collar, LinIsing.UISDC.Radial.Chart.original_compatible_leading, LinIsing.UISDC.Radial.Chart.original_radial_point_top, LinIsing.UISDC.Radial.Chart.original_vertical_point_top, LinIsing.UISDC.Radial.Chart.outward_composed_jet, LinIsing.UISDC.Radial.Chart.outward_derivative, LinIsing.UISDC.Radial.Chart.parity_tail_exact, LinIsing.UISDC.Radial.Chart.physical_closed_arc, LinIsing.UISDC.Radial.Chart.physical_energy_coordinate, LinIsing.UISDC.Radial.Chart.physical_finite_head_disk, LinIsing.UISDC.Radial.Chart.physical_head_selected_disk, LinIsing.UISDC.Radial.Chart.physical_prime_particle, LinIsing.UISDC.Radial.Chart.physical_quarter_conj, LinIsing.UISDC.Radial.Chart.plus_exterior_sum_jet, LinIsing.UISDC.Radial.Chart.positive_four_constants, LinIsing.UISDC.Radial.Chart.prime_ray_zero, LinIsing.UISDC.Radial.Chart.prime_scalar_boundary, LinIsing.UISDC.Radial.Chart.prime_scalar_ray_analytic, LinIsing.UISDC.Radial.Chart.prime_scalar_ray_inside, LinIsing.UISDC.Radial.Chart.prime_zeta_first, LinIsing.UISDC.Radial.Chart.punctured_constant_phase, LinIsing.UISDC.Radial.Chart.quadratic_coordinate_symmetry, LinIsing.UISDC.Radial.Chart.quadratic_zero_sum_separation, LinIsing.UISDC.Radial.Chart.radial_beta_branch, LinIsing.UISDC.Radial.Chart.radial_center_mass, LinIsing.UISDC.Radial.Chart.radial_linear_bounds, LinIsing.UISDC.Radial.Chart.radial_literal_gaussian, LinIsing.UISDC.Radial.Chart.radial_point_top, LinIsing.UISDC.Radial.Chart.radial_scaled_limit, LinIsing.UISDC.Radial.Chart.reflected_amplitude_phase, LinIsing.UISDC.Radial.Chart.reflected_first_centers, LinIsing.UISDC.Radial.Chart.reflected_four_constants, LinIsing.UISDC.Radial.Chart.regular_equal_dense, LinIsing.UISDC.Radial.Chart.regular_temperature_obstruction, LinIsing.UISDC.Radial.Chart.regular_unit_product_top, LinIsing.UISDC.Radial.Chart.resonant_budget_traces, LinIsing.UISDC.Radial.Chart.resonant_chain_formula, LinIsing.UISDC.Radial.Chart.resonant_increment_before_scaling, LinIsing.UISDC.Radial.Chart.resonant_tail_eq, LinIsing.UISDC.Radial.Chart.right_germ_top_bounded, LinIsing.UISDC.Radial.Chart.rotated_annulus_denominator, LinIsing.UISDC.Radial.Chart.same_parity_number, LinIsing.UISDC.Radial.Chart.scalar_blocked_closed, LinIsing.UISDC.Radial.Chart.scalar_frontier, LinIsing.UISDC.Radial.Chart.scalar_inward_component, LinIsing.UISDC.Radial.Chart.scalar_low_even, LinIsing.UISDC.Radial.Chart.scalar_observable_conj, LinIsing.UISDC.Radial.Chart.scaled_error_weight, LinIsing.UISDC.Radial.Chart.selected_regular_head, LinIsing.UISDC.Radial.Chart.selected_signed_head_term, LinIsing.UISDC.Radial.Chart.signed_prime_angle_dense, LinIsing.UISDC.Radial.Chart.signed_prime_obstruction, LinIsing.UISDC.Radial.Chart.signed_scalar_observable, LinIsing.UISDC.Radial.Chart.signed_scalar_smooth, LinIsing.UISDC.Radial.Chart.smaller_particle_radial, LinIsing.UISDC.Radial.Chart.smaller_zeta_bounded, LinIsing.UISDC.Radial.Chart.smooth_box_analytic, LinIsing.UISDC.Radial.Chart.source_weight_to_appendix, LinIsing.UISDC.Radial.Chart.strictly_concave_phase, LinIsing.UISDC.Radial.Chart.true_annulus_sheet, LinIsing.UISDC.Radial.Chart.uniformly_to_real_trace, LinIsing.UISDC.Radial.Chart.unrotated_core_upper, LinIsing.UISDC.Radial.Chart.verticalDenominator, LinIsing.UISDC.Radial.Diagonal.admissible_trace_not_small, LinIsing.UISDC.Radial.Diagonal.algebraic_cosine_trichotomy, LinIsing.UISDC.Radial.Diagonal.all_parity_three_blocks, LinIsing.UISDC.Radial.Diagonal.all_primitive_scaled_jets, LinIsing.UISDC.Radial.Diagonal.diagonal_amplitude_ne_zero, LinIsing.UISDC.Radial.Diagonal.diagonal_first_cos, LinIsing.UISDC.Radial.Diagonal.diagonal_lower_grid, LinIsing.UISDC.Radial.Diagonal.diagonal_lower_regular, LinIsing.UISDC.Radial.Diagonal.diagonal_no_endpoint, LinIsing.UISDC.Radial.Diagonal.diagonal_raw_full, LinIsing.UISDC.Radial.Diagonal.diagonal_reflected_centers, LinIsing.UISDC.Radial.Diagonal.diagonal_signed_reflection, LinIsing.UISDC.Radial.Diagonal.diagonal_vertical_limit, LinIsing.UISDC.Radial.Diagonal.equal_trace_two_roots, LinIsing.UISDC.Radial.Diagonal.every_arc_high_prime_power, LinIsing.UISDC.Radial.Diagonal.every_arc_low_prime_power, LinIsing.UISDC.Radial.Diagonal.every_short_arc_high_admissible, LinIsing.UISDC.Radial.Diagonal.every_short_arc_low_admissible, LinIsing.UISDC.Radial.Diagonal.exists_asymptotic_congruence_budget, LinIsing.UISDC.Radial.Diagonal.exists_high_prime_power_budget, LinIsing.UISDC.Radial.Diagonal.exists_low_prime_power_budget, LinIsing.UISDC.Radial.Diagonal.exterior_reflected_paths, LinIsing.UISDC.Radial.Diagonal.fixed_prime_diagonal_arc, LinIsing.UISDC.Radial.Diagonal.integral_excludes_endpoint, LinIsing.UISDC.Radial.Diagonal.manuscript_asymptotic_arc_orders, LinIsing.UISDC.Radial.Diagonal.manuscript_dyadic_vertical, LinIsing.UISDC.Radial.Diagonal.manuscript_explicit_arc_orders, LinIsing.UISDC.Radial.Diagonal.odd_extremal_primitive_trace, LinIsing.UISDC.Radial.Diagonal.physical_diagonal_full, LinIsing.UISDC.Radial.Diagonal.physical_diagonal_particle, LinIsing.UISDC.Radial.Diagonal.physical_prime_power_HT, LinIsing.UISDC.Radial.Diagonal.physical_prime_power_LT, LinIsing.UISDC.Radial.Diagonal.physical_vertical_germ, LinIsing.UISDC.Radial.Diagonal.primitive_diagonal_center_iff, LinIsing.UISDC.Radial.Diagonal.primitive_diagonal_even_center_iff, LinIsing.UISDC.Radial.Diagonal.primitive_diagonal_first_even_grid, LinIsing.UISDC.Radial.Diagonal.primitive_diagonal_first_grid, LinIsing.UISDC.Radial.Diagonal.primitive_diagonal_first_lcm_grid, LinIsing.UISDC.Radial.Diagonal.primitive_diagonal_lower_even_grid_empty, LinIsing.UISDC.Radial.Diagonal.primitive_diagonal_lower_grid_empty, LinIsing.UISDC.Radial.Diagonal.primitive_pair_trace_transport, LinIsing.UISDC.Radial.Diagonal.primitive_physical_obstruction, LinIsing.UISDC.Radial.Diagonal.primitive_upper_polar, LinIsing.UISDC.Radial.Diagonal.reduced_diagonal_centers, LinIsing.UISDC.Radial.Diagonal.two_complex_constants, LinIsing.UISDC.Radial.Diagonal.upper_particle_real_limit, LinIsing.UISDC.Radial.Diagonal.vertical_higher_energy, LinIsing.UISDC.Radial.FixedPrime.cos_sqrt_convex, LinIsing.UISDC.Radial.FixedPrime.every_quadrant_point_near, LinIsing.UISDC.Radial.FixedPrime.manuscript_fixed_unequal_prime_arc, LinIsing.UISDC.Radial.FixedPrime.mesh_end_gaps, LinIsing.UISDC.Radial.FixedPrime.unequal_first_blocked, LinIsing.UISDC.Radial.larger_modulus_excluded, LinIsing.UISDC.Radial.log_two_point_modulus, LinIsing.UISDC.Radial.manuscript_high_from_top, LinIsing.UISDC.Radial.manuscript_low_from_top, LinIsing.UISDC.Radial.selected_amplitudes_ne_zero, LinIsing.UISDC.Radial.sqrt_two_point_modulus, LinIsing.UISDC.RealLattice.angular_log_scalar, LinIsing.UISDC.RealLattice.axis_entire_extension, LinIsing.UISDC.RealLattice.axis_higher_particles, LinIsing.UISDC.RealLattice.bidisk_propagation, LinIsing.UISDC.RealLattice.bulk_prefactor, LinIsing.UISDC.RealLattice.compatible_angular_normalizations, LinIsing.UISDC.RealLattice.complete_real_angular, LinIsing.UISDC.RealLattice.complex_angular_site, LinIsing.UISDC.RealLattice.complex_scaled_site, LinIsing.UISDC.RealLattice.cylinder_anisotropy_ratio, LinIsing.UISDC.RealLattice.independent_chain_sum, LinIsing.UISDC.RealLattice.physical_first_lattice, LinIsing.UISDC.RealLattice.physical_kernel_eq, LinIsing.UISDC.RealLattice.physical_local_compatible_roots, LinIsing.UISDC.RealLattice.physical_rectangle_identity, LinIsing.UISDC.RealLattice.physical_site_zero_angle, LinIsing.UISDC.RealLattice.physical_x_axis, LinIsing.UISDC.RealLattice.positive_angular_scaling, LinIsing.UISDC.RealLattice.real_disk_identity, LinIsing.UISDC.RealLattice.real_scaled_site, LinIsing.UISDC.RealLattice.regular_physical_kernel, LinIsing.UISDC.RealLattice.section_eq, LinIsing.UISDC.RealLattice.sum_horizontal, LinIsing.UISDC.RealLattice.summable_modes_at_zero, LinIsing.UISDC.RealLattice.unscaled_angular_differentiable, LinIsing.UISDC.RealPlane.equal_even_moments, LinIsing.UISDC.RealPlane.manuscript_from_sources, LinIsing.UISDC.RealPlane.periodic_is_plus, LinIsing.UISDC.RealPlane.plane_axis_limit, LinIsing.UISDC.RealPlane.real_spin_identification, LinIsing.UISDC.RealPlane.state_and_order_parameter, LinIsing.UISDC.RealPlane.unordered_plane_series, LinIsing.UISDC.RealRadialCalculus.half_sharp_taylor_expansion, LinIsing.UISDC.RealRadialCalculus.jet_chain_weighted_taylor, LinIsing.UISDC.RealRadialCalculus.log_sharp_taylor_expansion, LinIsing.UISDC.RegularFace.component_on_side, LinIsing.UISDC.RegularFace.continue_kernel_line, LinIsing.UISDC.RegularFace.double_analytic, LinIsing.UISDC.RegularFace.doubled_jacobian, LinIsing.UISDC.RegularFace.edge_frontier_on_ball, LinIsing.UISDC.RegularFace.locally_flat_spectrum, LinIsing.UISDC.RegularFace.manuscript_regular_faces, LinIsing.UISDC.RegularFace.no_corner_product, LinIsing.UISDC.RegularFace.noncollinear_on_first, LinIsing.UISDC.RegularFace.opposite_impossible, LinIsing.UISDC.RegularFace.other_factor_of_corner, LinIsing.UISDC.RegularFace.physical_area, LinIsing.UISDC.RegularFace.physical_edge_chart, LinIsing.UISDC.RegularFace.physical_edge_coordinates, LinIsing.UISDC.RegularFace.physical_edge_side, LinIsing.UISDC.RegularFace.physical_regular_density, LinIsing.UISDC.RegularFace.prime_phase_mesh, LinIsing.UISDC.RegularFace.prime_points_first_face, LinIsing.UISDC.RegularFace.regular_first_face, LinIsing.UISDC.RegularFace.representation_unique, LinIsing.UISDC.RegularFace.strict_free, LinIsing.UISDC.RegularFace.structure_of_regular, LinIsing.UISDC.ResolventAverage.joint_angular_square_average, LinIsing.UISDC.ResolventAverage.joint_cauchy_symmetric, LinIsing.UISDC.SeparantProof.ODE.exists_normalized_primitive, LinIsing.UISDC.SeparantProof.ODE.exists_solution_on_disk, LinIsing.UISDC.SeparantProof.arc_zero, LinIsing.UISDC.SeparantProof.chart_germ_extends, LinIsing.UISDC.SeparantProof.corridor_connected, LinIsing.UISDC.SeparantProof.corridor_field_collars, LinIsing.UISDC.SeparantProof.differential_at_of_physical_arcs, LinIsing.UISDC.SeparantProof.equal_temperature_holomorphic, LinIsing.UISDC.SeparantProof.extension_of_open_restriction, LinIsing.UISDC.SeparantProof.finiteJet_comp_hasDerivAt, LinIsing.UISDC.SeparantProof.holomorphic_ode_local_uniqueness, LinIsing.UISDC.SeparantProof.manuscript_equal_scalar_germs, LinIsing.UISDC.SeparantProof.manuscript_equal_temperature_germs, LinIsing.UISDC.SeparantProof.manuscript_positive_s_energy_germ, LinIsing.UISDC.SeparantProof.manuscript_separant, LinIsing.UISDC.SeparantProof.manuscript_separant_rational, LinIsing.UISDC.SeparantProof.nonzero_separant_germ, LinIsing.UISDC.SeparantProof.obstruction_collar_of_jets, LinIsing.UISDC.SeparantProof.ode_continuation_across_collar, LinIsing.UISDC.SeparantProof.topPolynomial_partial, LinIsing.UISDC.SeparantProof.top_implicit, LinIsing.UISDC.SeparantProof.uniform_holomorphic_ode_existence, LinIsing.UISDC.SiteAnnulus.chosen_radius_safe, LinIsing.UISDC.SiteAnnulus.common_annular_gap, LinIsing.UISDC.SiteAnnulus.unit_nonvanishing, LinIsing.UISDC.SiteAnnulus.unit_value, LinIsing.UISDC.SliceSpectrum.ImaginarySpectralPeriod.eq_int_pi, LinIsing.UISDC.SliceSpectrum.analytic_comp_cosine_quartic, LinIsing.UISDC.SliceSpectrum.analytic_comp_neg_cosine_quartic, LinIsing.UISDC.SliceSpectrum.anisotropic_opening_coefficient_pos, LinIsing.UISDC.SliceSpectrum.band, LinIsing.UISDC.SliceSpectrum.collinear_both_edges, LinIsing.UISDC.SliceSpectrum.collinear_fixed_ratio_criterion, LinIsing.UISDC.SliceSpectrum.collinear_spectral_line, LinIsing.UISDC.SliceSpectrum.collinear_spectral_line_locally_finite, LinIsing.UISDC.SliceSpectrum.collinear_unit_norm_spectral, LinIsing.UISDC.SliceSpectrum.cos_residue, LinIsing.UISDC.SliceSpectrum.critical_first_edge_quartic, LinIsing.UISDC.SliceSpectrum.critical_inverse_profile_derivatives, LinIsing.UISDC.SliceSpectrum.critical_profile_derivatives, LinIsing.UISDC.SliceSpectrum.critical_second_edge_quartic, LinIsing.UISDC.SliceSpectrum.critical_spectral_width_quartic, LinIsing.UISDC.SliceSpectrum.critical_width_coefficient_identity, LinIsing.UISDC.SliceSpectrum.double_edge_unit_norm, LinIsing.UISDC.SliceSpectrum.equal_ratio_rightBand, LinIsing.UISDC.SliceSpectrum.equation_locally_uniform, LinIsing.UISDC.SliceSpectrum.finiteVolumeZeros_near, LinIsing.UISDC.SliceSpectrum.grid_equations_approximate, LinIsing.UISDC.SliceSpectrum.imaginary, LinIsing.UISDC.SliceSpectrum.irrational_imaginary_spectral_period_eq_zero, LinIsing.UISDC.SliceSpectrum.irrational_spectrum_no_nonzero_period, LinIsing.UISDC.SliceSpectrum.literal_grid_dense, LinIsing.UISDC.SliceSpectrum.negative_face_displacement, LinIsing.UISDC.SliceSpectrum.no_isolated_spectral_points, LinIsing.UISDC.SliceSpectrum.odd_even_prime_volume_closures, LinIsing.UISDC.SliceSpectrum.openingScaledCoth_strictMonoOn, LinIsing.UISDC.SliceSpectrum.physical_rouche_persistence, LinIsing.UISDC.SliceSpectrum.physical_width_quartic, LinIsing.UISDC.SliceSpectrum.primeRationalGrid_dense, LinIsing.UISDC.SliceSpectrum.prime_volume_closure, LinIsing.UISDC.SliceSpectrum.rational_period, LinIsing.UISDC.SliceSpectrum.real_edge_equation_deriv, LinIsing.UISDC.SliceSpectrum.reciprocal, LinIsing.UISDC.SliceSpectrum.rightBand_endpoints, LinIsing.UISDC.SliceSpectrum.rightBand_eq_Icc, LinIsing.UISDC.SliceSpectrum.rouche_persistence, LinIsing.UISDC.SliceSpectrum.rouche_zero_in_ball, LinIsing.UISDC.SliceSpectrum.safe_to_finite, LinIsing.UISDC.SliceSpectrum.selected_endpoint_on_line, LinIsing.UISDC.SliceSpectrum.selected_negative_grid, LinIsing.UISDC.SliceSpectrum.selected_phase_negative_grid, LinIsing.UISDC.SliceSpectrum.simultaneous_cosine_classification, LinIsing.UISDC.SliceSpectrum.simultaneous_cosine_reduced_ratio, LinIsing.UISDC.SliceSpectrum.slab, LinIsing.UISDC.SliceSpectrum.spectral_period_re_zero, LinIsing.UISDC.SliceSpectrum.square_subset_closure_deletedPrimeCosineGrid, LinIsing.UISDC.SliceSpectrum.square_subset_closure_primeCosineGrid, LinIsing.UISDC.SliceSpectrum.square_subset_closure_safeCosineParameters, LinIsing.UISDC.SliceSpectrum.symmetries, LinIsing.UISDC.SpectralCollinear.polar_square, LinIsing.UISDC.SpectralDisplacement.affine_negative_inverse, LinIsing.UISDC.SpectralDisplacement.negative_face_derivative, LinIsing.UISDC.SpectralDisplacement.odd_adjacent_index, LinIsing.UISDC.SpectralDisplacement.odd_multiples_frequent, LinIsing.UISDC.SpectralDisplacement.rational_index_at_multiple, LinIsing.UISDC.SpectralDisplacement.sampled_negative_inverse, LinIsing.UISDC.SpectralLens.div_real_pos, LinIsing.UISDC.SpectralLens.global_axis_root, LinIsing.UISDC.SpectralLens.high_closure_preconnected, LinIsing.UISDC.SpectralLens.high_closure_strips, LinIsing.UISDC.SpectralLens.negative_regular_physical_sheet, LinIsing.UISDC.SpectralLens.negative_regular_principal_root, LinIsing.UISDC.SpectralLens.physical_principal_root, LinIsing.UISDC.SpectralLens.product_real_pos_on_lens, LinIsing.UISDC.SpectralLens.ratio_normalization, LinIsing.UISDC.SpectralLens.sinh_product_real, LinIsing.UISDC.SpectralLens.sinh_product_real_pos, LinIsing.UISDC.Transfer.SourceData.manuscript_transfer, LinIsing.UISDC.Transfer.SourceData.normal_jet_majorant, LinIsing.UISDC.Transfer.SourceData.particle_estimate, LinIsing.UISDC.Transfer.power_eq_aggregate, LinIsing.UISDC.Transfer.sine_weight_physical, LinIsing.UISDC.Transfer.total_momentum_lift, LinIsing.UISDC.Transfer.transfer_power_derivative_estimate, LinIsing.UISDC.WholeSpectrum.approach_both_nonpositive, LinIsing.UISDC.WholeSpectrum.approach_zero_positive, LinIsing.UISDC.WholeSpectrum.connected_no_frontier, LinIsing.UISDC.WholeSpectrum.endpoint_representation, LinIsing.UISDC.WholeSpectrum.exact_frontier, LinIsing.UISDC.WholeSpectrum.factor_neg, LinIsing.UISDC.WholeSpectrum.factor_pos, LinIsing.UISDC.WholeSpectrum.first_zero_approach, LinIsing.UISDC.WholeSpectrum.high_component_labels, LinIsing.UISDC.WholeSpectrum.low_component_labels, LinIsing.UISDC.WholeSpectrum.manuscript_whole_spectrum, LinIsing.UISDC.WholeSpectrum.mixed_sign_spectral, LinIsing.UISDC.WholeSpectrum.normalized_high, LinIsing.UISDC.WholeSpectrum.normalized_low, LinIsing.UISDC.WholeSpectrum.peak_monotone, LinIsing.UISDC.WholeSpectrum.phase_component_at, LinIsing.UISDC.WholeSpectrum.positive_negative_mem, LinIsing.UISDC.WholeSpectrum.reflected_spectrum, LinIsing.UISDC.WholeSpectrum.shifted_component, LinIsing.UISDC.WholeSpectrum.signed_component, LinIsing.UISDC.WholeSpectrum.spectrum_iff_nonpositive, LinIsing.UISDC.WholeSpectrum.translated_spectrum, LinIsing.UISDC.WholeSpectrum.zero_monotone, LinIsing.UISDC.Winding.shifted_gaussian_sum, LinIsing.UISDC.Winding.windingDistance_isLeast, LinIsing.UISDC.angularEnergy_offSegment, LinIsing.UISDC.complete_physical_main, LinIsing.UISDC.corner_identity, LinIsing.UISDC.diagonal_spectrum_iff, LinIsing.UISDC.endpoint_factors_neg_of_low, LinIsing.UISDC.endpoint_factors_pos_of_high, LinIsing.UISDC.high_real_iff, LinIsing.UISDC.joukowski_unit_iff, LinIsing.UISDC.low_real_iff, LinIsing.UISDC.magnetization_square_nonneg, LinIsing.UISDC.norm_p_sq, LinIsing.UISDC.norm_sinh_sq, LinIsing.UISDC.numerator_ne_zero_on_axis, LinIsing.UISDC.offSpectrum_root_eq_diskRoot, LinIsing.UISDC.one_lt_norm_p_of_factors, LinIsing.UISDC.onsite_subtraction, LinIsing.UISDC.physicalRoot_simple, LinIsing.UISDC.physicalRoot_spec, LinIsing.UISDC.physicalRoot_unique, LinIsing.UISDC.physical_functions, LinIsing.UISDC.physical_main, LinIsing.UISDC.physical_moduli, LinIsing.UISDC.physical_real_identification, LinIsing.UISDC.realTwoSpin_origin, LinIsing.UISDC.real_profile_identity, ODE_solution_unique_of_eventually, LinIsing.UISDC.RealSpin.CAR.Action, LinIsing.UISDC.RealSpin.CAR.Action.commuting, LinIsing.UISDC.RealSpin.CAR.Action.eigen, LinIsing.UISDC.RealSpin.CAR.Action.inv, LinIsing.UISDC.RealSpin.CAR.Action.normalize, LinIsing.UISDC.RealSpin.CAR.Action.product, LinIsing.UISDC.RealSpin.CAR.Action.raise, LinIsing.UISDC.RealSpin.CAR.Action.raise_word, LinIsing.UISDC.RealSpin.CAR.Action.read_eigen, LinIsing.UISDC.RealSpin.CAR.Action.reference, LinIsing.UISDC.RealSpin.CAR.Action.scale, LinIsing.UISDC.RealSpin.CAR.Action.spectral_sum, LinIsing.UISDC.RealSpin.CAR.Action.trace, LinIsing.UISDC.RealSpin.CAR.Action.vacuum_eq, LinIsing.UISDC.RealSpin.CAR.Op, LinIsing.UISDC.RealSpin.CAR.Reverser, LinIsing.UISDC.RealSpin.CAR.Reverser.adj, LinIsing.UISDC.RealSpin.CAR.Reverser.blocks, LinIsing.UISDC.RealSpin.CAR.Reverser.trans, LinIsing.UISDC.RealSpin.CAR.Reverser.vac, LinIsing.UISDC.RealSpin.CAR.System, LinIsing.UISDC.RealSpin.CAR.System.adj, LinIsing.UISDC.RealSpin.CAR.System.adj_vac_comm, LinIsing.UISDC.RealSpin.CAR.System.block_act, LinIsing.UISDC.RealSpin.CAR.System.block_comm, LinIsing.UISDC.RealSpin.CAR.System.block_idem, LinIsing.UISDC.RealSpin.CAR.System.block_vac, LinIsing.UISDC.RealSpin.CAR.System.first_full, LinIsing.UISDC.RealSpin.CAR.System.first_vac, LinIsing.UISDC.RealSpin.CAR.System.fixes, LinIsing.UISDC.RealSpin.CAR.System.kill, LinIsing.UISDC.RealSpin.CAR.System.kill_adj, LinIsing.UISDC.RealSpin.CAR.System.last_full, LinIsing.UISDC.RealSpin.CAR.System.localCAR, LinIsing.UISDC.RealSpin.CAR.System.localδ, LinIsing.UISDC.RealSpin.CAR.System.mixed, LinIsing.UISDC.RealSpin.CAR.System.nilp, LinIsing.UISDC.RealSpin.CAR.System.resolution, LinIsing.UISDC.RealSpin.CAR.System.skew, LinIsing.UISDC.RealSpin.CAR.System.split, LinIsing.UISDC.RealSpin.CAR.System.sub_vac, LinIsing.UISDC.RealSpin.CAR.System.tr_cons, LinIsing.UISDC.RealSpin.CAR.System.tr_sector, LinIsing.UISDC.RealSpin.CAR.System.tr_vac, LinIsing.UISDC.RealSpin.CAR.System.unit_tr, LinIsing.UISDC.RealSpin.CAR.System.vac_comm, LinIsing.UISDC.RealSpin.CAR.System.vac_idem, LinIsing.UISDC.RealSpin.CAR.System.vac_self, LinIsing.UISDC.RealSpin.CAR.action_mk, LinIsing.UISDC.RealSpin.CAR.adjoint, LinIsing.UISDC.RealSpin.CAR.back, LinIsing.UISDC.RealSpin.CAR.back_adjoint, LinIsing.UISDC.RealSpin.CAR.back_succ, LinIsing.UISDC.RealSpin.CAR.block, LinIsing.UISDC.RealSpin.CAR.block_self, LinIsing.UISDC.RealSpin.CAR.bogoliubov, LinIsing.UISDC.RealSpin.CAR.coeff, LinIsing.UISDC.RealSpin.CAR.coeff_modes, LinIsing.UISDC.RealSpin.CAR.coeff_norm, LinIsing.UISDC.RealSpin.CAR.expansion, LinIsing.UISDC.RealSpin.CAR.fixed_by_vac, LinIsing.UISDC.RealSpin.CAR.front, LinIsing.UISDC.RealSpin.CAR.front_succ, LinIsing.UISDC.RealSpin.CAR.mixed_rank_one, LinIsing.UISDC.RealSpin.CAR.move_back, LinIsing.UISDC.RealSpin.CAR.move_left, LinIsing.UISDC.RealSpin.CAR.overlap, LinIsing.UISDC.RealSpin.CAR.overlap_det, LinIsing.UISDC.RealSpin.CAR.parity_trace, LinIsing.UISDC.RealSpin.CAR.parity_vacuum, LinIsing.UISDC.RealSpin.CAR.rank_one_sandwich, LinIsing.UISDC.RealSpin.CAR.replace_on_left, LinIsing.UISDC.RealSpin.CAR.rotate, LinIsing.UISDC.RealSpin.CAR.rotate_adjoint, LinIsing.UISDC.RealSpin.CAR.rotate_cross, LinIsing.UISDC.RealSpin.CAR.rotate_odd, LinIsing.UISDC.RealSpin.CAR.sector, LinIsing.UISDC.RealSpin.CAR.selfadjoint_action, LinIsing.UISDC.RealSpin.CAR.skip_succ, LinIsing.UISDC.RealSpin.CAR.solve_cross, LinIsing.UISDC.RealSpin.CAR.tr_complement, LinIsing.UISDC.RealSpin.CAR.trace_contract, LinIsing.UISDC.RealSpin.CAR.trace_contract_exact, LinIsing.UISDC.RealSpin.CAR.trace_product, LinIsing.UISDC.RealSpin.CAR.trace_square, LinIsing.UISDC.RealSpin.CAR.trace_step, LinIsing.UISDC.RealSpin.CAR.vacuum, LinIsing.UISDC.RealSpin.CAR.vacuum_cons, LinIsing.UISDC.RealSpin.CAR.vacuum_nil, LinIsing.UISDC.RealSpin.CAR.weights, LinIsing.UISDC.RealSpin.CAR.word, LinIsing.UISDC.RealSpin.CAR.word_adjoint_commute, LinIsing.UISDC.RealSpin.CAR.word_commute, LinIsing.UISDC.RealSpin.CAR.word_cons, LinIsing.UISDC.RealSpin.CAR.word_nil, LinIsing.UISDC.RealSpin.Cauchy.coeff, LinIsing.UISDC.RealSpin.Cauchy.coeff_row, LinIsing.UISDC.RealSpin.Cauchy.cross, LinIsing.UISDC.RealSpin.Cauchy.crossRev, LinIsing.UISDC.RealSpin.Cauchy.crossRev_step, LinIsing.UISDC.RealSpin.Cauchy.cross_nonzero, LinIsing.UISDC.RealSpin.Cauchy.cross_self, LinIsing.UISDC.RealSpin.Cauchy.cross_step, LinIsing.UISDC.RealSpin.Cauchy.cross_swap, LinIsing.UISDC.RealSpin.Cauchy.den, LinIsing.UISDC.RealSpin.Cauchy.diag, LinIsing.UISDC.RealSpin.Cauchy.down, LinIsing.UISDC.RealSpin.Cauchy.formula, LinIsing.UISDC.RealSpin.Cauchy.interp, LinIsing.UISDC.RealSpin.Cauchy.inv_pivot, LinIsing.UISDC.RealSpin.Cauchy.inverse_row, LinIsing.UISDC.RealSpin.Cauchy.mat, LinIsing.UISDC.RealSpin.Cauchy.node, LinIsing.UISDC.RealSpin.Cauchy.node_ne, LinIsing.UISDC.RealSpin.Cauchy.node_ratio, LinIsing.UISDC.RealSpin.Cauchy.node_slope, LinIsing.UISDC.RealSpin.Cauchy.node_test, LinIsing.UISDC.RealSpin.Cauchy.node_unique, LinIsing.UISDC.RealSpin.Cauchy.nonsingular, LinIsing.UISDC.RealSpin.Cauchy.paired_pivot, LinIsing.UISDC.RealSpin.Cauchy.pairs, LinIsing.UISDC.RealSpin.Cauchy.pairs_ne, LinIsing.UISDC.RealSpin.Cauchy.polarize, LinIsing.UISDC.RealSpin.Cauchy.ratio, LinIsing.UISDC.RealSpin.Cauchy.reciprocal, LinIsing.UISDC.RealSpin.Cauchy.rev, LinIsing.UISDC.RealSpin.Cauchy.scaled, LinIsing.UISDC.RealSpin.Cauchy.slope, LinIsing.UISDC.RealSpin.Cauchy.step, LinIsing.UISDC.RealSpin.Cauchy.step', LinIsing.UISDC.RealSpin.Cauchy.up, LinIsing.UISDC.RealSpin.Cauchy.value, LinIsing.UISDC.RealSpin.Cauchy.value_slope, LinIsing.UISDC.RealSpin.Curve.A, LinIsing.UISDC.RealSpin.Curve.AB, LinIsing.UISDC.RealSpin.Curve.A_pos, LinIsing.UISDC.RealSpin.Curve.B, LinIsing.UISDC.RealSpin.Curve.B_pos, LinIsing.UISDC.RealSpin.Curve.C, LinIsing.UISDC.RealSpin.Curve.CD, LinIsing.UISDC.RealSpin.Curve.C_pos, LinIsing.UISDC.RealSpin.Curve.D, LinIsing.UISDC.RealSpin.Curve.D_pos, LinIsing.UISDC.RealSpin.Curve.E, LinIsing.UISDC.RealSpin.Curve.E_align, LinIsing.UISDC.RealSpin.Curve.E_conj_align, LinIsing.UISDC.RealSpin.Curve.E_exp, LinIsing.UISDC.RealSpin.Curve.E_sq, LinIsing.UISDC.RealSpin.Curve.E_star, LinIsing.UISDC.RealSpin.Curve.E_unit, LinIsing.UISDC.RealSpin.Curve.F, LinIsing.UISDC.RealSpin.Curve.Fan, LinIsing.UISDC.RealSpin.Curve.Fan.A, LinIsing.UISDC.RealSpin.Curve.Fan.AA_prod, LinIsing.UISDC.RealSpin.Curve.Fan.AB, LinIsing.UISDC.RealSpin.Curve.Fan.A_split, LinIsing.UISDC.RealSpin.Curve.Fan.B, LinIsing.UISDC.RealSpin.Curve.Fan.CC, LinIsing.UISDC.RealSpin.Curve.Fan.DC, LinIsing.UISDC.RealSpin.Curve.Fan.K_rest, LinIsing.UISDC.RealSpin.Curve.Fan.K_switch, LinIsing.UISDC.RealSpin.Curve.Fan.Kcancel, LinIsing.UISDC.RealSpin.Curve.Fan.Kp, LinIsing.UISDC.RealSpin.Curve.Fan.Kp_zero, LinIsing.UISDC.RealSpin.Curve.Fan.Kt, LinIsing.UISDC.RealSpin.Curve.Fan.Kt_zero, LinIsing.UISDC.RealSpin.Curve.Fan.Ktail, LinIsing.UISDC.RealSpin.Curve.Fan.PA_prod, LinIsing.UISDC.RealSpin.Curve.Fan.PP, LinIsing.UISDC.RealSpin.Curve.Fan.PP_cross, LinIsing.UISDC.RealSpin.Curve.Fan.PP_diag, LinIsing.UISDC.RealSpin.Curve.Fan.PP_ne, LinIsing.UISDC.RealSpin.Curve.Fan.PP_prod, LinIsing.UISDC.RealSpin.Curve.Fan.PP_split, LinIsing.UISDC.RealSpin.Curve.Fan.PQ, LinIsing.UISDC.RealSpin.Curve.Fan.PQ_pos, LinIsing.UISDC.RealSpin.Curve.Fan.P_split, LinIsing.UISDC.RealSpin.Curve.Fan.QQ, LinIsing.UISDC.RealSpin.Curve.Fan.QQ_pos, LinIsing.UISDC.RealSpin.Curve.Fan.Rs, LinIsing.UISDC.RealSpin.Curve.Fan.Rt, LinIsing.UISDC.RealSpin.Curve.Fan.W, LinIsing.UISDC.RealSpin.Curve.Fan.W_eq, LinIsing.UISDC.RealSpin.Curve.Fan.W_pos, LinIsing.UISDC.RealSpin.Curve.Fan.W_sqrt, LinIsing.UISDC.RealSpin.Curve.Fan.W_switch, LinIsing.UISDC.RealSpin.Curve.Fan.Ws, LinIsing.UISDC.RealSpin.Curve.Fan.Ws_eq, LinIsing.UISDC.RealSpin.Curve.Fan.Wt, LinIsing.UISDC.RealSpin.Curve.Fan.Wt_eq, LinIsing.UISDC.RealSpin.Curve.Fan.Wtail, LinIsing.UISDC.RealSpin.Curve.Fan.X, LinIsing.UISDC.RealSpin.Curve.Fan.X_0, LinIsing.UISDC.RealSpin.Curve.Fan.X_E, LinIsing.UISDC.RealSpin.Curve.Fan.X_ne, LinIsing.UISDC.RealSpin.Curve.Fan.X_nonzero, LinIsing.UISDC.RealSpin.Curve.Fan.X_prod, LinIsing.UISDC.RealSpin.Curve.Fan.X_sum, LinIsing.UISDC.RealSpin.Curve.Fan.Y, LinIsing.UISDC.RealSpin.Curve.Fan.Y_nonzero, LinIsing.UISDC.RealSpin.Curve.Fan.Y_prod, LinIsing.UISDC.RealSpin.Curve.Fan.ai, LinIsing.UISDC.RealSpin.Curve.Fan.ainj, LinIsing.UISDC.RealSpin.Curve.Fan.amp, LinIsing.UISDC.RealSpin.Curve.Fan.amp_mul, LinIsing.UISDC.RealSpin.Curve.Fan.amp_pos, LinIsing.UISDC.RealSpin.Curve.Fan.amplitude_neg, LinIsing.UISDC.RealSpin.Curve.Fan.aneg, LinIsing.UISDC.RealSpin.Curve.Fan.angleA_ne, LinIsing.UISDC.RealSpin.Curve.Fan.angle_zero, LinIsing.UISDC.RealSpin.Curve.Fan.anti, LinIsing.UISDC.RealSpin.Curve.Fan.anti_mul, LinIsing.UISDC.RealSpin.Curve.Fan.baseWeight, LinIsing.UISDC.RealSpin.Curve.Fan.binj, LinIsing.UISDC.RealSpin.Curve.Fan.block, LinIsing.UISDC.RealSpin.Curve.Fan.block_entry, LinIsing.UISDC.RealSpin.Curve.Fan.block_ratio, LinIsing.UISDC.RealSpin.Curve.Fan.both_ratio, LinIsing.UISDC.RealSpin.Curve.Fan.c_exact, LinIsing.UISDC.RealSpin.Curve.Fan.col, LinIsing.UISDC.RealSpin.Curve.Fan.col_support, LinIsing.UISDC.RealSpin.Curve.Fan.collective, LinIsing.UISDC.RealSpin.Curve.Fan.collective_pos, LinIsing.UISDC.RealSpin.Curve.Fan.common, LinIsing.UISDC.RealSpin.Curve.Fan.corr_pos, LinIsing.UISDC.RealSpin.Curve.Fan.correct_parity, LinIsing.UISDC.RealSpin.Curve.Fan.corrected_row, LinIsing.UISDC.RealSpin.Curve.Fan.cosA, LinIsing.UISDC.RealSpin.Curve.Fan.cosP, LinIsing.UISDC.RealSpin.Curve.Fan.cos_l, LinIsing.UISDC.RealSpin.Curve.Fan.cos_r, LinIsing.UISDC.RealSpin.Curve.Fan.cos_ratio, LinIsing.UISDC.RealSpin.Curve.Fan.dMat, LinIsing.UISDC.RealSpin.Curve.Fan.dMat_ratio, LinIsing.UISDC.RealSpin.Curve.Fan.d_exact, LinIsing.UISDC.RealSpin.Curve.Fan.det_eq, LinIsing.UISDC.RealSpin.Curve.Fan.diag_prod, LinIsing.UISDC.RealSpin.Curve.Fan.diag_side, LinIsing.UISDC.RealSpin.Curve.Fan.diagonalI, LinIsing.UISDC.RealSpin.Curve.Fan.diagonalP, LinIsing.UISDC.RealSpin.Curve.Fan.dispersion, LinIsing.UISDC.RealSpin.Curve.Fan.eta_eq, LinIsing.UISDC.RealSpin.Curve.Fan.even_sum, LinIsing.UISDC.RealSpin.Curve.Fan.extend, LinIsing.UISDC.RealSpin.Curve.Fan.fourth_ratio, LinIsing.UISDC.RealSpin.Curve.Fan.fs, LinIsing.UISDC.RealSpin.Curve.Fan.fs_pos, LinIsing.UISDC.RealSpin.Curve.Fan.fs_sq, LinIsing.UISDC.RealSpin.Curve.Fan.ft, LinIsing.UISDC.RealSpin.Curve.Fan.ft_pos, LinIsing.UISDC.RealSpin.Curve.Fan.ft_sq, LinIsing.UISDC.RealSpin.Curve.Fan.ha, LinIsing.UISDC.RealSpin.Curve.Fan.half, LinIsing.UISDC.RealSpin.Curve.Fan.hp, LinIsing.UISDC.RealSpin.Curve.Fan.imag, LinIsing.UISDC.RealSpin.Curve.Fan.interior, LinIsing.UISDC.RealSpin.Curve.Fan.inv_cos_sum, LinIsing.UISDC.RealSpin.Curve.Fan.kernel_eq, LinIsing.UISDC.RealSpin.Curve.Fan.l, LinIsing.UISDC.RealSpin.Curve.Fan.leg, LinIsing.UISDC.RealSpin.Curve.Fan.linj, LinIsing.UISDC.RealSpin.Curve.Fan.lneg, LinIsing.UISDC.RealSpin.Curve.Fan.log_corr_formula, LinIsing.UISDC.RealSpin.Curve.Fan.lr_ne, LinIsing.UISDC.RealSpin.Curve.Fan.lzero, LinIsing.UISDC.RealSpin.Curve.Fan.mix_coeff, LinIsing.UISDC.RealSpin.Curve.Fan.mix_half_sum, LinIsing.UISDC.RealSpin.Curve.Fan.mixedRest, LinIsing.UISDC.RealSpin.Curve.Fan.mixed_extract, LinIsing.UISDC.RealSpin.Curve.Fan.mixing_identity, LinIsing.UISDC.RealSpin.Curve.Fan.mixing_sum, LinIsing.UISDC.RealSpin.Curve.Fan.neg, LinIsing.UISDC.RealSpin.Curve.Fan.node_formula, LinIsing.UISDC.RealSpin.Curve.Fan.node_transformed, LinIsing.UISDC.RealSpin.Curve.Fan.nonsingular, LinIsing.UISDC.RealSpin.Curve.Fan.normalized_det, LinIsing.UISDC.RealSpin.Curve.Fan.odd_sum, LinIsing.UISDC.RealSpin.Curve.Fan.pX, LinIsing.UISDC.RealSpin.Curve.Fan.pair_cross, LinIsing.UISDC.RealSpin.Curve.Fan.physB, LinIsing.UISDC.RealSpin.Curve.Fan.physB_det, LinIsing.UISDC.RealSpin.Curve.Fan.pi, LinIsing.UISDC.RealSpin.Curve.Fan.point_pref, LinIsing.UISDC.RealSpin.Curve.Fan.points, LinIsing.UISDC.RealSpin.Curve.Fan.positiveTerm, LinIsing.UISDC.RealSpin.Curve.Fan.pref_zero, LinIsing.UISDC.RealSpin.Curve.Fan.prefactor, LinIsing.UISDC.RealSpin.Curve.Fan.prod_ratio, LinIsing.UISDC.RealSpin.Curve.Fan.prod_rx, LinIsing.UISDC.RealSpin.Curve.Fan.r, LinIsing.UISDC.RealSpin.Curve.Fan.ra, LinIsing.UISDC.RealSpin.Curve.Fan.raProd_pos, LinIsing.UISDC.RealSpin.Curve.Fan.ra_eq, LinIsing.UISDC.RealSpin.Curve.Fan.ra_function, LinIsing.UISDC.RealSpin.Curve.Fan.ra_mem, LinIsing.UISDC.RealSpin.Curve.Fan.ra_pos, LinIsing.UISDC.RealSpin.Curve.Fan.ra_prod, LinIsing.UISDC.RealSpin.Curve.Fan.ra_rev, LinIsing.UISDC.RealSpin.Curve.Fan.ra_small, LinIsing.UISDC.RealSpin.Curve.Fan.ratio, LinIsing.UISDC.RealSpin.Curve.Fan.ratio_pos, LinIsing.UISDC.RealSpin.Curve.Fan.reduced, LinIsing.UISDC.RealSpin.Curve.Fan.reduced_mul, LinIsing.UISDC.RealSpin.Curve.Fan.reduced_pos, LinIsing.UISDC.RealSpin.Curve.Fan.reduced_small, LinIsing.UISDC.RealSpin.Curve.Fan.refB, LinIsing.UISDC.RealSpin.Curve.Fan.refB_det, LinIsing.UISDC.RealSpin.Curve.Fan.reference, LinIsing.UISDC.RealSpin.Curve.Fan.rest, LinIsing.UISDC.RealSpin.Curve.Fan.restProd, LinIsing.UISDC.RealSpin.Curve.Fan.rest_card, LinIsing.UISDC.RealSpin.Curve.Fan.rest_even, LinIsing.UISDC.RealSpin.Curve.Fan.rest_pos, LinIsing.UISDC.RealSpin.Curve.Fan.rest_rt, LinIsing.UISDC.RealSpin.Curve.Fan.revQ_pos, LinIsing.UISDC.RealSpin.Curve.Fan.rev_ratio, LinIsing.UISDC.RealSpin.Curve.Fan.rev_rx, LinIsing.UISDC.RealSpin.Curve.Fan.rev_signed, LinIsing.UISDC.RealSpin.Curve.Fan.rev_true, LinIsing.UISDC.RealSpin.Curve.Fan.rinj, LinIsing.UISDC.RealSpin.Curve.Fan.rneg, LinIsing.UISDC.RealSpin.Curve.Fan.rotL, LinIsing.UISDC.RealSpin.Curve.Fan.rotR, LinIsing.UISDC.RealSpin.Curve.Fan.rotateBlocks, LinIsing.UISDC.RealSpin.Curve.Fan.rotate_det, LinIsing.UISDC.RealSpin.Curve.Fan.rotate_expand, LinIsing.UISDC.RealSpin.Curve.Fan.rotationDet, LinIsing.UISDC.RealSpin.Curve.Fan.row, LinIsing.UISDC.RealSpin.Curve.Fan.row_mul, LinIsing.UISDC.RealSpin.Curve.Fan.row_support, LinIsing.UISDC.RealSpin.Curve.Fan.rp, LinIsing.UISDC.RealSpin.Curve.Fan.rp_pos, LinIsing.UISDC.RealSpin.Curve.Fan.rp_prod, LinIsing.UISDC.RealSpin.Curve.Fan.rp_rev, LinIsing.UISDC.RealSpin.Curve.Fan.rp_zero, LinIsing.UISDC.RealSpin.Curve.Fan.rpr, LinIsing.UISDC.RealSpin.Curve.Fan.rt, LinIsing.UISDC.RealSpin.Curve.Fan.rt_function, LinIsing.UISDC.RealSpin.Curve.Fan.rt_pos, LinIsing.UISDC.RealSpin.Curve.Fan.rt_rp, LinIsing.UISDC.RealSpin.Curve.Fan.rt_small, LinIsing.UISDC.RealSpin.Curve.Fan.rt_zero, LinIsing.UISDC.RealSpin.Curve.Fan.rx, LinIsing.UISDC.RealSpin.Curve.Fan.rx_common, LinIsing.UISDC.RealSpin.Curve.Fan.rx_inj, LinIsing.UISDC.RealSpin.Curve.Fan.rx_ry_ne, LinIsing.UISDC.RealSpin.Curve.Fan.rx_zero, LinIsing.UISDC.RealSpin.Curve.Fan.ry, LinIsing.UISDC.RealSpin.Curve.Fan.ry_inj, LinIsing.UISDC.RealSpin.Curve.Fan.rzero, LinIsing.UISDC.RealSpin.Curve.Fan.scale_eq, LinIsing.UISDC.RealSpin.Curve.Fan.scale_mul, LinIsing.UISDC.RealSpin.Curve.Fan.scale_pos, LinIsing.UISDC.RealSpin.Curve.Fan.scale_switch, LinIsing.UISDC.RealSpin.Curve.Fan.selfRest, LinIsing.UISDC.RealSpin.Curve.Fan.self_extract, LinIsing.UISDC.RealSpin.Curve.Fan.side_pair, LinIsing.UISDC.RealSpin.Curve.Fan.side_sum, LinIsing.UISDC.RealSpin.Curve.Fan.signedTerm, LinIsing.UISDC.RealSpin.Curve.Fan.signed_low, LinIsing.UISDC.RealSpin.Curve.Fan.skew, LinIsing.UISDC.RealSpin.Curve.Fan.skew_eq, LinIsing.UISDC.RealSpin.Curve.Fan.split_prod, LinIsing.UISDC.RealSpin.Curve.Fan.split_sum, LinIsing.UISDC.RealSpin.Curve.Fan.summand, LinIsing.UISDC.RealSpin.Curve.Fan.summand_neg, LinIsing.UISDC.RealSpin.Curve.Fan.theta_ne, LinIsing.UISDC.RealSpin.Curve.Fan.two_pref, LinIsing.UISDC.RealSpin.Curve.Fan.vacuumScale, LinIsing.UISDC.RealSpin.Curve.Fan.vacuum_switch, LinIsing.UISDC.RealSpin.Curve.Fan.wave_off, LinIsing.UISDC.RealSpin.Curve.Fan.wave_on, LinIsing.UISDC.RealSpin.Curve.Fan.weight_off, LinIsing.UISDC.RealSpin.Curve.Fan.weight_on, LinIsing.UISDC.RealSpin.Curve.Fan.weighted_scale, LinIsing.UISDC.RealSpin.Curve.Fan.wt_positive, LinIsing.UISDC.RealSpin.Curve.Fan.z, LinIsing.UISDC.RealSpin.Curve.Fan.z_inv, LinIsing.UISDC.RealSpin.Curve.Fan.zero, LinIsing.UISDC.RealSpin.Curve.Fan.zero_product, LinIsing.UISDC.RealSpin.Curve.G, LinIsing.UISDC.RealSpin.Curve.H, LinIsing.UISDC.RealSpin.Curve.J, LinIsing.UISDC.RealSpin.Curve.L, LinIsing.UISDC.RealSpin.Curve.LR, LinIsing.UISDC.RealSpin.Curve.L_factor, LinIsing.UISDC.RealSpin.Curve.Ldiff, LinIsing.UISDC.RealSpin.Curve.R, LinIsing.UISDC.RealSpin.Curve.R_cont, LinIsing.UISDC.RealSpin.Curve.R_deriv, LinIsing.UISDC.RealSpin.Curve.R_ends, LinIsing.UISDC.RealSpin.Curve.R_factor, LinIsing.UISDC.RealSpin.Curve.Rdiff, LinIsing.UISDC.RealSpin.Curve.U, LinIsing.UISDC.RealSpin.Curve.UV_unit, LinIsing.UISDC.RealSpin.Curve.U_congr, LinIsing.UISDC.RealSpin.Curve.U_endpoint, LinIsing.UISDC.RealSpin.Curve.U_neg, LinIsing.UISDC.RealSpin.Curve.U_pos, LinIsing.UISDC.RealSpin.Curve.U_sq, LinIsing.UISDC.RealSpin.Curve.V, LinIsing.UISDC.RealSpin.Curve.V_sq, LinIsing.UISDC.RealSpin.Curve.Vc, LinIsing.UISDC.RealSpin.Curve.Vs, LinIsing.UISDC.RealSpin.Curve.W_cont, LinIsing.UISDC.RealSpin.Curve.W_eq, LinIsing.UISDC.RealSpin.Curve.aAngle, LinIsing.UISDC.RealSpin.Curve.a_inj, LinIsing.UISDC.RealSpin.Curve.a_pair, LinIsing.UISDC.RealSpin.Curve.a_pow, LinIsing.UISDC.RealSpin.Curve.all_widths, LinIsing.UISDC.RealSpin.Curve.alpha, LinIsing.UISDC.RealSpin.Curve.alpha_nonreal, LinIsing.UISDC.RealSpin.Curve.alpha_unit, LinIsing.UISDC.RealSpin.Curve.angle, LinIsing.UISDC.RealSpin.Curve.angle_inj, LinIsing.UISDC.RealSpin.Curve.angle_pow, LinIsing.UISDC.RealSpin.Curve.antiGrid, LinIsing.UISDC.RealSpin.Curve.antiIndex, LinIsing.UISDC.RealSpin.Curve.anti_grid, LinIsing.UISDC.RealSpin.Curve.anti_small, LinIsing.UISDC.RealSpin.Curve.axes_mass, LinIsing.UISDC.RealSpin.Curve.axis_high, LinIsing.UISDC.RealSpin.Curve.axis_low, LinIsing.UISDC.RealSpin.Curve.basis_entry, LinIsing.UISDC.RealSpin.Curve.beta_eq, LinIsing.UISDC.RealSpin.Curve.beta_pos, LinIsing.UISDC.RealSpin.Curve.bottom, LinIsing.UISDC.RealSpin.Curve.bottom_pos, LinIsing.UISDC.RealSpin.Curve.c, LinIsing.UISDC.RealSpin.Curve.cReal, LinIsing.UISDC.RealSpin.Curve.c_pi, LinIsing.UISDC.RealSpin.Curve.c_real, LinIsing.UISDC.RealSpin.Curve.c_sq, LinIsing.UISDC.RealSpin.Curve.c_zero, LinIsing.UISDC.RealSpin.Curve.cblock, LinIsing.UISDC.RealSpin.Curve.corr, LinIsing.UISDC.RealSpin.Curve.corr_fourth, LinIsing.UISDC.RealSpin.Curve.corr_limit, LinIsing.UISDC.RealSpin.Curve.cos_collision, LinIsing.UISDC.RealSpin.Curve.cos_opposite, LinIsing.UISDC.RealSpin.Curve.creal_eq, LinIsing.UISDC.RealSpin.Curve.cross_base, LinIsing.UISDC.RealSpin.Curve.cross_pos, LinIsing.UISDC.RealSpin.Curve.ctermF, LinIsing.UISDC.RealSpin.Curve.ctermJ, LinIsing.UISDC.RealSpin.Curve.cylinder_readout, LinIsing.UISDC.RealSpin.Curve.cylinder_spectrum, LinIsing.UISDC.RealSpin.Curve.dReal, LinIsing.UISDC.RealSpin.Curve.d_real, LinIsing.UISDC.RealSpin.Curve.d_ref, LinIsing.UISDC.RealSpin.Curve.dblock, LinIsing.UISDC.RealSpin.Curve.density, LinIsing.UISDC.RealSpin.Curve.diag_ne, LinIsing.UISDC.RealSpin.Curve.diagonal_term, LinIsing.UISDC.RealSpin.Curve.difference, LinIsing.UISDC.RealSpin.Curve.dreal_eq, LinIsing.UISDC.RealSpin.Curve.dterm, LinIsing.UISDC.RealSpin.Curve.ell, LinIsing.UISDC.RealSpin.Curve.ell_pos, LinIsing.UISDC.RealSpin.Curve.endFactor, LinIsing.UISDC.RealSpin.Curve.endFactor_neg, LinIsing.UISDC.RealSpin.Curve.endRad, LinIsing.UISDC.RealSpin.Curve.endSign, LinIsing.UISDC.RealSpin.Curve.end_congr, LinIsing.UISDC.RealSpin.Curve.end_mul, LinIsing.UISDC.RealSpin.Curve.end_pos, LinIsing.UISDC.RealSpin.Curve.end_pref, LinIsing.UISDC.RealSpin.Curve.endpoint_mul, LinIsing.UISDC.RealSpin.Curve.endpoints, LinIsing.UISDC.RealSpin.Curve.endpoints_ne, LinIsing.UISDC.RealSpin.Curve.endpoints_prefix, LinIsing.UISDC.RealSpin.Curve.eta, LinIsing.UISDC.RealSpin.Curve.eta_exp, LinIsing.UISDC.RealSpin.Curve.eta_limit, LinIsing.UISDC.RealSpin.Curve.evenFan, LinIsing.UISDC.RealSpin.Curve.f, LinIsing.UISDC.RealSpin.Curve.factor_end, LinIsing.UISDC.RealSpin.Curve.fan, LinIsing.UISDC.RealSpin.Curve.first_limit, LinIsing.UISDC.RealSpin.Curve.fourier, LinIsing.UISDC.RealSpin.Curve.frame, LinIsing.UISDC.RealSpin.Curve.g, LinIsing.UISDC.RealSpin.Curve.gPrime, LinIsing.UISDC.RealSpin.Curve.gPrime_cont, LinIsing.UISDC.RealSpin.Curve.gamma_cont, LinIsing.UISDC.RealSpin.Curve.gamma_delta, LinIsing.UISDC.RealSpin.Curve.gamma_deriv, LinIsing.UISDC.RealSpin.Curve.gamma_ends, LinIsing.UISDC.RealSpin.Curve.gap, LinIsing.UISDC.RealSpin.Curve.gap_eq, LinIsing.UISDC.RealSpin.Curve.gap_mass, LinIsing.UISDC.RealSpin.Curve.gap_pos, LinIsing.UISDC.RealSpin.Curve.halfBasis, LinIsing.UISDC.RealSpin.Curve.halfBasis_sq, LinIsing.UISDC.RealSpin.Curve.half_cos, LinIsing.UISDC.RealSpin.Curve.hb_neg, LinIsing.UISDC.RealSpin.Curve.kappa, LinIsing.UISDC.RealSpin.Curve.kappa_pos, LinIsing.UISDC.RealSpin.Curve.lambda_ratio, LinIsing.UISDC.RealSpin.Curve.leg_cont, LinIsing.UISDC.RealSpin.Curve.leg_delta, LinIsing.UISDC.RealSpin.Curve.leg_sq, LinIsing.UISDC.RealSpin.Curve.len_even, LinIsing.UISDC.RealSpin.Curve.logLeg, LinIsing.UISDC.RealSpin.Curve.logLegD, LinIsing.UISDC.RealSpin.Curve.logPair, LinIsing.UISDC.RealSpin.Curve.logPairD, LinIsing.UISDC.RealSpin.Curve.logPairM, LinIsing.UISDC.RealSpin.Curve.log_corr, LinIsing.UISDC.RealSpin.Curve.log_cross, LinIsing.UISDC.RealSpin.Curve.log_leg_deriv, LinIsing.UISDC.RealSpin.Curve.log_pair_deriv, LinIsing.UISDC.RealSpin.Curve.log_radii, LinIsing.UISDC.RealSpin.Curve.log_reverse, LinIsing.UISDC.RealSpin.Curve.log_transfer, LinIsing.UISDC.RealSpin.Curve.low_rad, LinIsing.UISDC.RealSpin.Curve.mass, LinIsing.UISDC.RealSpin.Curve.mass_formula, LinIsing.UISDC.RealSpin.Curve.mass_ne, LinIsing.UISDC.RealSpin.Curve.mass_sq, LinIsing.UISDC.RealSpin.Curve.mass_u, LinIsing.UISDC.RealSpin.Curve.matrixPair, LinIsing.UISDC.RealSpin.Curve.minus, LinIsing.UISDC.RealSpin.Curve.minus_cross, LinIsing.UISDC.RealSpin.Curve.mixed_cont, LinIsing.UISDC.RealSpin.Curve.mixed_deriv, LinIsing.UISDC.RealSpin.Curve.mult, LinIsing.UISDC.RealSpin.Curve.no_pole, LinIsing.UISDC.RealSpin.Curve.pAngle, LinIsing.UISDC.RealSpin.Curve.p_inj, LinIsing.UISDC.RealSpin.Curve.p_left, LinIsing.UISDC.RealSpin.Curve.p_pow, LinIsing.UISDC.RealSpin.Curve.p_right, LinIsing.UISDC.RealSpin.Curve.pair, LinIsing.UISDC.RealSpin.Curve.pair_delta, LinIsing.UISDC.RealSpin.Curve.pair_kernel, LinIsing.UISDC.RealSpin.Curve.pair_zero, LinIsing.UISDC.RealSpin.Curve.parity, LinIsing.UISDC.RealSpin.Curve.perGrid, LinIsing.UISDC.RealSpin.Curve.periodic_grid, LinIsing.UISDC.RealSpin.Curve.phase, LinIsing.UISDC.RealSpin.Curve.phase_as_exp, LinIsing.UISDC.RealSpin.Curve.phase_congr, LinIsing.UISDC.RealSpin.Curve.phase_neg_pi, LinIsing.UISDC.RealSpin.Curve.phase_one, LinIsing.UISDC.RealSpin.Curve.phase_sep, LinIsing.UISDC.RealSpin.Curve.phase_star, LinIsing.UISDC.RealSpin.Curve.phase_term, LinIsing.UISDC.RealSpin.Curve.phase_unit, LinIsing.UISDC.RealSpin.Curve.physBlock, LinIsing.UISDC.RealSpin.Curve.physBlock_left, LinIsing.UISDC.RealSpin.Curve.physBlock_right, LinIsing.UISDC.RealSpin.Curve.plus, LinIsing.UISDC.RealSpin.Curve.plus_cross, LinIsing.UISDC.RealSpin.Curve.plus_minus, LinIsing.UISDC.RealSpin.Curve.point, LinIsing.UISDC.RealSpin.Curve.point_law, LinIsing.UISDC.RealSpin.Curve.point_pos, LinIsing.UISDC.RealSpin.Curve.pole, LinIsing.UISDC.RealSpin.Curve.pole_bottom, LinIsing.UISDC.RealSpin.Curve.pole_end, LinIsing.UISDC.RealSpin.Curve.pole_positive, LinIsing.UISDC.RealSpin.Curve.pole_small, LinIsing.UISDC.RealSpin.Curve.pole_top, LinIsing.UISDC.RealSpin.Curve.posIndex, LinIsing.UISDC.RealSpin.Curve.pref, LinIsing.UISDC.RealSpin.Curve.pref_pair, LinIsing.UISDC.RealSpin.Curve.prefix_fourth, LinIsing.UISDC.RealSpin.Curve.prefix_pos, LinIsing.UISDC.RealSpin.Curve.rPrime, LinIsing.UISDC.RealSpin.Curve.rPrime_cont, LinIsing.UISDC.RealSpin.Curve.rad, LinIsing.UISDC.RealSpin.Curve.rad_cross, LinIsing.UISDC.RealSpin.Curve.rad_eq_of_cos_eq, LinIsing.UISDC.RealSpin.Curve.rad_neg, LinIsing.UISDC.RealSpin.Curve.rad_pi, LinIsing.UISDC.RealSpin.Curve.rad_pos, LinIsing.UISDC.RealSpin.Curve.rad_sep, LinIsing.UISDC.RealSpin.Curve.rad_small, LinIsing.UISDC.RealSpin.Curve.rad_zero, LinIsing.UISDC.RealSpin.Curve.radialSet, LinIsing.UISDC.RealSpin.Curve.radial_H, LinIsing.UISDC.RealSpin.Curve.radial_W, LinIsing.UISDC.RealSpin.Curve.radial_mem, LinIsing.UISDC.RealSpin.Curve.radial_pole, LinIsing.UISDC.RealSpin.Curve.ratio_gt, LinIsing.UISDC.RealSpin.Curve.reciprocal_amplitude, LinIsing.UISDC.RealSpin.Curve.refBlock, LinIsing.UISDC.RealSpin.Curve.refMat, LinIsing.UISDC.RealSpin.Curve.refReal, LinIsing.UISDC.RealSpin.Curve.ref_abs_det, LinIsing.UISDC.RealSpin.Curve.ref_entry, LinIsing.UISDC.RealSpin.Curve.ref_nonzero, LinIsing.UISDC.RealSpin.Curve.ref_opposite, LinIsing.UISDC.RealSpin.Curve.ref_orthogonal, LinIsing.UISDC.RealSpin.Curve.reflect_alpha, LinIsing.UISDC.RealSpin.Curve.reva_pos, LinIsing.UISDC.RealSpin.Curve.rotate, LinIsing.UISDC.RealSpin.Curve.rotate_star, LinIsing.UISDC.RealSpin.Curve.s, LinIsing.UISDC.RealSpin.Curve.s_pi, LinIsing.UISDC.RealSpin.Curve.s_sq, LinIsing.UISDC.RealSpin.Curve.s_zero, LinIsing.UISDC.RealSpin.Curve.sc, LinIsing.UISDC.RealSpin.Curve.scaleRatio, LinIsing.UISDC.RealSpin.Curve.shell, LinIsing.UISDC.RealSpin.Curve.sign_axis, LinIsing.UISDC.RealSpin.Curve.signedWave, LinIsing.UISDC.RealSpin.Curve.signed_spectrum, LinIsing.UISDC.RealSpin.Curve.slope, LinIsing.UISDC.RealSpin.Curve.splitEquiv, LinIsing.UISDC.RealSpin.Curve.split_delta, LinIsing.UISDC.RealSpin.Curve.split_left, LinIsing.UISDC.RealSpin.Curve.split_right, LinIsing.UISDC.RealSpin.Curve.toggle_sum, LinIsing.UISDC.RealSpin.Curve.top, LinIsing.UISDC.RealSpin.Curve.top_inv, LinIsing.UISDC.RealSpin.Curve.top_pos, LinIsing.UISDC.RealSpin.Curve.transfer_limit, LinIsing.UISDC.RealSpin.Curve.trueH, LinIsing.UISDC.RealSpin.Curve.trueH_pos, LinIsing.UISDC.RealSpin.Curve.trueMass, LinIsing.UISDC.RealSpin.Curve.trueR, LinIsing.UISDC.RealSpin.Curve.trueR_lt, LinIsing.UISDC.RealSpin.Curve.trueR_pos, LinIsing.UISDC.RealSpin.Curve.trueW, LinIsing.UISDC.RealSpin.Curve.turn, LinIsing.UISDC.RealSpin.Curve.turn_square, LinIsing.UISDC.RealSpin.Curve.turn_star, LinIsing.UISDC.RealSpin.Curve.turn_unit, LinIsing.UISDC.RealSpin.Curve.u_factor, LinIsing.UISDC.RealSpin.Curve.unitary, LinIsing.UISDC.RealSpin.Curve.vacuum_cancel, LinIsing.UISDC.RealSpin.Curve.waveTerm, LinIsing.UISDC.RealSpin.Curve.weightTerm, LinIsing.UISDC.RealSpin.Curve.wick_grid, LinIsing.UISDC.RealSpin.Edges.all_pairs, LinIsing.UISDC.RealSpin.Edges.anchors, LinIsing.UISDC.RealSpin.Edges.atPlus, LinIsing.UISDC.RealSpin.Edges.atPlus_anti, LinIsing.UISDC.RealSpin.Edges.atPlus_eq, LinIsing.UISDC.RealSpin.Edges.atPlus_tendsto, LinIsing.UISDC.RealSpin.Edges.avg_dir, LinIsing.UISDC.RealSpin.Edges.avg_twoAt, LinIsing.UISDC.RealSpin.Edges.bond, LinIsing.UISDC.RealSpin.Edges.bond_pos, LinIsing.UISDC.RealSpin.Edges.cast_eq_small, LinIsing.UISDC.RealSpin.Edges.collar, LinIsing.UISDC.RealSpin.Edges.collar_in_window, LinIsing.UISDC.RealSpin.Edges.collar_next, LinIsing.UISDC.RealSpin.Edges.comparison_at_increased, LinIsing.UISDC.RealSpin.Edges.cutIneq, LinIsing.UISDC.RealSpin.Edges.cut_bound, LinIsing.UISDC.RealSpin.Edges.cut_limit, LinIsing.UISDC.RealSpin.Edges.deleted_pos, LinIsing.UISDC.RealSpin.Edges.density, LinIsing.UISDC.RealSpin.Edges.density_limit, LinIsing.UISDC.RealSpin.Edges.density_window, LinIsing.UISDC.RealSpin.Edges.dir, LinIsing.UISDC.RealSpin.Edges.dir_pos, LinIsing.UISDC.RealSpin.Edges.direction, LinIsing.UISDC.RealSpin.Edges.east, LinIsing.UISDC.RealSpin.Edges.east_anchors, LinIsing.UISDC.RealSpin.Edges.edge_eq, LinIsing.UISDC.RealSpin.Edges.erase_bond, LinIsing.UISDC.RealSpin.Edges.eventual_collar, LinIsing.UISDC.RealSpin.Edges.extra_pos, LinIsing.UISDC.RealSpin.Edges.fee, LinIsing.UISDC.RealSpin.Edges.finite_comparison, LinIsing.UISDC.RealSpin.Edges.fixed, LinIsing.UISDC.RealSpin.Edges.fixed_eq, LinIsing.UISDC.RealSpin.Edges.free, LinIsing.UISDC.RealSpin.Edges.freePart, LinIsing.UISDC.RealSpin.Edges.freePart_pos, LinIsing.UISDC.RealSpin.Edges.freePart_pull, LinIsing.UISDC.RealSpin.Edges.free_eq, LinIsing.UISDC.RealSpin.Edges.free_pos, LinIsing.UISDC.RealSpin.Edges.free_weight, LinIsing.UISDC.RealSpin.Edges.incl, LinIsing.UISDC.RealSpin.Edges.increased, LinIsing.UISDC.RealSpin.Edges.increased_periodic, LinIsing.UISDC.RealSpin.Edges.inj_window, LinIsing.UISDC.RealSpin.Edges.inner, LinIsing.UISDC.RealSpin.Edges.inside, LinIsing.UISDC.RealSpin.Edges.inside_collar, LinIsing.UISDC.RealSpin.Edges.mem_anchors, LinIsing.UISDC.RealSpin.Edges.multiply_twoAt, LinIsing.UISDC.RealSpin.Edges.north, LinIsing.UISDC.RealSpin.Edges.north_anchors, LinIsing.UISDC.RealSpin.Edges.omitted, LinIsing.UISDC.RealSpin.Edges.outside_anti, LinIsing.UISDC.RealSpin.Edges.outside_card, LinIsing.UISDC.RealSpin.Edges.pair_le_atPlus, LinIsing.UISDC.RealSpin.Edges.pair_le_one, LinIsing.UISDC.RealSpin.Edges.pair_neg, LinIsing.UISDC.RealSpin.Edges.pass_cut, LinIsing.UISDC.RealSpin.Edges.paste_value, LinIsing.UISDC.RealSpin.Edges.periodic, LinIsing.UISDC.RealSpin.Edges.periodic_bounds, LinIsing.UISDC.RealSpin.Edges.periodic_eq, LinIsing.UISDC.RealSpin.Edges.periodic_pos, LinIsing.UISDC.RealSpin.Edges.periodic_twoAt, LinIsing.UISDC.RealSpin.Edges.pinned_dir, LinIsing.UISDC.RealSpin.Edges.pinned_observable, LinIsing.UISDC.RealSpin.Edges.pinned_periodic, LinIsing.UISDC.RealSpin.Edges.pinned_twoAt, LinIsing.UISDC.RealSpin.Edges.plane_le_plus, LinIsing.UISDC.RealSpin.Edges.plane_neg, LinIsing.UISDC.RealSpin.Edges.plusPart, LinIsing.UISDC.RealSpin.Edges.plus_eq, LinIsing.UISDC.RealSpin.Edges.positive_cut, LinIsing.UISDC.RealSpin.Edges.pull_spin, LinIsing.UISDC.RealSpin.Edges.reduce, LinIsing.UISDC.RealSpin.Edges.strength, LinIsing.UISDC.RealSpin.Edges.surround, LinIsing.UISDC.RealSpin.Edges.tShift, LinIsing.UISDC.RealSpin.Edges.torus_pressure, LinIsing.UISDC.RealSpin.Edges.total_lower, LinIsing.UISDC.RealSpin.Edges.translate_dir, LinIsing.UISDC.RealSpin.Edges.translate_periodic, LinIsing.UISDC.RealSpin.Edges.twoAt, LinIsing.UISDC.RealSpin.Edges.twoAt_pm, LinIsing.UISDC.RealSpin.Edges.twoAt_pos, LinIsing.UISDC.RealSpin.Edges.window, LinIsing.UISDC.RealSpin.Edges.Λ, LinIsing.UISDC.RealSpin.Equality.Coupled, LinIsing.UISDC.RealSpin.Equality.Coupled.add, LinIsing.UISDC.RealSpin.Equality.Coupled.const, LinIsing.UISDC.RealSpin.Equality.Coupled.mul, LinIsing.UISDC.RealSpin.Equality.Coupled.sum, LinIsing.UISDC.RealSpin.Equality.Exterior, LinIsing.UISDC.RealSpin.Equality.Generated, LinIsing.UISDC.RealSpin.Equality.Generated.cyl, LinIsing.UISDC.RealSpin.Equality.Generated.flip_eq, LinIsing.UISDC.RealSpin.Equality.Generated.limit, LinIsing.UISDC.RealSpin.Equality.Generated.pair, LinIsing.UISDC.RealSpin.Equality.Generated.pos, LinIsing.UISDC.RealSpin.Equality.Magnetic, LinIsing.UISDC.RealSpin.Equality.Mixture, LinIsing.UISDC.RealSpin.Equality.On, LinIsing.UISDC.RealSpin.Equality.On.put, LinIsing.UISDC.RealSpin.Equality.Product, LinIsing.UISDC.RealSpin.Equality.Product.regular, LinIsing.UISDC.RealSpin.Equality.Product.times, LinIsing.UISDC.RealSpin.Equality.Regular, LinIsing.UISDC.RealSpin.Equality.Regular.add, LinIsing.UISDC.RealSpin.Equality.Regular.mul, LinIsing.UISDC.RealSpin.Equality.Scheme, LinIsing.UISDC.RealSpin.Equality.Scheme.edge_limit, LinIsing.UISDC.RealSpin.Equality.Scheme.eventually_translate, LinIsing.UISDC.RealSpin.Equality.Scheme.law, LinIsing.UISDC.RealSpin.Equality.Scheme.law_const, LinIsing.UISDC.RealSpin.Equality.Scheme.law_hole, LinIsing.UISDC.RealSpin.Equality.Scheme.law_le, LinIsing.UISDC.RealSpin.Equality.Scheme.le_law, LinIsing.UISDC.RealSpin.Equality.Scheme.le_plus, LinIsing.UISDC.RealSpin.Equality.Scheme.pressure, LinIsing.UISDC.RealSpin.Equality.Scheme.read, LinIsing.UISDC.RealSpin.Equality.Slices, LinIsing.UISDC.RealSpin.Equality.addRow, LinIsing.UISDC.RealSpin.Equality.affine_site, LinIsing.UISDC.RealSpin.Equality.all_axes_cluster, LinIsing.UISDC.RealSpin.Equality.all_high_states, LinIsing.UISDC.RealSpin.Equality.all_homogeneous_pairs, LinIsing.UISDC.RealSpin.Equality.all_locals, LinIsing.UISDC.RealSpin.Equality.all_second, LinIsing.UISDC.RealSpin.Equality.all_sources, LinIsing.UISDC.RealSpin.Equality.anchors_subset, LinIsing.UISDC.RealSpin.Equality.av, LinIsing.UISDC.RealSpin.Equality.avg_le, LinIsing.UISDC.RealSpin.Equality.avg_neg, LinIsing.UISDC.RealSpin.Equality.avg_some, LinIsing.UISDC.RealSpin.Equality.band, LinIsing.UISDC.RealSpin.Equality.bondAt, LinIsing.UISDC.RealSpin.Equality.bond_cyl, LinIsing.UISDC.RealSpin.Equality.bond_increase, LinIsing.UISDC.RealSpin.Equality.bond_pos, LinIsing.UISDC.RealSpin.Equality.bond_shift, LinIsing.UISDC.RealSpin.Equality.bond_top, LinIsing.UISDC.RealSpin.Equality.bond_unit, LinIsing.UISDC.RealSpin.Equality.bottom, LinIsing.UISDC.RealSpin.Equality.boxes_all, LinIsing.UISDC.RealSpin.Equality.bulk, LinIsing.UISDC.RealSpin.Equality.bulk_lower, LinIsing.UISDC.RealSpin.Equality.certificate, LinIsing.UISDC.RealSpin.Equality.certificate_iff, LinIsing.UISDC.RealSpin.Equality.combine, LinIsing.UISDC.RealSpin.Equality.combine_gibbs, LinIsing.UISDC.RealSpin.Equality.combine_integral, LinIsing.UISDC.RealSpin.Equality.combine_prob, LinIsing.UISDC.RealSpin.Equality.combine_set, LinIsing.UISDC.RealSpin.Equality.combo_limit, LinIsing.UISDC.RealSpin.Equality.comparison, LinIsing.UISDC.RealSpin.Equality.comparison_box, LinIsing.UISDC.RealSpin.Equality.comparison_hole, LinIsing.UISDC.RealSpin.Equality.critical_locals, LinIsing.UISDC.RealSpin.Equality.critical_sym, LinIsing.UISDC.RealSpin.Equality.critical_unique, LinIsing.UISDC.RealSpin.Equality.critical_zero, LinIsing.UISDC.RealSpin.Equality.cut_comparison_signed, LinIsing.UISDC.RealSpin.Equality.cylinder_regular, LinIsing.UISDC.RealSpin.Equality.energy, LinIsing.UISDC.RealSpin.Equality.energy_coupled, LinIsing.UISDC.RealSpin.Equality.energy_err, LinIsing.UISDC.RealSpin.Equality.energy_middle, LinIsing.UISDC.RealSpin.Equality.energy_none, LinIsing.UISDC.RealSpin.Equality.energy_some, LinIsing.UISDC.RealSpin.Equality.energy_top, LinIsing.UISDC.RealSpin.Equality.exposed, LinIsing.UISDC.RealSpin.Equality.exposed_eq, LinIsing.UISDC.RealSpin.Equality.extra_free, LinIsing.UISDC.RealSpin.Equality.field, LinIsing.UISDC.RealSpin.Equality.field_abs, LinIsing.UISDC.RealSpin.Equality.fit, LinIsing.UISDC.RealSpin.Equality.freeE, LinIsing.UISDC.RealSpin.Equality.freeE_eq, LinIsing.UISDC.RealSpin.Equality.freeLaw, LinIsing.UISDC.RealSpin.Equality.freeLinear, LinIsing.UISDC.RealSpin.Equality.free_increase, LinIsing.UISDC.RealSpin.Equality.free_invariant, LinIsing.UISDC.RealSpin.Equality.free_local, LinIsing.UISDC.RealSpin.Equality.free_local_flip, LinIsing.UISDC.RealSpin.Equality.free_pair_law, LinIsing.UISDC.RealSpin.Equality.free_pairs, LinIsing.UISDC.RealSpin.Equality.free_part_flip, LinIsing.UISDC.RealSpin.Equality.free_pull, LinIsing.UISDC.RealSpin.Equality.free_sum, LinIsing.UISDC.RealSpin.Equality.full_mixture, LinIsing.UISDC.RealSpin.Equality.full_mixture_all, LinIsing.UISDC.RealSpin.Equality.gain, LinIsing.UISDC.RealSpin.Equality.generated_all, LinIsing.UISDC.RealSpin.Equality.half_mem, LinIsing.UISDC.RealSpin.Equality.high_heat, LinIsing.UISDC.RealSpin.Equality.hole_energy, LinIsing.UISDC.RealSpin.Equality.hole_strand, LinIsing.UISDC.RealSpin.Equality.interior, LinIsing.UISDC.RealSpin.Equality.into, LinIsing.UISDC.RealSpin.Equality.invert, LinIsing.UISDC.RealSpin.Equality.law_identity, LinIsing.UISDC.RealSpin.Equality.law_sandwich, LinIsing.UISDC.RealSpin.Equality.level_limit, LinIsing.UISDC.RealSpin.Equality.link, LinIsing.UISDC.RealSpin.Equality.low_heat, LinIsing.UISDC.RealSpin.Equality.magnet, LinIsing.UISDC.RealSpin.Equality.magnet_limit, LinIsing.UISDC.RealSpin.Equality.mean_as_avg, LinIsing.UISDC.RealSpin.Equality.mean_order, LinIsing.UISDC.RealSpin.Equality.measurable_flip, LinIsing.UISDC.RealSpin.Equality.minus_cyl, LinIsing.UISDC.RealSpin.Equality.mixture_all, LinIsing.UISDC.RealSpin.Equality.mixture_mean, LinIsing.UISDC.RealSpin.Equality.open_or_critical, LinIsing.UISDC.RealSpin.Equality.ordered_free, LinIsing.UISDC.RealSpin.Equality.original_box_states, LinIsing.UISDC.RealSpin.Equality.original_mixture, LinIsing.UISDC.RealSpin.Equality.pair_gen, LinIsing.UISDC.RealSpin.Equality.plus_cyl, LinIsing.UISDC.RealSpin.Equality.plus_order, LinIsing.UISDC.RealSpin.Equality.pressure_box, LinIsing.UISDC.RealSpin.Equality.pressure_limit, LinIsing.UISDC.RealSpin.Equality.put, LinIsing.UISDC.RealSpin.Equality.realP_mono, LinIsing.UISDC.RealSpin.Equality.residual, LinIsing.UISDC.RealSpin.Equality.restrictF, LinIsing.UISDC.RealSpin.Equality.restrict_edge, LinIsing.UISDC.RealSpin.Equality.reverse, LinIsing.UISDC.RealSpin.Equality.reverse_gibbs, LinIsing.UISDC.RealSpin.Equality.revised_anisotropic, LinIsing.UISDC.RealSpin.Equality.same, LinIsing.UISDC.RealSpin.Equality.shift_free, LinIsing.UISDC.RealSpin.Equality.shift_site, LinIsing.UISDC.RealSpin.Equality.shift_subset, LinIsing.UISDC.RealSpin.Equality.shifted, LinIsing.UISDC.RealSpin.Equality.shifted_pair, LinIsing.UISDC.RealSpin.Equality.site, LinIsing.UISDC.RealSpin.Equality.site_abs, LinIsing.UISDC.RealSpin.Equality.site_coupled, LinIsing.UISDC.RealSpin.Equality.site_inside, LinIsing.UISDC.RealSpin.Equality.site_self, LinIsing.UISDC.RealSpin.Equality.site_some, LinIsing.UISDC.RealSpin.Equality.site_top, LinIsing.UISDC.RealSpin.Equality.spinSq, LinIsing.UISDC.RealSpin.Equality.squeeze_cut, LinIsing.UISDC.RealSpin.Equality.strand, LinIsing.UISDC.RealSpin.Equality.strand_coupled, LinIsing.UISDC.RealSpin.Equality.strand_middle, LinIsing.UISDC.RealSpin.Equality.strand_none, LinIsing.UISDC.RealSpin.Equality.strip_bound, LinIsing.UISDC.RealSpin.Equality.subRow, LinIsing.UISDC.RealSpin.Equality.subtract_link, LinIsing.UISDC.RealSpin.Equality.symmetric, LinIsing.UISDC.RealSpin.Equality.symmetric_gibbs, LinIsing.UISDC.RealSpin.Equality.symmetric_pair, LinIsing.UISDC.RealSpin.Equality.tangent_comparison, LinIsing.UISDC.RealSpin.Equality.top, LinIsing.UISDC.RealSpin.Equality.true_box_states, LinIsing.UISDC.RealSpin.Equality.via_equilibrium, LinIsing.UISDC.RealSpin.Equality.weaker, LinIsing.UISDC.RealSpin.Equality.width, LinIsing.UISDC.RealSpin.Equality.width_fin, LinIsing.UISDC.RealSpin.Equality.width_pos, LinIsing.UISDC.RealSpin.FormFactor.Dispersion, LinIsing.UISDC.RealSpin.FormFactor.Dispersion.norm, LinIsing.UISDC.RealSpin.FormFactor.Dispersion.rel, LinIsing.UISDC.RealSpin.FormFactor.Dispersion.wt, LinIsing.UISDC.RealSpin.FormFactor.K, LinIsing.UISDC.RealSpin.FormFactor.Point, LinIsing.UISDC.RealSpin.FormFactor.Q, LinIsing.UISDC.RealSpin.FormFactor.condense, LinIsing.UISDC.RealSpin.FormFactor.den, LinIsing.UISDC.RealSpin.FormFactor.diff, LinIsing.UISDC.RealSpin.FormFactor.diff_antisymm, LinIsing.UISDC.RealSpin.FormFactor.four, LinIsing.UISDC.RealSpin.FormFactor.kernel, LinIsing.UISDC.RealSpin.FormFactor.kernel_antisymm, LinIsing.UISDC.RealSpin.FormFactor.mixing, LinIsing.UISDC.RealSpin.FormFactor.mixing_eq, LinIsing.UISDC.RealSpin.FormFactor.mixing_skew, LinIsing.UISDC.RealSpin.FormFactor.norm_omega, LinIsing.UISDC.RealSpin.FormFactor.omega, LinIsing.UISDC.RealSpin.FormFactor.omega_sq, LinIsing.UISDC.RealSpin.FormFactor.pair_norm, LinIsing.UISDC.RealSpin.FormFactor.paired, LinIsing.UISDC.RealSpin.FormFactor.prod_norm, LinIsing.UISDC.RealSpin.FormFactor.signed_weight, LinIsing.UISDC.RealSpin.FormFactor.six, LinIsing.UISDC.RealSpin.FormFactor.spectral, LinIsing.UISDC.RealSpin.FormFactor.vandermonde, LinIsing.UISDC.RealSpin.FormFactor.vertex, LinIsing.UISDC.RealSpin.FormFactor.vertex_norm, LinIsing.UISDC.RealSpin.FormFactor.weight, LinIsing.UISDC.RealSpin.FormFactor.weight_norm, LinIsing.UISDC.RealSpin.FormFactor.Δ, LinIsing.UISDC.RealSpin.Four.Local, LinIsing.UISDC.RealSpin.Four.Quad, LinIsing.UISDC.RealSpin.Four.Row, LinIsing.UISDC.RealSpin.Four.W, LinIsing.UISDC.RealSpin.Four.X, LinIsing.UISDC.RealSpin.Four.Y, LinIsing.UISDC.RealSpin.Four.Z, LinIsing.UISDC.RealSpin.Four.b, LinIsing.UISDC.RealSpin.Four.b_not, LinIsing.UISDC.RealSpin.Four.b_sq, LinIsing.UISDC.RealSpin.Four.bond, LinIsing.UISDC.RealSpin.Four.bond_acts, LinIsing.UISDC.RealSpin.Four.bond_expansion, LinIsing.UISDC.RealSpin.Four.box_ghs, LinIsing.UISDC.RealSpin.Four.finite_graph_ghs, LinIsing.UISDC.RealSpin.Four.localW, LinIsing.UISDC.RealSpin.Four.localX, LinIsing.UISDC.RealSpin.Four.localY, LinIsing.UISDC.RealSpin.Four.localZ, LinIsing.UISDC.RealSpin.Four.local_one, LinIsing.UISDC.RealSpin.Four.local_pos, LinIsing.UISDC.RealSpin.Four.mono, LinIsing.UISDC.RealSpin.Four.pack, LinIsing.UISDC.RealSpin.Four.parities, LinIsing.UISDC.RealSpin.Four.rows_nonneg, LinIsing.UISDC.RealSpin.Four.simple_graph_ghs, LinIsing.UISDC.RealSpin.Four.swapW, LinIsing.UISDC.RealSpin.Four.swapW_on, LinIsing.UISDC.RealSpin.Four.swapY, LinIsing.UISDC.RealSpin.Four.swapY_on, LinIsing.UISDC.RealSpin.Four.swapZ, LinIsing.UISDC.RealSpin.Four.swapZ_on, LinIsing.UISDC.RealSpin.Four.total, LinIsing.UISDC.RealSpin.Four.total_acts, LinIsing.UISDC.RealSpin.Four.total_pack, LinIsing.UISDC.RealSpin.Four.weight_pack, LinIsing.UISDC.RealSpin.Mesh.a_bij, LinIsing.UISDC.RealSpin.Mesh.a_coords, LinIsing.UISDC.RealSpin.Mesh.a_eq, LinIsing.UISDC.RealSpin.Mesh.a_sum, LinIsing.UISDC.RealSpin.Mesh.atNode, LinIsing.UISDC.RealSpin.Mesh.at_first, LinIsing.UISDC.RealSpin.Mesh.at_last, LinIsing.UISDC.RealSpin.Mesh.at_strict, LinIsing.UISDC.RealSpin.Mesh.average, LinIsing.UISDC.RealSpin.Mesh.block, LinIsing.UISDC.RealSpin.Mesh.block_cover, LinIsing.UISDC.RealSpin.Mesh.block_disjoint, LinIsing.UISDC.RealSpin.Mesh.block_dist, LinIsing.UISDC.RealSpin.Mesh.block_error, LinIsing.UISDC.RealSpin.Mesh.block_finite, LinIsing.UISDC.RealSpin.Mesh.block_mass, LinIsing.UISDC.RealSpin.Mesh.block_measure, LinIsing.UISDC.RealSpin.Mesh.block_subset, LinIsing.UISDC.RealSpin.Mesh.bound_sum, LinIsing.UISDC.RealSpin.Mesh.box, LinIsing.UISDC.RealSpin.Mesh.cell, LinIsing.UISDC.RealSpin.Mesh.cell_cover, LinIsing.UISDC.RealSpin.Mesh.cell_mem, LinIsing.UISDC.RealSpin.Mesh.cell_mvt, LinIsing.UISDC.RealSpin.Mesh.cell_points, LinIsing.UISDC.RealSpin.Mesh.cell_unique, LinIsing.UISDC.RealSpin.Mesh.centered_bound, LinIsing.UISDC.RealSpin.Mesh.closed, LinIsing.UISDC.RealSpin.Mesh.closed_compact, LinIsing.UISDC.RealSpin.Mesh.cube_subset, LinIsing.UISDC.RealSpin.Mesh.delta, LinIsing.UISDC.RealSpin.Mesh.delta_sub, LinIsing.UISDC.RealSpin.Mesh.delta_uniform, LinIsing.UISDC.RealSpin.Mesh.delta_zero, LinIsing.UISDC.RealSpin.Mesh.double_bound, LinIsing.UISDC.RealSpin.Mesh.double_zero, LinIsing.UISDC.RealSpin.Mesh.endpoint_sum, LinIsing.UISDC.RealSpin.Mesh.forward_bound, LinIsing.UISDC.RealSpin.Mesh.grid_reindex, LinIsing.UISDC.RealSpin.Mesh.idxA, LinIsing.UISDC.RealSpin.Mesh.idxP, LinIsing.UISDC.RealSpin.Mesh.integralMean, LinIsing.UISDC.RealSpin.Mesh.integral_cells, LinIsing.UISDC.RealSpin.Mesh.left, LinIsing.UISDC.RealSpin.Mesh.len_step, LinIsing.UISDC.RealSpin.Mesh.len_top, LinIsing.UISDC.RealSpin.Mesh.measurable_block, LinIsing.UISDC.RealSpin.Mesh.mesh_zero, LinIsing.UISDC.RealSpin.Mesh.mid, LinIsing.UISDC.RealSpin.Mesh.node_bounds, LinIsing.UISDC.RealSpin.Mesh.nodes_lt, LinIsing.UISDC.RealSpin.Mesh.p_bij, LinIsing.UISDC.RealSpin.Mesh.p_coords, LinIsing.UISDC.RealSpin.Mesh.p_eq, LinIsing.UISDC.RealSpin.Mesh.p_sum, LinIsing.UISDC.RealSpin.Mesh.riemann_bound, LinIsing.UISDC.RealSpin.Mesh.right, LinIsing.UISDC.RealSpin.Mesh.right_eq, LinIsing.UISDC.RealSpin.Mesh.right_mem, LinIsing.UISDC.RealSpin.Mesh.sample, LinIsing.UISDC.RealSpin.Mesh.sample_mem, LinIsing.UISDC.RealSpin.Mesh.step, LinIsing.UISDC.RealSpin.Mesh.step_mul, LinIsing.UISDC.RealSpin.Mesh.step_pos, LinIsing.UISDC.RealSpin.Mesh.varying_riemann, LinIsing.UISDC.RealSpin.Mesh.width, LinIsing.UISDC.RealSpin.Particles.abs_prod_bound, LinIsing.UISDC.RealSpin.Particles.active, LinIsing.UISDC.RealSpin.Particles.actual_tuple, LinIsing.UISDC.RealSpin.Particles.all_sites, LinIsing.UISDC.RealSpin.Particles.average_bound, LinIsing.UISDC.RealSpin.Particles.base_bound, LinIsing.UISDC.RealSpin.Particles.budget, LinIsing.UISDC.RealSpin.Particles.budget_pos, LinIsing.UISDC.RealSpin.Particles.cap, LinIsing.UISDC.RealSpin.Particles.cap_sum, LinIsing.UISDC.RealSpin.Particles.common, LinIsing.UISDC.RealSpin.Particles.continuous_weighted, LinIsing.UISDC.RealSpin.Particles.continuum, LinIsing.UISDC.RealSpin.Particles.continuum_K, LinIsing.UISDC.RealSpin.Particles.continuum_W, LinIsing.UISDC.RealSpin.Particles.continuum_neg, LinIsing.UISDC.RealSpin.Particles.corrected, LinIsing.UISDC.RealSpin.Particles.corrected_average, LinIsing.UISDC.RealSpin.Particles.corrected_limit, LinIsing.UISDC.RealSpin.Particles.cylinder_eq, LinIsing.UISDC.RealSpin.Particles.fiber_card, LinIsing.UISDC.RealSpin.Particles.grid_budget, LinIsing.UISDC.RealSpin.Particles.hyperbolic_squared, LinIsing.UISDC.RealSpin.Particles.leg, LinIsing.UISDC.RealSpin.Particles.leg_budget, LinIsing.UISDC.RealSpin.Particles.leg_limit, LinIsing.UISDC.RealSpin.Particles.leg_product, LinIsing.UISDC.RealSpin.Particles.one_body, LinIsing.UISDC.RealSpin.Particles.pair_diag, LinIsing.UISDC.RealSpin.Particles.pair_swap, LinIsing.UISDC.RealSpin.Particles.pair_symm, LinIsing.UISDC.RealSpin.Particles.pair_tuple, LinIsing.UISDC.RealSpin.Particles.physical_mean, LinIsing.UISDC.RealSpin.Particles.plane_series, LinIsing.UISDC.RealSpin.Particles.positive_diag, LinIsing.UISDC.RealSpin.Particles.positive_perm, LinIsing.UISDC.RealSpin.Particles.positive_series, LinIsing.UISDC.RealSpin.Particles.residue_power, LinIsing.UISDC.RealSpin.Particles.sector, LinIsing.UISDC.RealSpin.Particles.sector_exists, LinIsing.UISDC.RealSpin.Particles.sector_formula, LinIsing.UISDC.RealSpin.Particles.sector_mem, LinIsing.UISDC.RealSpin.Particles.sector_nd, LinIsing.UISDC.RealSpin.Particles.sector_unique, LinIsing.UISDC.RealSpin.Particles.sine_bound, LinIsing.UISDC.RealSpin.Particles.sine_half, LinIsing.UISDC.RealSpin.Particles.site_pair_bound, LinIsing.UISDC.RealSpin.Particles.term, LinIsing.UISDC.RealSpin.Particles.term_budget, LinIsing.UISDC.RealSpin.Particles.term_limit, LinIsing.UISDC.RealSpin.Particles.tuple_sector, LinIsing.UISDC.RealSpin.Particles.vacuum, LinIsing.UISDC.RealSpin.Particles.wave_cos, LinIsing.UISDC.RealSpin.Particles.weighted, LinIsing.UISDC.RealSpin.Particles.weighted_bound, LinIsing.UISDC.RealSpin.Particles.width_limit, LinIsing.UISDC.RealSpin.Particles.zero_particle, LinIsing.UISDC.RealSpin.Plane.periodic_onsite, LinIsing.UISDC.RealSpin.Plane.plane_onsite, LinIsing.UISDC.RealSpin.Plane.real_open, LinIsing.UISDC.RealSpin.Plane.scalar_continuity, LinIsing.UISDC.RealSpin.Plane.seriesAt, LinIsing.UISDC.RealSpin.Plane.sumAt, LinIsing.UISDC.RealSpin.Plane.sumAt_continuous, LinIsing.UISDC.RealSpin.Plane.sumAt_real, LinIsing.UISDC.RealSpin.Plus.Cylinder, LinIsing.UISDC.RealSpin.Plus.Cylinder.cont, LinIsing.UISDC.RealSpin.Plus.Cylinder.ker, LinIsing.UISDC.RealSpin.Plus.Cylinder.shift, LinIsing.UISDC.RealSpin.Plus.FunctionOnSpins, LinIsing.UISDC.RealSpin.Plus.Realizes, LinIsing.UISDC.RealSpin.Plus.Realizes.cylinder, LinIsing.UISDC.RealSpin.Plus.Realizes.dlr, LinIsing.UISDC.RealSpin.Plus.Realizes.integral_ker, LinIsing.UISDC.RealSpin.Plus.Realizes.pair_eq, LinIsing.UISDC.RealSpin.Plus.Realizes.shift_eq, LinIsing.UISDC.RealSpin.Plus.Realizes.shift_upper, LinIsing.UISDC.RealSpin.Plus.Realizes.stationary, LinIsing.UISDC.RealSpin.Plus.boxMeasure, LinIsing.UISDC.RealSpin.Plus.boxMeasure_integral, LinIsing.UISDC.RealSpin.Plus.boxPMF, LinIsing.UISDC.RealSpin.Plus.cluster_aux, LinIsing.UISDC.RealSpin.Plus.cluster_axis, LinIsing.UISDC.RealSpin.Plus.conditional_twice, LinIsing.UISDC.RealSpin.Plus.cylinder_converges, LinIsing.UISDC.RealSpin.Plus.cylinder_of_support, LinIsing.UISDC.RealSpin.Plus.extMean, LinIsing.UISDC.RealSpin.Plus.extMean_1, LinIsing.UISDC.RealSpin.Plus.extMean_add, LinIsing.UISDC.RealSpin.Plus.extMean_ker, LinIsing.UISDC.RealSpin.Plus.extMean_pair, LinIsing.UISDC.RealSpin.Plus.extMean_pos, LinIsing.UISDC.RealSpin.Plus.extMean_scale, LinIsing.UISDC.RealSpin.Plus.extMean_spin, LinIsing.UISDC.RealSpin.Plus.extMean_sub, LinIsing.UISDC.RealSpin.Plus.extend_pullback, LinIsing.UISDC.RealSpin.Plus.finite_cluster_aux, LinIsing.UISDC.RealSpin.Plus.hit, LinIsing.UISDC.RealSpin.Plus.ker, LinIsing.UISDC.RealSpin.Plus.ker_eq, LinIsing.UISDC.RealSpin.Plus.ker_splice, LinIsing.UISDC.RealSpin.Plus.localEvents, LinIsing.UISDC.RealSpin.Plus.localEvents_gen, LinIsing.UISDC.RealSpin.Plus.localEvents_pi, LinIsing.UISDC.RealSpin.Plus.local_of_splice, LinIsing.UISDC.RealSpin.Plus.move_ext, LinIsing.UISDC.RealSpin.Plus.pair, LinIsing.UISDC.RealSpin.Plus.pair_cylinder, LinIsing.UISDC.RealSpin.Plus.plus_mean_limit, LinIsing.UISDC.RealSpin.Plus.plus_pair_limit, LinIsing.UISDC.RealSpin.Plus.splice_twice, LinIsing.UISDC.RealSpin.Plus.state_and_cluster, LinIsing.UISDC.RealSpin.Plus.state_exists, LinIsing.UISDC.RealSpin.Replica.Acts, LinIsing.UISDC.RealSpin.Replica.Acts.add, LinIsing.UISDC.RealSpin.Replica.Acts.at_site, LinIsing.UISDC.RealSpin.Replica.Acts.const, LinIsing.UISDC.RealSpin.Replica.Acts.exp, LinIsing.UISDC.RealSpin.Replica.Acts.finset_sum, LinIsing.UISDC.RealSpin.Replica.Acts.mul, LinIsing.UISDC.RealSpin.Replica.Acts.of_limit, LinIsing.UISDC.RealSpin.Replica.Acts.pow, LinIsing.UISDC.RealSpin.Replica.Acts.sum_nonneg, LinIsing.UISDC.RealSpin.Replica.Cone, LinIsing.UISDC.RealSpin.Replica.avg_add, LinIsing.UISDC.RealSpin.Replica.avg_l, LinIsing.UISDC.RealSpin.Replica.avg_minus, LinIsing.UISDC.RealSpin.Replica.avg_minus_minus, LinIsing.UISDC.RealSpin.Replica.avg_neg, LinIsing.UISDC.RealSpin.Replica.avg_one, LinIsing.UISDC.RealSpin.Replica.avg_plus, LinIsing.UISDC.RealSpin.Replica.avg_r, LinIsing.UISDC.RealSpin.Replica.avg_split, LinIsing.UISDC.RealSpin.Replica.avg_three, LinIsing.UISDC.RealSpin.Replica.four_to_cumulant, LinIsing.UISDC.RealSpin.Replica.minus, LinIsing.UISDC.RealSpin.Replica.norm_square, LinIsing.UISDC.RealSpin.Replica.norm_weight, LinIsing.UISDC.RealSpin.Replica.plus, LinIsing.UISDC.RealSpin.Replica.square, LinIsing.UISDC.RealSpin.ScalarExpansion, LinIsing.UISDC.RealSpin.Spin.Boost, LinIsing.UISDC.RealSpin.Spin.Boost.c, LinIsing.UISDC.RealSpin.Spin.Boost.cs, LinIsing.UISDC.RealSpin.Spin.Boost.double, LinIsing.UISDC.RealSpin.Spin.Boost.inv, LinIsing.UISDC.RealSpin.Spin.Boost.inv_inv, LinIsing.UISDC.RealSpin.Spin.Boost.layer, LinIsing.UISDC.RealSpin.Spin.Boost.layer_adj, LinIsing.UISDC.RealSpin.Spin.Boost.layer_inv, LinIsing.UISDC.RealSpin.Spin.Boost.layer_parity, LinIsing.UISDC.RealSpin.Spin.Boost.layer_reverse, LinIsing.UISDC.RealSpin.Spin.Boost.norm, LinIsing.UISDC.RealSpin.Spin.Boost.ru, LinIsing.UISDC.RealSpin.Spin.Boost.rv, LinIsing.UISDC.RealSpin.Spin.Boost.s, LinIsing.UISDC.RealSpin.Spin.Boost.star_c, LinIsing.UISDC.RealSpin.Spin.Boost.star_s, LinIsing.UISDC.RealSpin.Spin.Character, LinIsing.UISDC.RealSpin.Spin.Character.eigen, LinIsing.UISDC.RealSpin.Spin.Character.momentum, LinIsing.UISDC.RealSpin.Spin.Character.parity, LinIsing.UISDC.RealSpin.Spin.Dominates, LinIsing.UISDC.RealSpin.Spin.Dominates.mul, LinIsing.UISDC.RealSpin.Spin.Dominates.norm, LinIsing.UISDC.RealSpin.Spin.Dominates.pow, LinIsing.UISDC.RealSpin.Spin.Dominates.vanish, LinIsing.UISDC.RealSpin.Spin.Frame, LinIsing.UISDC.RealSpin.Spin.Frame.aligned, LinIsing.UISDC.RealSpin.Spin.Frame.constantI, LinIsing.UISDC.RealSpin.Spin.Frame.diff, LinIsing.UISDC.RealSpin.Spin.Frame.injective, LinIsing.UISDC.RealSpin.Spin.Frame.phase, LinIsing.UISDC.RealSpin.Spin.Frame.pos, LinIsing.UISDC.RealSpin.Spin.Frame.reflected, LinIsing.UISDC.RealSpin.Spin.Frame.roots, LinIsing.UISDC.RealSpin.Spin.Frame.system, LinIsing.UISDC.RealSpin.Spin.Frame.unit, LinIsing.UISDC.RealSpin.Spin.Frame.vanish, LinIsing.UISDC.RealSpin.Spin.Grid, LinIsing.UISDC.RealSpin.Spin.Grid.char, LinIsing.UISDC.RealSpin.Spin.Grid.character, LinIsing.UISDC.RealSpin.Spin.Grid.charge, LinIsing.UISDC.RealSpin.Spin.Grid.cycle_pair, LinIsing.UISDC.RealSpin.Spin.Grid.cylinder_eq, LinIsing.UISDC.RealSpin.Spin.Grid.cylinder_trace, LinIsing.UISDC.RealSpin.Spin.Grid.dispersion, LinIsing.UISDC.RealSpin.Spin.Grid.eigen, LinIsing.UISDC.RealSpin.Spin.Grid.even, LinIsing.UISDC.RealSpin.Spin.Grid.even_limit, LinIsing.UISDC.RealSpin.Spin.Grid.frame, LinIsing.UISDC.RealSpin.Spin.Grid.full_limit, LinIsing.UISDC.RealSpin.Spin.Grid.hx, LinIsing.UISDC.RealSpin.Spin.Grid.mat, LinIsing.UISDC.RealSpin.Spin.Grid.momentum, LinIsing.UISDC.RealSpin.Spin.Grid.move_spin, LinIsing.UISDC.RealSpin.Spin.Grid.occ, LinIsing.UISDC.RealSpin.Spin.Grid.occ_nil, LinIsing.UISDC.RealSpin.Spin.Grid.occ_self, LinIsing.UISDC.RealSpin.Spin.Grid.odd_occ, LinIsing.UISDC.RealSpin.Spin.Grid.parity, LinIsing.UISDC.RealSpin.Spin.Grid.parity_insert, LinIsing.UISDC.RealSpin.Spin.Grid.parity_vac, LinIsing.UISDC.RealSpin.Spin.Grid.radial, LinIsing.UISDC.RealSpin.Spin.Grid.readout, LinIsing.UISDC.RealSpin.Spin.Grid.readout_term, LinIsing.UISDC.RealSpin.Spin.Grid.resolution, LinIsing.UISDC.RealSpin.Spin.Grid.rpos, LinIsing.UISDC.RealSpin.Spin.Grid.rprod_bounds, LinIsing.UISDC.RealSpin.Spin.Grid.scaled, LinIsing.UISDC.RealSpin.Spin.Grid.scaled_comm, LinIsing.UISDC.RealSpin.Spin.Grid.scaled_eigen, LinIsing.UISDC.RealSpin.Spin.Grid.scaled_periodic, LinIsing.UISDC.RealSpin.Spin.Grid.scaled_pos, LinIsing.UISDC.RealSpin.Spin.Grid.shift_vac, LinIsing.UISDC.RealSpin.Spin.Grid.signed_readout, LinIsing.UISDC.RealSpin.Spin.Grid.trace_limit, LinIsing.UISDC.RealSpin.Spin.Grid.trace_vac, LinIsing.UISDC.RealSpin.Spin.Grid.twisted, LinIsing.UISDC.RealSpin.Spin.Grid.vac, LinIsing.UISDC.RealSpin.Spin.Grid.vacuumTrace, LinIsing.UISDC.RealSpin.Spin.Matching, LinIsing.UISDC.RealSpin.Spin.Matching.Twist, LinIsing.UISDC.RealSpin.Spin.Matching.Twist.real, LinIsing.UISDC.RealSpin.Spin.Matching.Twist.sq, LinIsing.UISDC.RealSpin.Spin.Matching.across, LinIsing.UISDC.RealSpin.Spin.Matching.across_op, LinIsing.UISDC.RealSpin.Spin.Matching.actP, LinIsing.UISDC.RealSpin.Spin.Matching.actQ, LinIsing.UISDC.RealSpin.Spin.Matching.adj, LinIsing.UISDC.RealSpin.Spin.Matching.along, LinIsing.UISDC.RealSpin.Spin.Matching.along_inside, LinIsing.UISDC.RealSpin.Spin.Matching.along_phase, LinIsing.UISDC.RealSpin.Spin.Matching.along_seam, LinIsing.UISDC.RealSpin.Spin.Matching.anti, LinIsing.UISDC.RealSpin.Spin.Matching.commP, LinIsing.UISDC.RealSpin.Spin.Matching.commQ, LinIsing.UISDC.RealSpin.Spin.Matching.commute, LinIsing.UISDC.RealSpin.Spin.Matching.op, LinIsing.UISDC.RealSpin.Spin.Matching.parity, LinIsing.UISDC.RealSpin.Spin.Matching.periodic, LinIsing.UISDC.RealSpin.Spin.Matching.real, LinIsing.UISDC.RealSpin.Spin.Matching.reverse, LinIsing.UISDC.RealSpin.Spin.Matching.skewP, LinIsing.UISDC.RealSpin.Spin.Matching.skewQ, LinIsing.UISDC.RealSpin.Spin.Matching.sq, LinIsing.UISDC.RealSpin.Spin.Matching.square, LinIsing.UISDC.RealSpin.Spin.Matching.step, LinIsing.UISDC.RealSpin.Spin.Matching.stepP, LinIsing.UISDC.RealSpin.Spin.Matching.stepQ, LinIsing.UISDC.RealSpin.Spin.Matching.wave_eq, LinIsing.UISDC.RealSpin.Spin.Matching.wave_step, LinIsing.UISDC.RealSpin.Spin.Reversal, LinIsing.UISDC.RealSpin.Spin.Reversal.adj_mem, LinIsing.UISDC.RealSpin.Spin.Reversal.first, LinIsing.UISDC.RealSpin.Spin.Reversal.inv, LinIsing.UISDC.RealSpin.Spin.Reversal.p_mem, LinIsing.UISDC.RealSpin.Spin.Reversal.q_mem, LinIsing.UISDC.RealSpin.Spin.Reversal.reverser, LinIsing.UISDC.RealSpin.Spin.Reversal.second, LinIsing.UISDC.RealSpin.Spin.Reversal.unit, LinIsing.UISDC.RealSpin.Spin.Row, LinIsing.UISDC.RealSpin.Spin.Shell, LinIsing.UISDC.RealSpin.Spin.Shell.diag, LinIsing.UISDC.RealSpin.Spin.Shell.eigen, LinIsing.UISDC.RealSpin.Spin.Shell.evalP, LinIsing.UISDC.RealSpin.Spin.Shell.evalQ, LinIsing.UISDC.RealSpin.Spin.Shell.half, LinIsing.UISDC.RealSpin.Spin.Shell.ne, LinIsing.UISDC.RealSpin.Spin.Shell.real, LinIsing.UISDC.RealSpin.Spin.X, LinIsing.UISDC.RealSpin.Spin.X_string, LinIsing.UISDC.RealSpin.Spin.Xs, LinIsing.UISDC.RealSpin.Spin.Xs_adj, LinIsing.UISDC.RealSpin.Spin.Xs_comm, LinIsing.UISDC.RealSpin.Spin.Xs_empty, LinIsing.UISDC.RealSpin.Spin.Xs_inv, LinIsing.UISDC.RealSpin.Spin.Xs_transpose, LinIsing.UISDC.RealSpin.Spin.Xs_xor, LinIsing.UISDC.RealSpin.Spin.Z, LinIsing.UISDC.RealSpin.Spin.ZZ_cat, LinIsing.UISDC.RealSpin.Spin.ZZ_same, LinIsing.UISDC.RealSpin.Spin.Z_Xs, LinIsing.UISDC.RealSpin.Spin.Z_Xs_neg, LinIsing.UISDC.RealSpin.Spin.Z_Xs_pos, LinIsing.UISDC.RealSpin.Spin.Z_adj, LinIsing.UISDC.RealSpin.Spin.Z_comm, LinIsing.UISDC.RealSpin.Spin.Z_inv, LinIsing.UISDC.RealSpin.Spin.Z_transpose, LinIsing.UISDC.RealSpin.Spin.across_entry, LinIsing.UISDC.RealSpin.Spin.agreesOff, LinIsing.UISDC.RealSpin.Spin.allFlip, LinIsing.UISDC.RealSpin.Spin.allFlip_Z, LinIsing.UISDC.RealSpin.Spin.allFlip_p, LinIsing.UISDC.RealSpin.Spin.allFlip_q, LinIsing.UISDC.RealSpin.Spin.ann, LinIsing.UISDC.RealSpin.Spin.ann_adj, LinIsing.UISDC.RealSpin.Spin.anti_character, LinIsing.UISDC.RealSpin.Spin.atom, LinIsing.UISDC.RealSpin.Spin.before, LinIsing.UISDC.RealSpin.Spin.betweenSum, LinIsing.UISDC.RealSpin.Spin.boost, LinIsing.UISDC.RealSpin.Spin.boost_act, LinIsing.UISDC.RealSpin.Spin.boost_comm, LinIsing.UISDC.RealSpin.Spin.boost_inv, LinIsing.UISDC.RealSpin.Spin.boost_move, LinIsing.UISDC.RealSpin.Spin.boost_square, LinIsing.UISDC.RealSpin.Spin.cat, LinIsing.UISDC.RealSpin.Spin.cat_mode, LinIsing.UISDC.RealSpin.Spin.cat_ne, LinIsing.UISDC.RealSpin.Spin.cat_op, LinIsing.UISDC.RealSpin.Spin.cat_pq, LinIsing.UISDC.RealSpin.Spin.chain, LinIsing.UISDC.RealSpin.Spin.chain_const, LinIsing.UISDC.RealSpin.Spin.characters, LinIsing.UISDC.RealSpin.Spin.complex_prod, LinIsing.UISDC.RealSpin.Spin.conj_phaseTerm, LinIsing.UISDC.RealSpin.Spin.contraction, LinIsing.UISDC.RealSpin.Spin.coupleX, LinIsing.UISDC.RealSpin.Spin.coupleX_c, LinIsing.UISDC.RealSpin.Spin.coupleX_half, LinIsing.UISDC.RealSpin.Spin.coupleX_s, LinIsing.UISDC.RealSpin.Spin.coupleY, LinIsing.UISDC.RealSpin.Spin.coupleY_c, LinIsing.UISDC.RealSpin.Spin.coupleY_s, LinIsing.UISDC.RealSpin.Spin.couple_between, LinIsing.UISDC.RealSpin.Spin.couple_edge, LinIsing.UISDC.RealSpin.Spin.couple_pair, LinIsing.UISDC.RealSpin.Spin.couple_side, LinIsing.UISDC.RealSpin.Spin.cycleEnergy, LinIsing.UISDC.RealSpin.Spin.cycleEnergy_eq, LinIsing.UISDC.RealSpin.Spin.cyclePair, LinIsing.UISDC.RealSpin.Spin.cycle_insert, LinIsing.UISDC.RealSpin.Spin.cycle_marked, LinIsing.UISDC.RealSpin.Spin.cycle_product, LinIsing.UISDC.RealSpin.Spin.cycle_trace, LinIsing.UISDC.RealSpin.Spin.diagonalTerm, LinIsing.UISDC.RealSpin.Spin.edgeValue, LinIsing.UISDC.RealSpin.Spin.entry, LinIsing.UISDC.RealSpin.Spin.entry_pos, LinIsing.UISDC.RealSpin.Spin.exp_sq, LinIsing.UISDC.RealSpin.Spin.flip, LinIsing.UISDC.RealSpin.Spin.flip_cat, LinIsing.UISDC.RealSpin.Spin.flip_flip, LinIsing.UISDC.RealSpin.Spin.flip_same, LinIsing.UISDC.RealSpin.Spin.gate, LinIsing.UISDC.RealSpin.Spin.gate_charge, LinIsing.UISDC.RealSpin.Spin.gate_inside, LinIsing.UISDC.RealSpin.Spin.gate_string, LinIsing.UISDC.RealSpin.Spin.gate_wrap, LinIsing.UISDC.RealSpin.Spin.geometric, LinIsing.UISDC.RealSpin.Spin.geometric_odd, LinIsing.UISDC.RealSpin.Spin.geometric_one, LinIsing.UISDC.RealSpin.Spin.geometric_zero, LinIsing.UISDC.RealSpin.Spin.gram, LinIsing.UISDC.RealSpin.Spin.ground, LinIsing.UISDC.RealSpin.Spin.half_exists, LinIsing.UISDC.RealSpin.Spin.idx, LinIsing.UISDC.RealSpin.Spin.idx_add, LinIsing.UISDC.RealSpin.Spin.idx_cast_val, LinIsing.UISDC.RealSpin.Spin.idx_small, LinIsing.UISDC.RealSpin.Spin.insertSpin, LinIsing.UISDC.RealSpin.Spin.insertSpin_adj, LinIsing.UISDC.RealSpin.Spin.insertSpin_eq, LinIsing.UISDC.RealSpin.Spin.insertSpin_lin, LinIsing.UISDC.RealSpin.Spin.insertSpin_mem, LinIsing.UISDC.RealSpin.Spin.insertSpin_mul, LinIsing.UISDC.RealSpin.Spin.insertSpin_vacuum, LinIsing.UISDC.RealSpin.Spin.inserted_system, LinIsing.UISDC.RealSpin.Spin.lambda, LinIsing.UISDC.RealSpin.Spin.lambda_pos, LinIsing.UISDC.RealSpin.Spin.lambda_unique, LinIsing.UISDC.RealSpin.Spin.layer_square, LinIsing.UISDC.RealSpin.Spin.len, LinIsing.UISDC.RealSpin.Spin.len_limit, LinIsing.UISDC.RealSpin.Spin.lin, LinIsing.UISDC.RealSpin.Spin.lin_adj, LinIsing.UISDC.RealSpin.Spin.lin_lin, LinIsing.UISDC.RealSpin.Spin.lin_mem, LinIsing.UISDC.RealSpin.Spin.lists, LinIsing.UISDC.RealSpin.Spin.lists_nodup, LinIsing.UISDC.RealSpin.Spin.marked, LinIsing.UISDC.RealSpin.Spin.marked_chain, LinIsing.UISDC.RealSpin.Spin.mixP, LinIsing.UISDC.RealSpin.Spin.mixP_eq, LinIsing.UISDC.RealSpin.Spin.mixQ, LinIsing.UISDC.RealSpin.Spin.mixQ_eq, LinIsing.UISDC.RealSpin.Spin.mixedC, LinIsing.UISDC.RealSpin.Spin.mixedD, LinIsing.UISDC.RealSpin.Spin.modes, LinIsing.UISDC.RealSpin.Spin.nil_mem_lists, LinIsing.UISDC.RealSpin.Spin.normX, LinIsing.UISDC.RealSpin.Spin.normX_pos, LinIsing.UISDC.RealSpin.Spin.normX_relation, LinIsing.UISDC.RealSpin.Spin.normX_sq, LinIsing.UISDC.RealSpin.Spin.oddSpace, LinIsing.UISDC.RealSpin.Spin.op_tendsto, LinIsing.UISDC.RealSpin.Spin.open_chain, LinIsing.UISDC.RealSpin.Spin.p, LinIsing.UISDC.RealSpin.Spin.p_adj, LinIsing.UISDC.RealSpin.Spin.p_atom, LinIsing.UISDC.RealSpin.Spin.p_lin, LinIsing.UISDC.RealSpin.Spin.p_q_next, LinIsing.UISDC.RealSpin.Spin.p_q_wrap, LinIsing.UISDC.RealSpin.Spin.p_skew, LinIsing.UISDC.RealSpin.Spin.p_sq, LinIsing.UISDC.RealSpin.Spin.p_transpose, LinIsing.UISDC.RealSpin.Spin.p_unitary, LinIsing.UISDC.RealSpin.Spin.pairFactor, LinIsing.UISDC.RealSpin.Spin.pairing, LinIsing.UISDC.RealSpin.Spin.parity_action, LinIsing.UISDC.RealSpin.Spin.periodic_character, LinIsing.UISDC.RealSpin.Spin.periodic_neg, LinIsing.UISDC.RealSpin.Spin.perm, LinIsing.UISDC.RealSpin.Spin.perm_comp, LinIsing.UISDC.RealSpin.Spin.perm_inv, LinIsing.UISDC.RealSpin.Spin.perm_mul, LinIsing.UISDC.RealSpin.Spin.perm_real, LinIsing.UISDC.RealSpin.Spin.perm_transpose, LinIsing.UISDC.RealSpin.Spin.phaseTerm, LinIsing.UISDC.RealSpin.Spin.phys_eigen, LinIsing.UISDC.RealSpin.Spin.physical, LinIsing.UISDC.RealSpin.Spin.physical_agrees, LinIsing.UISDC.RealSpin.Spin.physical_entry, LinIsing.UISDC.RealSpin.Spin.physical_parity, LinIsing.UISDC.RealSpin.Spin.plate, LinIsing.UISDC.RealSpin.Spin.plate_F, LinIsing.UISDC.RealSpin.Spin.plate_comm, LinIsing.UISDC.RealSpin.Spin.plate_cross, LinIsing.UISDC.RealSpin.Spin.plate_idem, LinIsing.UISDC.RealSpin.Spin.plate_opposite, LinIsing.UISDC.RealSpin.Spin.plate_pow, LinIsing.UISDC.RealSpin.Spin.plate_same, LinIsing.UISDC.RealSpin.Spin.plate_split, LinIsing.UISDC.RealSpin.Spin.positive_limit, LinIsing.UISDC.RealSpin.Spin.pow_action, LinIsing.UISDC.RealSpin.Spin.pow_subdominant, LinIsing.UISDC.RealSpin.Spin.pq_anticomm, LinIsing.UISDC.RealSpin.Spin.pq_skew, LinIsing.UISDC.RealSpin.Spin.projected_trace, LinIsing.UISDC.RealSpin.Spin.q, LinIsing.UISDC.RealSpin.Spin.q_adj, LinIsing.UISDC.RealSpin.Spin.q_atom, LinIsing.UISDC.RealSpin.Spin.q_lin, LinIsing.UISDC.RealSpin.Spin.q_p, LinIsing.UISDC.RealSpin.Spin.q_skew, LinIsing.UISDC.RealSpin.Spin.q_sq, LinIsing.UISDC.RealSpin.Spin.q_transpose, LinIsing.UISDC.RealSpin.Spin.realBoost, LinIsing.UISDC.RealSpin.Spin.realEntry, LinIsing.UISDC.RealSpin.Spin.rectangle_energy, LinIsing.UISDC.RealSpin.Spin.rectangle_pair, LinIsing.UISDC.RealSpin.Spin.rectangle_trace, LinIsing.UISDC.RealSpin.Spin.refWeight, LinIsing.UISDC.RealSpin.Spin.reference_overlap, LinIsing.UISDC.RealSpin.Spin.reversal, LinIsing.UISDC.RealSpin.Spin.rotP, LinIsing.UISDC.RealSpin.Spin.rotQ, LinIsing.UISDC.RealSpin.Spin.rotate_cases, LinIsing.UISDC.RealSpin.Spin.rowEnergy, LinIsing.UISDC.RealSpin.Spin.rows, LinIsing.UISDC.RealSpin.Spin.same, LinIsing.UISDC.RealSpin.Spin.scale, LinIsing.UISDC.RealSpin.Spin.scale_sq, LinIsing.UISDC.RealSpin.Spin.scale_star, LinIsing.UISDC.RealSpin.Spin.seam, LinIsing.UISDC.RealSpin.Spin.shell_action, LinIsing.UISDC.RealSpin.Spin.shell_normalization, LinIsing.UISDC.RealSpin.Spin.shell_vacuum, LinIsing.UISDC.RealSpin.Spin.shift, LinIsing.UISDC.RealSpin.Spin.shift_Xs, LinIsing.UISDC.RealSpin.Spin.shift_Z, LinIsing.UISDC.RealSpin.Spin.shift_cat, LinIsing.UISDC.RealSpin.Spin.shift_inv, LinIsing.UISDC.RealSpin.Spin.shift_iterate, LinIsing.UISDC.RealSpin.Spin.shift_p, LinIsing.UISDC.RealSpin.Spin.shift_parity, LinIsing.UISDC.RealSpin.Spin.shift_q, LinIsing.UISDC.RealSpin.Spin.shift_same, LinIsing.UISDC.RealSpin.Spin.side, LinIsing.UISDC.RealSpin.Spin.sideValue, LinIsing.UISDC.RealSpin.Spin.side_agrees', LinIsing.UISDC.RealSpin.Spin.side_eq, LinIsing.UISDC.RealSpin.Spin.side_parity, LinIsing.UISDC.RealSpin.Spin.spin, LinIsing.UISDC.RealSpin.Spin.spin_C, LinIsing.UISDC.RealSpin.Spin.spin_D, LinIsing.UISDC.RealSpin.Spin.spin_wave, LinIsing.UISDC.RealSpin.Spin.spin_weight, LinIsing.UISDC.RealSpin.Spin.spin_zero, LinIsing.UISDC.RealSpin.Spin.spins_card, LinIsing.UISDC.RealSpin.Spin.strict_ratio, LinIsing.UISDC.RealSpin.Spin.string_skew, LinIsing.UISDC.RealSpin.Spin.strings_under_shift, LinIsing.UISDC.RealSpin.Spin.sum_rows, LinIsing.UISDC.RealSpin.Spin.sweep, LinIsing.UISDC.RealSpin.Spin.sweep_across, LinIsing.UISDC.RealSpin.Spin.sweep_adj, LinIsing.UISDC.RealSpin.Spin.sweep_along, LinIsing.UISDC.RealSpin.Spin.sweep_comm, LinIsing.UISDC.RealSpin.Spin.sweep_inv, LinIsing.UISDC.RealSpin.Spin.sweep_local, LinIsing.UISDC.RealSpin.Spin.sweep_move, LinIsing.UISDC.RealSpin.Spin.sweep_square, LinIsing.UISDC.RealSpin.Spin.tends_trace, LinIsing.UISDC.RealSpin.Spin.through, LinIsing.UISDC.RealSpin.Spin.tracePair, LinIsing.UISDC.RealSpin.Spin.trace_pair_eq, LinIsing.UISDC.RealSpin.Spin.transfer, LinIsing.UISDC.RealSpin.Spin.transfer_adj, LinIsing.UISDC.RealSpin.Spin.transfer_inv, LinIsing.UISDC.RealSpin.Spin.transfer_inv', LinIsing.UISDC.RealSpin.Spin.transfer_parity, LinIsing.UISDC.RealSpin.Spin.transfer_reverse, LinIsing.UISDC.RealSpin.Spin.transfer_wave, LinIsing.UISDC.RealSpin.Spin.twisted, LinIsing.UISDC.RealSpin.Spin.twisted_action, LinIsing.UISDC.RealSpin.Spin.twisted_agrees, LinIsing.UISDC.RealSpin.Spin.twisted_p, LinIsing.UISDC.RealSpin.Spin.twisted_q, LinIsing.UISDC.RealSpin.Spin.twisted_wave, LinIsing.UISDC.RealSpin.Spin.uniform, LinIsing.UISDC.RealSpin.Spin.uniform_mode, LinIsing.UISDC.RealSpin.Spin.uniform_ne, LinIsing.UISDC.RealSpin.Spin.uniform_perm, LinIsing.UISDC.RealSpin.Spin.uniform_pq, LinIsing.UISDC.RealSpin.Spin.value, LinIsing.UISDC.RealSpin.Spin.value_cast, LinIsing.UISDC.RealSpin.Spin.vertical, LinIsing.UISDC.RealSpin.Spin.verticalSum, LinIsing.UISDC.RealSpin.Spin.vertical_agrees, LinIsing.UISDC.RealSpin.Spin.vertical_parity, LinIsing.UISDC.RealSpin.Spin.wave, LinIsing.UISDC.RealSpin.Spin.waveFun, LinIsing.UISDC.RealSpin.Spin.wave_adj, LinIsing.UISDC.RealSpin.Spin.wave_pair, LinIsing.UISDC.RealSpin.Spin.wave_smul, LinIsing.UISDC.RealSpin.Spin.wave_wave, LinIsing.UISDC.RealSpin.Spin.word_pp, LinIsing.UISDC.RealSpin.Spin.word_pq, LinIsing.UISDC.RealSpin.Two.Local, LinIsing.UISDC.RealSpin.Two.M, LinIsing.UISDC.RealSpin.Two.Obs, LinIsing.UISDC.RealSpin.Two.Outside, LinIsing.UISDC.RealSpin.Two.P, LinIsing.UISDC.RealSpin.Two.Positive, LinIsing.UISDC.RealSpin.Two.Positive.add, LinIsing.UISDC.RealSpin.Two.Positive.const, LinIsing.UISDC.RealSpin.Two.Positive.exp, LinIsing.UISDC.RealSpin.Two.Positive.mul, LinIsing.UISDC.RealSpin.Two.Positive.pow, LinIsing.UISDC.RealSpin.Two.Positive.prod, LinIsing.UISDC.RealSpin.Two.Positive.spin, LinIsing.UISDC.RealSpin.Two.Positive.sum, LinIsing.UISDC.RealSpin.Two.Row, LinIsing.UISDC.RealSpin.Two.X, LinIsing.UISDC.RealSpin.Two.Y, LinIsing.UISDC.RealSpin.Two.act_sum, LinIsing.UISDC.RealSpin.Two.alpha, LinIsing.UISDC.RealSpin.Two.alpha_gt, LinIsing.UISDC.RealSpin.Two.avg, LinIsing.UISDC.RealSpin.Two.avg_add', LinIsing.UISDC.RealSpin.Two.avg_const, LinIsing.UISDC.RealSpin.Two.avg_eq, LinIsing.UISDC.RealSpin.Two.avg_mono, LinIsing.UISDC.RealSpin.Two.avg_mono_sub, LinIsing.UISDC.RealSpin.Two.avg_pin_le, LinIsing.UISDC.RealSpin.Two.avg_scale, LinIsing.UISDC.RealSpin.Two.avg_sum, LinIsing.UISDC.RealSpin.Two.beta, LinIsing.UISDC.RealSpin.Two.beta_pos, LinIsing.UISDC.RealSpin.Two.covariance_nonneg, LinIsing.UISDC.RealSpin.Two.cut, LinIsing.UISDC.RealSpin.Two.cut_comparison, LinIsing.UISDC.RealSpin.Two.cut_den_pos, LinIsing.UISDC.RealSpin.Two.cut_equality, LinIsing.UISDC.RealSpin.Two.cut_exp, LinIsing.UISDC.RealSpin.Two.cut_numerator, LinIsing.UISDC.RealSpin.Two.gks_one, LinIsing.UISDC.RealSpin.Two.localX, LinIsing.UISDC.RealSpin.Two.localY, LinIsing.UISDC.RealSpin.Two.local_one, LinIsing.UISDC.RealSpin.Two.local_pos, LinIsing.UISDC.RealSpin.Two.neg_pair, LinIsing.UISDC.RealSpin.Two.new_weight, LinIsing.UISDC.RealSpin.Two.numerator, LinIsing.UISDC.RealSpin.Two.numerator_pin_pos, LinIsing.UISDC.RealSpin.Two.outside, LinIsing.UISDC.RealSpin.Two.pack, LinIsing.UISDC.RealSpin.Two.pair_gks, LinIsing.UISDC.RealSpin.Two.partition, LinIsing.UISDC.RealSpin.Two.partition_pos, LinIsing.UISDC.RealSpin.Two.paste, LinIsing.UISDC.RealSpin.Two.paste_comp, LinIsing.UISDC.RealSpin.Two.paste_inner, LinIsing.UISDC.RealSpin.Two.paste_outer, LinIsing.UISDC.RealSpin.Two.pin, LinIsing.UISDC.RealSpin.Two.pin_avg_pos, LinIsing.UISDC.RealSpin.Two.pin_empty, LinIsing.UISDC.RealSpin.Two.pin_eq, LinIsing.UISDC.RealSpin.Two.pin_fuse, LinIsing.UISDC.RealSpin.Two.pin_le, LinIsing.UISDC.RealSpin.Two.pin_lower, LinIsing.UISDC.RealSpin.Two.pin_mono, LinIsing.UISDC.RealSpin.Two.pin_nonneg, LinIsing.UISDC.RealSpin.Two.pin_paste, LinIsing.UISDC.RealSpin.Two.pin_positive, LinIsing.UISDC.RealSpin.Two.pinned_avg, LinIsing.UISDC.RealSpin.Two.pinned_inequality, LinIsing.UISDC.RealSpin.Two.pinned_sum, LinIsing.UISDC.RealSpin.Two.pressure, LinIsing.UISDC.RealSpin.Two.pressure_empty, LinIsing.UISDC.RealSpin.Two.pressure_lower, LinIsing.UISDC.RealSpin.Two.pressure_sandwich, LinIsing.UISDC.RealSpin.Two.pressure_tangent, LinIsing.UISDC.RealSpin.Two.pressure_upper, LinIsing.UISDC.RealSpin.Two.splitSpins, LinIsing.UISDC.RealSpin.Two.subsystem, LinIsing.UISDC.RealSpin.Two.sum_split, LinIsing.UISDC.RealSpin.Two.tilt_cut, LinIsing.UISDC.RealSpin.Two.tilt_empty, LinIsing.UISDC.RealSpin.Two.tilt_exp, LinIsing.UISDC.RealSpin.Two.tilt_mono, LinIsing.UISDC.RealSpin.Two.tilt_scale, LinIsing.UISDC.RealSpin.Two.tilt_sum, LinIsing.UISDC.RealSpin.Two.tilted, LinIsing.UISDC.RealSpin.Two.tilted_eq, LinIsing.UISDC.RealSpin.Two.tilted_nonneg, LinIsing.UISDC.RealSpin.Two.transfer_equality, LinIsing.UISDC.RealSpin.Two.transfer_limits, LinIsing.UISDC.RealSpin.Two.twin, LinIsing.UISDC.RealSpin.Two.twin_pin, LinIsing.UISDC.RealSpin.Two.unpinned, LinIsing.UISDC.RealSpin.Wick.Four, LinIsing.UISDC.RealSpin.Wick.Four.diag, LinIsing.UISDC.RealSpin.Wick.Four.flip, LinIsing.UISDC.RealSpin.Wick.Four.four, LinIsing.UISDC.RealSpin.Wick.Four.offdiag, LinIsing.UISDC.RealSpin.Wick.Modes, LinIsing.UISDC.RealSpin.Wick.Modes.cross, LinIsing.UISDC.RealSpin.Wick.Modes.left, LinIsing.UISDC.RealSpin.Wick.Modes.nilp, LinIsing.UISDC.RealSpin.Wick.Modes.right, LinIsing.UISDC.RealSpin.Wick.Modes.skew, LinIsing.UISDC.RealSpin.Wick.moment, LinIsing.UISDC.RealSpin.Wick.nextM, LinIsing.UISDC.RealSpin.Wick.nextW, LinIsing.UISDC.RealSpin.Wick.nextY, LinIsing.UISDC.RealSpin.Wick.next_cross, LinIsing.UISDC.RealSpin.Wick.next_form, LinIsing.UISDC.RealSpin.Wick.next_left, LinIsing.UISDC.RealSpin.Wick.next_modes, LinIsing.UISDC.RealSpin.Wick.next_one, LinIsing.UISDC.RealSpin.Wick.nextφ, LinIsing.UISDC.RealSpin.Wick.pairProd, LinIsing.UISDC.RealSpin.Wick.product_rule, LinIsing.UISDC.RealSpin.field_of_scalar, LinIsing.UISDC.RealSpin.manuscript_anisotropic, LinIsing.UISDC.RealSpin.physical_magnetic_response, LinIsing.UISDC.RealSpin.physical_seed, LinIsing.UISDC.RealSpin.physical_temperature_slice, LinIsing.UISDC.RealSpin.real_plane_expansion, LinIsing.UISDC.RealSpin.real_spin_identification, LinIsing.UISDC.RealSpin.scalar_axis_limit, LinIsing.UISDC.RealSpin.scalar_expansion, LinIsing.UISDC.RealSpin.scalar_ff, LinIsing.UISDC.RealSpin.slice_of_scalar]

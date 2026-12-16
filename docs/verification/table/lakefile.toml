@@ -1,0 +1,8 @@
+name = "ising_appendix_b_table"
+version = "0.1.0"
+defaultTargets = ["AppB"]
+moreLeanArgs = ["-j1", "-s65536", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AppB"
+

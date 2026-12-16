@@ -1,0 +1,27 @@
+declaration	table_rows	term
+LinIsing.UISDC.IsotropicResponse.physical_identifications	1,2	@IsotropicResponse.physical_identifications (RealSpin.iso_ff RealSpin.scalar_expansion) (RealSpin.iso_boundary RealSpin.scalar_expansion) RealSpin.Four.simple_graph_ghs
+LinIsing.UISDC.IsotropicResponse.manuscript_from_sources	1,2	@IsotropicResponse.manuscript_from_sources (RealSpin.iso_ff RealSpin.scalar_expansion) (RealSpin.iso_boundary RealSpin.scalar_expansion) RealSpin.Four.simple_graph_ghs
+LinIsing.UISDC.IsotropicResponse.isotropic_plane_series	1,4	@IsotropicResponse.isotropic_plane_series (RealSpin.iso_ff RealSpin.scalar_expansion)
+LinIsing.UISDC.IsotropicResponse.site_expansion	1,4	@IsotropicResponse.site_expansion (RealSpin.iso_ff RealSpin.scalar_expansion) (RealSpin.iso_boundary RealSpin.scalar_expansion)
+LinIsing.UISDC.IsotropicResponse.fixed_field_slope	1,17	@IsotropicResponse.fixed_field_slope RealSpin.Four.finite_graph_ghs
+LinIsing.UISDC.EnergyField.genuine_local_slope	1,17	fun (β Jx Jy : ℝ) => @EnergyField.genuine_local_slope β Jx Jy RealSpin.Four.finite_graph_ghs
+LinIsing.UISDC.EnergyField.plus_uniform_secant	1,17	@EnergyField.plus_uniform_secant RealSpin.Four.finite_graph_ghs
+LinIsing.UISDC.IsotropicResponse.energy_response	1,17	@IsotropicResponse.energy_response RealSpin.isotropic_sites_and_response.1 (RealSpin.iso_boundary RealSpin.scalar_expansion) RealSpin.Four.simple_graph_ghs
+LinIsing.ISO.normalized_statistical_identity	3	@LinIsing.ISO.normalized_statistical_identity RealSpin.isotropic_sites_and_response.1
+LinIsing.ISO.real_site_expansion_raw	4	@LinIsing.ISO.real_site_expansion_raw RealSpin.isotropic_sites_and_response.1
+LinIsing.UISDC.External.ongp_plus_onsite	25,45,47	@External.ongp_plus_onsite RealSpin.Equality.via_equilibrium
+LinIsing.UISDC.physical_real_identification	25,45,47	@physical_real_identification RealSpin.Equality.via_equilibrium
+LinIsing.UISDC.physical_functions	25,28,45,47	@physical_functions RealSpin.Equality.via_equilibrium
+BoundaryJets.Physical.finite_ising_uniform_secant_bound	25,49	@BoundaryJets.Physical.finite_ising_uniform_secant_bound RealSpin.Four.box_ghs
+BoundaryJets.Physical.finite_ising_covariance_antitone	25,49	@BoundaryJets.Physical.finite_ising_covariance_antitone RealSpin.Four.box_ghs
+LinIsing.UISDC.EnergyField.energy_field_derivative	25,49	@EnergyField.energy_field_derivative RealSpin.Equality.via_equilibrium RealSpin.Four.finite_graph_ghs
+LinIsing.UISDC.EnergyField.temperature_slice_energy	25,49	@EnergyField.temperature_slice_energy RealSpin.Equality.via_equilibrium RealSpin.Four.finite_graph_ghs
+LinIsing.UISDC.RealPlane.manuscript_from_sources	26,77	@RealPlane.manuscript_from_sources RealSpin.scalar_expansion RealSpin.Edges.finite_comparison RealSpin.Equality.boxes_all RealSpin.Equality.mixture_all
+LinIsing.UISDC.EqualRatio.equal_couplings	31,48	@EqualRatio.equal_couplings RealSpin.Equality.via_equilibrium
+LinIsing.UISDC.RealPlane.unordered_plane_series	45	fun (p : Phase) (x y : ℝ) (h : realPhase p x y) => @RealPlane.unordered_plane_series p x y (RealSpin.scalar_expansion p x y h) (fun v => (RealSpin.Particles.positive_series h v).summable)
+LinIsing.UISDC.RealPlane.plane_axis_limit	45	fun (p : Phase) (x y : ℝ) (h : realPhase p x y) => @RealPlane.plane_axis_limit p x y h (RealSpin.real_plane_expansion p x y h)
+LinIsing.UISDC.RealPlane.equal_even_moments	47	fun (x y : ℝ) (hx : 0<x) (hy : 0<y) => @RealPlane.equal_even_moments x y (RealSpin.Equality.mixture_all x y hx hy)
+LinIsing.UISDC.RealPlane.periodic_is_plus	47	fun (p : Phase) (x y : ℝ) (h : realPhase p x y) => @RealPlane.periodic_is_plus p x y (RealSpin.real_plane_expansion p x y h) (RealSpin.Edges.finite_comparison x y h.1 h.2.1)
+LinIsing.UISDC.RealPlane.state_and_order_parameter	47	fun (p : Phase) (x y : ℝ) (h : realPhase p x y) => @RealPlane.state_and_order_parameter p x y h (RealSpin.real_plane_expansion p x y h) (RealSpin.Edges.finite_comparison x y h.1 h.2.1) (RealSpin.Equality.boxes_all x y h.1 h.2.1) (RealSpin.Equality.mixture_all x y h.1 h.2.1)
+LinIsing.UISDC.RealPlane.real_spin_identification	47	@RealPlane.real_spin_identification RealSpin.scalar_expansion RealSpin.Edges.finite_comparison RealSpin.Equality.boxes_all RealSpin.Equality.mixture_all
+LinIsing.UISDC.EqualRatio.equal_temperature_field	S12	fun (p : Phase) (s J : ℝ) (hJ : 0<J) (hs : s∈LinIsing.ISO.realInterval (EqualRatio.shortPhase p)) => @EqualRatio.equal_temperature_field p s J hJ hs RealSpin.Equality.via_equilibrium RealSpin.Four.finite_graph_ghs

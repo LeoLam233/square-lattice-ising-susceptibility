@@ -1,23 +1,36 @@
-# Formalization coverage
+# From finite spins to the susceptibility
 
-The [statement table](targets.tsv) uses line numbers in the **v1.1.0** sources for the [isotropic paper](https://github.com/LeoLam233/square-lattice-ising-susceptibility/blob/v1.1.0/isotropic-susceptibility.tex) and the [anisotropic paper](https://github.com/LeoLam233/square-lattice-ising-susceptibility/blob/v1.1.0/anisotropic-susceptibility-boundary-jets.tex). The table and the [Lean declarations](declarations.tsv) share the identifiers in their first columns.
+Each project builds separately with Lean 4.34.1. The two main theorems are closed. A common real-temperature argument starts with finite spin configurations and supplies the inputs used by the complex analysis.
 
-[Mathematical inputs](EXTERNAL_INPUTS.md) · [Hypotheses and sources](external-inputs.tsv) · [Build and replay](../../REPRODUCE.md) · [Verification results](../../TECHNICAL_VERIFICATION.md)
+| Paper | Main theorem | Manuscript |
+| --- | --- | --- |
+| Isotropic | [`LinIsing.ISO.Sharp.revised_isotropic`](../../lean/isotropic/IsingCommon/ExactShortComplete.lean#L51) | [Main theorem, Proposition 6 and appendices](PASSAGES.md#isotropic-susceptibility) |
+| Anisotropic | [`LinIsing.UISDC.RealSpin.Equality.revised_anisotropic`](../../lean/anisotropic/IsingCommon/StateCurrent.lean#L75) | [Theorem 2.1 and supporting results](PASSAGES.md#anisotropic-susceptibility) |
+
+## Common real-temperature argument
+
+1. The [periodic two-spin function](../../lean/anisotropic/IsingCommon/ManuscriptPeriodicModel.lean#L14) is a ratio of Boltzmann sums on finite rectangles. The [length limit](../../lean/anisotropic/IsingCommon/RealRootGrids.lean#L97) gives a cylinder of fixed circumference. Its [finite-width formula](../../lean/anisotropic/IsingCommon/RealAllWidths.lean#L80) and the [width limit](../../lean/anisotropic/IsingCommon/RealPlaneLimit.lean#L26) give the [plane expansion](../../lean/anisotropic/IsingCommon/RealExpansion.lean) at every displacement. At low temperature the vacuum term is subtracted once.
+2. The [isotropic specialization](../../lean/isotropic/IsingCommon/RealShortReduction.lean#L26) identifies the periodic and plus boundary values at equal couplings. The anisotropic proof obtains [box limits and the mixture of translation-invariant Gibbs states](../../lean/anisotropic/IsingCommon/StateClosure.lean#L64) for all positive directional couplings. The susceptibility theorems concern the two open phases.
+3. The [finite-graph GHS inequality](../../lean/anisotropic/IsingCommon/RealFiniteGHS.lean#L69) controls the field response. With the field in energy units, susceptibility is β times the full sum of connected correlations. The derivative is two-sided at high temperature and a right derivative in the low-temperature plus phase.
+
+The [theorem table](EXTERNAL_INPUTS.md) pairs each earlier hypothesis with its Lean proof. [PhysicalPorts.lean](../verification/readback/PhysicalPorts.lean) checks the original types. [AppliedPassages.lean](../verification/readback/AppliedPassages.lean) checks the applications of the earlier theorems to the supplied proofs.
 
 ## Isotropic susceptibility
 
-[`LinIsing.UISDC.IsotropicResponse.manuscript_from_sources`](../../lean/isotropic/IsingCommon/ManuscriptIsotropicResponse.lean#L176) assumes the periodic expansion at equal positive couplings, the isotropic boundary values at each fixed displacement and the finite simple-graph GHS inequality. It derives the site expansion and the magnetic response, then proves the natural boundary and differential transcendence in both phases.
+The [site expansion and field response](../../lean/isotropic/IsingCommon/RealIsotropicClosed.lean#L10) identify the physical functions in the natural-boundary and differential-transcendence theorems. At the first resonance, [Proposition 6](../../lean/isotropic/IsingCommon/ExactShortComplete.lean#L17) gives the positive amplitude, the limits of lower derivatives, the odd logarithmic term and the even inverse-square-root term. The [odd-order estimate](../../lean/isotropic/IsingCommon/ExactUniform.lean#L41) extends to the physical side of the real boundary.
 
-The [isotropic project](../../lean/isotropic/IsoManuscript.lean) proves the pair-product bound, contour deformations and estimates on the infinite tail. At the resonances used in the proof, it establishes divergence of the relevant derivative along the chosen ray and boundedness of the lower derivatives. The [current paper](../../isotropic-susceptibility.pdf#page=9) goes further by evaluating the leading coefficient in Proposition 6 and working out the five-particle example in Appendix B.
+Appendix B has two distinct calculations. The proof of the [five-particle singularity](../../lean/isotropic/IsingCommon/ExactTwoSides.lean#L79), [radial expansion](../../lean/isotropic/IsingCommon/ExactRadial.lean#L83) and [rounding of the physical amplitude](../../lean/isotropic/IsingCommon/ExactRounding.lean#L55) uses the analytic susceptibility. The [numerical comparison](../verification/semantics/TableMeaning.lean#L12) takes 2,044 integers from OEIS A002906 as data and verifies the transformation, 42 averaging steps, interpolation and all twelve rounded components. The analytic theorem is independent of these data.
 
 ## Anisotropic susceptibility
 
-[`LinIsing.UISDC.RealPlane.manuscript_from_sources`](../../lean/anisotropic/IsingCommon/ManuscriptPlaneIdentification.lean#L148) takes the ordered plane expansion in each real phase, the finite boundary comparison, the box limits and clustering, and the translation-invariant mixture theorem for pair observables. From these hypotheses the proof identifies the plus-state correlations with the plane expansion.
+The [physical theorem](../../lean/anisotropic/IsingCommon/StateCurrent.lean#L75) combines the spin identification and field derivatives with all eight assertions of Theorem 2.1. These include joint nonextension, natural boundaries at each fixed positive coupling ratio, boundary derivatives, sharp asymptotics and differential transcendence. The [field and slice formulas](../../lean/anisotropic/IsingCommon/StateCurrent.lean#L53) distinguish the independent couplings from the one-dimensional temperature variable.
 
-The [anisotropic project](../../lean/anisotropic/BoundaryJetsManuscript.lean) proves all eight parts of Theorem 2.1, including joint nonextension, the fixed-ratio results, boundary derivatives in both orientations for every first index from two onwards, sharp asymptotics and differential transcendence. The last part includes the isotropic physical germs at each positive physical base point. The integral estimates include measurability of the factors and the choice of cutoff representative.
+## Reading the sources
 
-The separate [field derivative theorem](../../lean/anisotropic/IsingCommon/UISDCManuscriptFieldResponse.lean#L1195) uses the real spin identification and finite labelled-graph GHS, derived from the simple-graph inequality. In both projects the field derivative is two-sided at high temperature and a right derivative in the low-temperature plus phase.
+[Manuscript passages](PASSAGES.md) · [Mapped declarations](declarations.tsv) · [TeX line ranges](../verification/line-map.tsv) · [Build and replay](../../REPRODUCE.md) · [Verification results](../../TECHNICAL_VERIFICATION.md)
+
+The paper references to [v1.1.0](https://github.com/LeoLam233/square-lattice-ising-susceptibility/tree/v1.1.0/docs/formalization) describe the earlier, conditional proofs. The passage index follows the 14-page and 49-page manuscripts in this checkout.
 
 ## Source attribution
 
-The attribution table lists the modules reused from Dehao Lin’s earlier collection and their upstream revisions. Its code carries an MIT license and its documentation a separate license notice. The standalone ZIPs include the license notices of the pinned dependencies. [Imported module attribution](upstream-source-attribution.tsv) · [Pinned upstream source](https://github.com/LeoLam233/ising-bulk-natural-boundary/tree/fd0fd6ebe8b82a00184735ad06c0db483923c244/lean) · [License notices](../../third-party/ising-bulk-natural-boundary/)
+The attribution table lists the modules reused from Dehao Lin’s earlier collection and their upstream revisions. Its code carries an MIT license and its documentation a separate license notice. The v1.1.0 standalone ZIPs include the license notices of the pinned dependencies. [Imported module attribution](upstream-source-attribution.tsv) · [Pinned upstream source](https://github.com/LeoLam233/ising-bulk-natural-boundary/tree/fd0fd6ebe8b82a00184735ad06c0db483923c244/lean) · [License notices](../../third-party/ising-bulk-natural-boundary/)

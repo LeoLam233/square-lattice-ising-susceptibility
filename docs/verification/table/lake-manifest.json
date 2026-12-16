@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "ising_appendix_b_table",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
