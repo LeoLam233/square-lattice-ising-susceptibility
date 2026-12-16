@@ -20,7 +20,7 @@ Three papers on the full zero-field susceptibility of the square-lattice Ising m
 
 Both formalizations start from finite Ising spin systems. They prove the form-factor expansion, the required Gibbs-state identities and the finite-graph GHS inequality. The two main theorems depend only on `propext`, `Classical.choice` and `Quot.sound`.
 
-The isotropic proof includes the leading singular term in Proposition 6 and the five-particle calculation in Appendix B. The anisotropic proof includes all eight assertions of Theorem 2.1 and the magnetic response in both phases. The formalization notes in the PDFs refer to the earlier [v1.1.0 release](https://github.com/LeoLam233/square-lattice-ising-susceptibility/releases/tag/v1.1.0).
+The formalizations cover all theorems, propositions, lemmas and corollaries in both boundary papers. The isotropic proof includes the leading singular term in Proposition 6 and the five-particle calculation in Appendix B. The anisotropic proof includes all eight assertions of Theorem 2.1, the radial derivation in Corollary 11.1 and the results of Appendix A.
 
 [Proof overview](docs/formalization/) · [Manuscript passages and Lean declarations](docs/formalization/PASSAGES.md) · [Build and replay](REPRODUCE.md) · [Verification results](TECHNICAL_VERIFICATION.md)
 

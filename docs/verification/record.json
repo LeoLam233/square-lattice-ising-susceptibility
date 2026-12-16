@@ -1,13 +1,15 @@
 {
   "platform": "WSL2, Linux x86_64",
   "date": "2026-12-16",
-  "manuscript_commit": "41450d5f8f938e13245f3a0d1685920ffdc81481",
+  "manuscript_commit": "7d777a5fbf9203fcf14dda9ba90de6dacf179120",
   "manuscript_sha256": {
-    "anisotropic-susceptibility-boundary-jets.pdf": "93831e004a2c309b7c4aa140c26b9f0da6b503a66cd535984f22cca2f446fc7b",
-    "anisotropic-susceptibility-boundary-jets.tex": "638a53728c9f6b1ccfccea5c800f70e020e7f1a8191f215dff3bbf622446aa61",
-    "isotropic-susceptibility.pdf": "b28340f6b4c7bcf8a03dde00ddff6384ea52043e4fbc29405cbce1924ad5131c",
-    "isotropic-susceptibility.tex": "d12a3989fae304e4f8f345d48050436bf15721ab767b9873f9cb827d568b64e5"
+    "anisotropic-susceptibility-boundary-jets.pdf": "70915434e92ff756fd6cf14afbaac541fa7f3c1ec6ae48ab220e23e1bc569c39",
+    "anisotropic-susceptibility-boundary-jets.tex": "101fd7b33923642736dc70a34ec49449a606c1bd66dfded54193a0b0db7c4db4",
+    "isotropic-susceptibility.pdf": "88f22a11ed8f82f7af5846fa3979fbaaa2489a189e035ea57a2f85cc45b23710",
+    "isotropic-susceptibility.tex": "85c7ee2152dbfcf822df93e46798037dbcea19e9904e281b289619f16e87bf4e"
   },
+  "lean_source_commit": "ebd35115162b43b4cb0a25badaca5ba8c06cec31",
+  "manuscript_commit_at_replay": "41450d5f8f938e13245f3a0d1685920ffdc81481",
   "toolchain": "leanprover/lean4:v4.34.1",
   "lean_commit": "5045d0056413266e57c625dcd7c365b10e377c52",
   "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",

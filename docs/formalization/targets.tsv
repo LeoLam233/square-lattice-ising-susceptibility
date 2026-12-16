@@ -14,7 +14,7 @@ index	paper	TeX	first	last	title	TeX_slice_sha256
 13	isotropic	isotropic-susceptibility.tex	720	800	Physical direction, amplitude and remainders	de2164cc1c05d9aa583e700090434ee463618056b9bf2cbf1b49e583cb9b100e
 14	isotropic	isotropic-susceptibility.tex	801	825	Density, physical branches and the full series	4ac1555234642da517ab18010c714b1c8fd3308b698472c9a4edbaf1de13c11e
 15	isotropic	isotropic-susceptibility.tex	826	835	One-sided traces of the lower derivatives	011319882489d507af58efd8a605b9b5623e34d33cbcc8470361f80cecd34cba
-16	isotropic	isotropic-susceptibility.tex	836	902	Boundary traces, the separant and rational coefficients	844b479e8c25813522a48c3a2d0d77b7a2cff2fc893464ca6bcb8a9d880c471d
+16	isotropic	isotropic-susceptibility.tex	836	902	Boundary traces, the separant and rational coefficients	d34a78d155040ee944bbdfbf0d27e58cf452bba85feb6247ae49c7a53ea356f9
 17	isotropic	isotropic-susceptibility.tex	905	953	Finite GHS and the two field derivatives	b290423f660e25eaf10674eac2332e4bcc1a62d7232852850c4c4641f187e320
 18	isotropic	isotropic-susceptibility.tex	954	969	First five-particle resonance and four centers	a5fe25799c2958e02fe1bd6f6c9cc1b05d5bfb56a5fd1c0f9c64ae0d2ef503ed
 19	isotropic	isotropic-susceptibility.tex	971	990	Gaussian constants at odd orders	de7f783d6a941f10618b7260eb05db29970d06f45d3735811b15f04064b28b2f
@@ -77,7 +77,7 @@ index	paper	TeX	first	last	title	TeX_slice_sha256
 76	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3204	3211	Separant criterion	226ae9d5c2abc6de80fc8fbe53b80503e7a0bb23e12f876c428a316b88c40781
 77	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3246	3349	Assembly of the physical germs and the main theorem	b13ace78b8fb02b79098e39e3d8e02d27c016cee4ecfe7a0e8eafdeb3353acba
 78	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3350	3357	The radial derivation	3b51c01b472d1df5b83a790fb051c51cf32811f3d1f8ad108858bd07998d5184
-79	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3358	3391	Radial derivatives and physical normalization	33791528ccbb800780340297d7f162bcc46fb60bd8c5ced20e9e6b4648f932b9
+79	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3358	3391	Radial derivatives and physical normalization	50da28c10ee406b04ade8783061b4644376143b8db58c95479bdbd6d8c3188c8
 80	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3410	3427	A pointwise bound for the complete pair product	15547d957e41649960804d4cfa936259c50156e0146edd6796b6a9c4270a8b8d
 81	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3553	3573	Periods at fixed total momentum	2d350bc4efdafa32362d874a41083ad96293955e35a38488793f62a64838a2b5
 82	anisotropic	anisotropic-susceptibility-boundary-jets.tex	3613	3643	Derivatives of a transfer sum	c583997fbb423f95354ab37646f7257bae036d5613e1b076353e2c09f60779b2

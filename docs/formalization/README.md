@@ -29,7 +29,7 @@ The [physical theorem](../../lean/anisotropic/IsingCommon/StateCurrent.lean#L75)
 
 [Manuscript passages](PASSAGES.md) · [Mapped declarations](declarations.tsv) · [TeX line ranges](../verification/line-map.tsv) · [Build and replay](../../REPRODUCE.md) · [Verification results](../../TECHNICAL_VERIFICATION.md)
 
-The paper references to [v1.1.0](https://github.com/LeoLam233/square-lattice-ising-susceptibility/tree/v1.1.0/docs/formalization) describe the earlier, conditional proofs. The passage index follows the 14-page and 49-page manuscripts in this checkout.
+The [index](PASSAGES.md) covers the main theorem, two propositions and five lemmas in the isotropic paper. For the anisotropic paper it covers six theorems, five propositions, sixteen lemmas and four corollaries, including the results of Appendix A. The [proof of Corollary 11.1](../../lean/anisotropic/IsingCommon/UISDCEulerPhysical.lean#L33) applies differential transcendence along a fixed line to the radial derivation in two variables.
 
 ## Source attribution
 

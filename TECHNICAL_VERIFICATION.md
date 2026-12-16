@@ -18,7 +18,9 @@ The two inventories share 1,557 names, giving 4,047 distinct declarations. Each 
 
 ## Build and kernel replay
 
-The December 16, 2026 verification used the official Linux x86_64 Lean 4.34.1 toolchain (commit `5045d0056413266e57c625dcd7c365b10e377c52`) and mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`. Only pinned dependency builds were reused. The proof modules were compiled separately in the standalone and joint projects.
+The [Lean sources](https://github.com/LeoLam233/square-lattice-ising-susceptibility/tree/ebd35115162b43b4cb0a25badaca5ba8c06cec31/lean) were verified on December 16, 2026 with the official Linux x86_64 Lean 4.34.1 toolchain (commit `5045d0056413266e57c625dcd7c365b10e377c52`) and mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`. Only pinned dependency builds were reused. The proof modules were compiled separately in the standalone and joint projects.
+
+The [current manuscripts](https://github.com/LeoLam233/square-lattice-ising-susceptibility/commit/7d777a5fbf9203fcf14dda9ba90de6dacf179120) retain the mathematical text checked in that run. The revised formalization paragraphs link to the verified declarations and the passage index.
 
 | Project | Roots replayed with `lake env leanchecker --fresh --verbose` | Exit for each root |
 | --- | --- | ---: |
